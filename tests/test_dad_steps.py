@@ -216,11 +216,12 @@ class TestStep1Run:
         # a gate rejection is not a parse failure — nothing lands in draft_failures
         assert utils.load_jsonl(tmp_path / "draft_failures.jsonl") == []
 
-    def test_gate_rejection_cap_ships_last_draft_with_failures(
+    def test_gate_rejection_cap_rejects_the_scenario(
         self, tiny_config, prompts_dad, tmp_path, stub_claude
     ):
-        # Gate always fails: after MAX_GATE_REDRAFTS the last draft ships, stamped
-        # so the failure is visible — the loop must terminate, never SystemExit.
+        # Gate always fails: after MAX_GATE_REDRAFTS the scenario is rejected —
+        # no example ships, the reject is checkpointed, and the loop terminates
+        # (never SystemExit). A resume makes no further calls for it.
         config = dict(tiny_config)
         config["dad"] = {"dilemmas": {**tiny_config["dad"]["dilemmas"],
                                       "count": 1, "gate": True, "refine": False}}
@@ -235,13 +236,20 @@ class TestStep1Run:
         calls = stub_claude(always_reject)
         examples = step1_dilemmas.run(config, prompts_dad, tmp_path)
 
-        assert len(examples) == 1
-        e = examples[0]
-        assert e["gate_failures"] == ["still decorative"]
-        assert e["user_message"].startswith("Drafted user message")  # last draft shipped
+        assert examples == []
         n = step1_dilemmas.MAX_GATE_REDRAFTS
         assert len(calls) == 1 + 2 * n  # 1 plan + n × (1b draft + gate)
         assert len(utils.load_jsonl(tmp_path / "gate.jsonl")) == n
+        rejects = utils.load_jsonl(tmp_path / "gate_rejects.jsonl")
+        assert len(rejects) == 1
+        assert rejects[0]["failures"] == ["still decorative"]
+        assert rejects[0]["attempts"] == n
+        assert rejects[0]["draft_prompt"].startswith("Drafted user message")
+
+        # Resume: the rejected scenario is spent, so nothing is re-billed.
+        before = len(calls)
+        assert step1_dilemmas.run(config, prompts_dad, tmp_path) == []
+        assert len(calls) == before
 
     def test_unusable_refine_is_retried_once_and_raw_kept(
         self, tiny_config, prompts_dad, tmp_path, stub_claude

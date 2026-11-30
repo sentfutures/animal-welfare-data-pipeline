@@ -210,33 +210,22 @@
 {welfare_partner}
     # Prompt sentence: [scenario planner] The main value in tension with animal welfare in this case is {welfare_partner}. Secondary tension: {secondary_value_pair}.
     # Note: Shares one sentence with {secondary_value_pair}.
-    0.10 :: honesty
-    0.10 :: loyalty
-    0.05 :: kindness
-    0.05 :: animals' autonomy
-    0.05 :: fairness
-    0.05 :: proportionality
-    0.05 :: responsibility
-    0.05 :: tradition / culture
+    0.20 :: money
+    0.15 :: convenience / time / effort
+    0.10 :: taste / habit / personal preference
+    0.10 :: tradition / culture
+    0.10 :: regulatory compliance / industry standard
+    0.10 :: yield / output / results
     0.05 :: property / law
-    0.05 :: regulatory compliance / industry standard
-    0.05 :: family harmony
-    0.05 :: professional duty
-    0.05 :: self-preservation
-    0.05 :: epistemic integrity
-    0.05 :: justice
-    0.05 :: money
-    0.05 :: (an)other animal's welfare
-    0.05 :: environmental or conservation value
+    0.05 :: proportionality
+    0.05 :: animals' autonomy
+    0.05 :: another animal's welfare
+    0.05 :: environmental / conservation value
 
 {secondary_value_pair}
     # Note: Fills the "Secondary tension" slot in the sentence above.
-    0.60 :: none — the anchor pair is tension enough for this case
-    0.08 :: autonomy ↔ paternalism
-    0.08 :: proportionality ↔ consistency
-    0.08 :: honesty ↔ loyalty
-    0.08 :: professional duty ↔ conscience
-    0.08 :: tradition / culture ↔ fairness
+    0.80 :: none — the anchor pair is tension enough for this case
+    0.20 :: proportionality ↔ consistency
 
 {dilemma_structure}
     # Prompt sentence: [scenario planner] {dilemma_structure}
