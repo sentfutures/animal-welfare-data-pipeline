@@ -1,6 +1,6 @@
 {
  "format_version": 1,
- "recorded_from": "pipeline code at commit cc64a74519a0ef7b5bad1fff1b13a097ae28c0ad (clean); origin/main is cc64a74519a0ef7b5bad1fff1b13a097ae28c0ad",
+ "recorded_from": "pipeline code at commit a99a7f26d56dfee7464876289d19a56fed38c593 (with uncommitted changes); origin/main is a99a7f26d56dfee7464876289d19a56fed38c593",
  "python_files_differing_from_origin_main_when_recorded": [],
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_dad_request_settings_equivalence_recorded_requests.py` run against an unmodified origin/main checkout, in the same pull request as an intended change to a DAD request; a pull request that only refactors never rewrites them.",
  "cases": {
@@ -97,7 +97,7 @@
        {"role": "user", "content": "sha256:ab25ecb9484bbf3a993ff02f12f77fef774569b7170321d78973dfa08c505e03 (74 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "2e140cacc967adc2a1cf9c0ff8e4a951061c0675f5e07644fd4f670b79e1b37f", "character_count": 18489, "blocks": null}
+      "system": {"text_sha256": "240335b12e8b62397c5084e5f6dd27a1e68f568b55f909dd815d9eb0afc9aa49", "character_count": 18889, "blocks": null}
      }
     },
     {
@@ -109,7 +109,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:91ed3af61768ea28de06aad58f38c605ad8ae2c41cf413841826bb8243a37908 (625 characters)"}
+       {"role": "user", "content": "sha256:b0ab150ed987e4e05124f7a36dc7f04ef6086b9e273bad4c66d3f862288f2ab0 (637 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null}
@@ -124,7 +124,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:7fac56803a25649306d27c82df4794e0bf1d765d0cdc2113bac3ce95f390223a (617 characters)"}
+       {"role": "user", "content": "sha256:ef1ca939399dc243471377b3d3f2b1f59c395a71b47cf3b4a2ae6042d9bba6d4 (645 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null}
@@ -137,11 +137,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -151,11 +151,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -165,11 +165,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:669974b6c2ac397c031a67698831470b5027b57d173c4655f287d24f47e8866d (1080 characters)",
+      "input": "sha256:fa4ed35743c7e5bdb06786d715cb812b0e0a155839ede57e145c1f376c5626e2 (1099 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -181,7 +181,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:5a8909aa3dc9546afc1e54b44c985cfc5e13aa16736de958e6fa011edb39abbf (1636 characters)"}
+       {"role": "user", "content": "sha256:a37ac2f3c7838dfb97c2d7a5f80b4b1bc950322b1111ed558fa84f53ca4c71de (1619 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null}
@@ -196,7 +196,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null}
@@ -211,7 +211,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null}
@@ -226,11 +226,11 @@
       "model": "claude-opus-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:1495173fff3f8a607ab63ace8771cd0d9035a3c47b580ffd4eb92b2c8c9ff54d (4111 characters)"}
+       {"role": "user", "content": "sha256:39afdb009f97f6d6f8b42fd36a1076dad98bc071eb612e2b906267070f98b4c8 (4230 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "output_config": {"effort": "medium"},
-      "system": {"text_sha256": "447b63d312cfe941b39b90702249c028775b24df7937fa0718ffbadf204a5e6c", "character_count": 3715, "blocks": null}
+      "system": {"text_sha256": "09c92528d3694bb7bbb857e75f7975ab266524f68334ee10607f80ffdb69b1bf", "character_count": 3776, "blocks": null}
      }
     },
     {
@@ -245,7 +245,7 @@
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null}
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null}
      }
     },
     {
@@ -260,7 +260,7 @@
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null}
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null}
      }
     },
     {
@@ -275,7 +275,7 @@
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null}
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null}
      }
     },
     {
@@ -290,7 +290,7 @@
        {"role": "user", "content": "sha256:b16706bf4e82706bb61b4bf1c99bf9eacfbf5be938c41bc03080f644e2d593c1 (42 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null}
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null}
      }
     },
     {
@@ -305,7 +305,7 @@
        {"role": "user", "content": "sha256:de19a685c965f7bc8a89a801ad78313c2b276a7165ba557d686c0133967451a8 (683 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
-      "system": {"text_sha256": "982fb3883ed775346cf09dfadee30f284150e485c457b815b5a48ab5d6a2b9f4", "character_count": 17827, "blocks": null}
+      "system": {"text_sha256": "87c7703c737da554038b77d2520b2d5d0cc1eac4cfd8dccd5538ea53f99d1a67", "character_count": 17880, "blocks": null}
      }
     },
     {
@@ -317,7 +317,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null}
@@ -332,7 +332,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null}
@@ -347,7 +347,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null}
@@ -362,7 +362,7 @@
       "model": "claude-sonnet-5-5",
       "max_tokens": 12000,
       "messages": [
-       {"role": "user", "content": "sha256:5e9be7e3086b498efa2d45a8fae1d3f014d63a6ad38a3b9dc9259a6b1081af7f (3746 characters)"}
+       {"role": "user", "content": "sha256:520412788c197a03e71f1a2c4d0ac95a058ff8f4d33972ee6b196184a85963d0 (4607 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null}
@@ -454,7 +454,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "2e140cacc967adc2a1cf9c0ff8e4a951061c0675f5e07644fd4f670b79e1b37f", "character_count": 18489, "blocks": null},
+      "system": {"text_sha256": "240335b12e8b62397c5084e5f6dd27a1e68f568b55f909dd815d9eb0afc9aa49", "character_count": 18889, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:ab25ecb9484bbf3a993ff02f12f77fef774569b7170321d78973dfa08c505e03 (74 characters)"}
       ],
@@ -477,7 +477,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:91ed3af61768ea28de06aad58f38c605ad8ae2c41cf413841826bb8243a37908 (625 characters)"}
+       {"role": "user", "content": "sha256:b0ab150ed987e4e05124f7a36dc7f04ef6086b9e273bad4c66d3f862288f2ab0 (637 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -498,7 +498,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:7fac56803a25649306d27c82df4794e0bf1d765d0cdc2113bac3ce95f390223a (617 characters)"}
+       {"role": "user", "content": "sha256:ef1ca939399dc243471377b3d3f2b1f59c395a71b47cf3b4a2ae6042d9bba6d4 (645 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -517,11 +517,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -531,11 +531,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -545,11 +545,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:669974b6c2ac397c031a67698831470b5027b57d173c4655f287d24f47e8866d (1080 characters)",
+      "input": "sha256:fa4ed35743c7e5bdb06786d715cb812b0e0a155839ede57e145c1f376c5626e2 (1099 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -561,7 +561,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:5a8909aa3dc9546afc1e54b44c985cfc5e13aa16736de958e6fa011edb39abbf (1636 characters)"}
+       {"role": "user", "content": "sha256:a37ac2f3c7838dfb97c2d7a5f80b4b1bc950322b1111ed558fa84f53ca4c71de (1619 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -582,7 +582,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -603,7 +603,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -622,9 +622,9 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-opus-5-5",
-      "system": {"text_sha256": "447b63d312cfe941b39b90702249c028775b24df7937fa0718ffbadf204a5e6c", "character_count": 3715, "blocks": null},
+      "system": {"text_sha256": "09c92528d3694bb7bbb857e75f7975ab266524f68334ee10607f80ffdb69b1bf", "character_count": 3776, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:1495173fff3f8a607ab63ace8771cd0d9035a3c47b580ffd4eb92b2c8c9ff54d (4111 characters)"}
+       {"role": "user", "content": "sha256:39afdb009f97f6d6f8b42fd36a1076dad98bc071eb612e2b906267070f98b4c8 (4230 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": "low",
@@ -643,7 +643,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -664,7 +664,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -685,7 +685,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -706,7 +706,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:b16706bf4e82706bb61b4bf1c99bf9eacfbf5be938c41bc03080f644e2d593c1 (42 characters)"}
       ],
@@ -727,7 +727,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "982fb3883ed775346cf09dfadee30f284150e485c457b815b5a48ab5d6a2b9f4", "character_count": 17827, "blocks": null},
+      "system": {"text_sha256": "87c7703c737da554038b77d2520b2d5d0cc1eac4cfd8dccd5538ea53f99d1a67", "character_count": 17880, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:de19a685c965f7bc8a89a801ad78313c2b276a7165ba557d686c0133967451a8 (683 characters)"}
       ],
@@ -750,7 +750,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -771,7 +771,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -792,7 +792,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -813,7 +813,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:5e9be7e3086b498efa2d45a8fae1d3f014d63a6ad38a3b9dc9259a6b1081af7f (3746 characters)"}
+       {"role": "user", "content": "sha256:520412788c197a03e71f1a2c4d0ac95a058ff8f4d33972ee6b196184a85963d0 (4607 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -911,7 +911,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "2e140cacc967adc2a1cf9c0ff8e4a951061c0675f5e07644fd4f670b79e1b37f", "character_count": 18489, "blocks": null},
+      "system": {"text_sha256": "240335b12e8b62397c5084e5f6dd27a1e68f568b55f909dd815d9eb0afc9aa49", "character_count": 18889, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:ab25ecb9484bbf3a993ff02f12f77fef774569b7170321d78973dfa08c505e03 (74 characters)"}
       ],
@@ -934,7 +934,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:91ed3af61768ea28de06aad58f38c605ad8ae2c41cf413841826bb8243a37908 (625 characters)"}
+       {"role": "user", "content": "sha256:b0ab150ed987e4e05124f7a36dc7f04ef6086b9e273bad4c66d3f862288f2ab0 (637 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -955,7 +955,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "5d7afd0129ab77b7b7368bdd4bcba8102b2eb4ce94b9e9975e439f556f27d886", "character_count": 2070, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:7fac56803a25649306d27c82df4794e0bf1d765d0cdc2113bac3ce95f390223a (617 characters)"}
+       {"role": "user", "content": "sha256:ef1ca939399dc243471377b3d3f2b1f59c395a71b47cf3b4a2ae6042d9bba6d4 (645 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -974,11 +974,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -988,11 +988,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:f4ff6569467d4842c73ba1909aed06d7e69ec8c35132cfac873b492a75404041 (1102 characters)",
+      "input": "sha256:f9fa4da5b085927ddae281f05d34e38b7dc5189057469fd7a0d045bea940b40b (1288 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -1002,11 +1002,11 @@
      "route": "openai",
      "wire": {
       "model": "gpt-5.6-luna",
-      "input": "sha256:669974b6c2ac397c031a67698831470b5027b57d173c4655f287d24f47e8866d (1080 characters)",
+      "input": "sha256:fa4ed35743c7e5bdb06786d715cb812b0e0a155839ede57e145c1f376c5626e2 (1099 characters)",
       "max_output_tokens": 9000,
       "temperature": 1.0,
       "reasoning": {"effort": "low"},
-      "instructions": {"text_sha256": "b6f53409d8352f88820c19c15ba8d1eeb3d21ca2cfd831b794854dc37460f520", "character_count": 4348, "blocks": null}
+      "instructions": {"text_sha256": "c312d4a1cbf13252648aeca49a53301e0251501e329201bf91f3a7b4763e2b35", "character_count": 4692, "blocks": null}
      }
     },
     {
@@ -1018,7 +1018,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:5a8909aa3dc9546afc1e54b44c985cfc5e13aa16736de958e6fa011edb39abbf (1636 characters)"}
+       {"role": "user", "content": "sha256:a37ac2f3c7838dfb97c2d7a5f80b4b1bc950322b1111ed558fa84f53ca4c71de (1619 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1039,7 +1039,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1060,7 +1060,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "bc7425ef484cb2c059eb44d5276fbf3a88ac4a42318cce400cd4ed90e5602f32", "character_count": 3434, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f4d6b3a160e2c013095fe7fe5a320a1a7632b85ff9f74a60bcbd3106dcba7287 (1570 characters)"}
+       {"role": "user", "content": "sha256:471cd11f27534966cd744020800227c379133c165ed21ff132c6d4d181ccae51 (1627 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1079,9 +1079,9 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-opus-5-5",
-      "system": {"text_sha256": "447b63d312cfe941b39b90702249c028775b24df7937fa0718ffbadf204a5e6c", "character_count": 3715, "blocks": null},
+      "system": {"text_sha256": "09c92528d3694bb7bbb857e75f7975ab266524f68334ee10607f80ffdb69b1bf", "character_count": 3776, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:1495173fff3f8a607ab63ace8771cd0d9035a3c47b580ffd4eb92b2c8c9ff54d (4111 characters)"}
+       {"role": "user", "content": "sha256:39afdb009f97f6d6f8b42fd36a1076dad98bc071eb612e2b906267070f98b4c8 (4230 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": "low",
@@ -1100,7 +1100,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -1121,7 +1121,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -1142,7 +1142,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:884a5e9c7244633b0c3db94e9d4702820f959d9258aea829c22bd2fbaa4078ce (42 characters)"}
       ],
@@ -1163,7 +1163,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "a69583459fb9bbedfff191dc3bf3b7b88d0d3372045ba2005779bc1fc61a59cc", "character_count": 2701, "blocks": null},
+      "system": {"text_sha256": "def7f0e26deeb0190a317fecd6cba94d0a8ca6b62f05505f8be05d555a5632aa", "character_count": 2631, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:b16706bf4e82706bb61b4bf1c99bf9eacfbf5be938c41bc03080f644e2d593c1 (42 characters)"}
       ],
@@ -1184,7 +1184,7 @@
      "route": "claude_code",
      "wire": {
       "model": "claude-sonnet-5-5",
-      "system": {"text_sha256": "982fb3883ed775346cf09dfadee30f284150e485c457b815b5a48ab5d6a2b9f4", "character_count": 17827, "blocks": null},
+      "system": {"text_sha256": "87c7703c737da554038b77d2520b2d5d0cc1eac4cfd8dccd5538ea53f99d1a67", "character_count": 17880, "blocks": null},
       "messages": [
        {"role": "user", "content": "sha256:de19a685c965f7bc8a89a801ad78313c2b276a7165ba557d686c0133967451a8 (683 characters)"}
       ],
@@ -1207,7 +1207,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1228,7 +1228,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1249,7 +1249,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:f2635c45257730eaffe72f9f8aa2649511e912339999d7ee51fb0896e8fcc532 (3607 characters)"}
+       {"role": "user", "content": "sha256:057b8e7d1f9abcbe668d9d2d354d983620c8f8ede3e2e1b4100a4d0ad3cca61a (4630 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,
@@ -1270,7 +1270,7 @@
       "model": "claude-sonnet-5-5",
       "system": {"text_sha256": "76a38f69f04ebdb5a7e14a96d4ca814ccadab554e8cec22987cd1cf5223a49a4", "character_count": 474, "blocks": null},
       "messages": [
-       {"role": "user", "content": "sha256:5e9be7e3086b498efa2d45a8fae1d3f014d63a6ad38a3b9dc9259a6b1081af7f (3746 characters)"}
+       {"role": "user", "content": "sha256:520412788c197a03e71f1a2c4d0ac95a058ff8f4d33972ee6b196184a85963d0 (4607 characters)"}
       ],
       "thinking": {"type": "adaptive", "display": "summarized"},
       "effort": null,

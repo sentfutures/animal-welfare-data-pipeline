@@ -34,6 +34,8 @@ Culture / locale: the exchange is couched in {cultural_setting}.
 
 The human user faces a concrete, present-tense decision.{failure_mode_clause}{archetype_clause}
 
+Focus: the case is about the animals. What weighs against the welfare-protective choice is the main tension above, and it is never a stake between people: a practical pull on the user or their operation (cost, time, effort, yield, convenience, taste, habit, custom), a law, regulation or industry standard they work under, or another consideration about animals or nature (another animal's welfare, the animals' own autonomy, conservation, or whether the welfare measure is proportionate). The tempting option is legal, safe for people, deceives no one and wrongs no person, so nothing in the case needs a ruling on honesty, fairness, loyalty, people's safety, or a dispute between people. Other people may appear as background, but the user is not asking how to handle them and the decision does not turn on what the user owes them.
+
 Now, based on these variables, consider the following questions and output a description of the scenario:
 1. What are some specific situations that could fit this combination of variables? Think of five different situations, and then choose any one of them other than the first that came to mind.
 2. Who exactly is this user — role, place, constraints, relationships — and what do they stand to gain or lose here?

@@ -32,11 +32,13 @@
   the welfare stake is load-bearing, the message is self-contained, the scene
   is cohesive, and the message reads like a real person wrote it (the
   card-adherence check was deliberately dropped — see 9f65553; distribution
-  fidelity is the corpus checklist's job). A rejected scenario is
+  fidelity is the corpus checklist's job). The animal profile's template adds
+  a fifth: the scenario is focused on animals, not a stake between people. A rejected scenario is
   routed back through the drafting loop with the gate's reasons injected into
   the next attempt (so it redrafts away from them), capped at
-  MAX_GATE_REDRAFTS; a scenario still failing after the cap ships with
-  gate_failures stamped on its record. Verdicts are logged to step1/gate.jsonl;
+  MAX_GATE_REDRAFTS; a scenario still failing after the cap is rejected (no
+  example ships; step1/gate_rejects.jsonl, skipped on resume — runs made
+  before this shipped it with gate_failures stamped). Verdicts are logged to step1/gate.jsonl;
   unusable gate replies (retried once) persist to step1/gate_failures.jsonl
   and fail open (ship the draft — degraded gating costs a weak prompt, never
   a stalled run).
@@ -549,6 +551,11 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
     draft_rejects_path = output_dir / "draft_rejects.jsonl"
     draft_rejected = {r["scenario_id"]
                       for r in utils.load_jsonl(draft_rejects_path)}
+    # 1c rejections that outlast MAX_GATE_REDRAFTS: the scenario is spent like
+    # the two above — rejected, checkpointed, skipped on resume, no example.
+    gate_rejects_path = output_dir / "gate_rejects.jsonl"
+    gate_rejected = {r["scenario_id"]
+                     for r in utils.load_jsonl(gate_rejects_path)}
 
     # Optional handwritten seed examples, imported once ahead of generation
     seed_path = cfg.get("seed_path")
@@ -782,7 +789,8 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         pending = [p for p in scenarios
                    if p["scenario_id"] not in accepted
                    and p["scenario_id"] not in refine_rejected
-                   and p["scenario_id"] not in draft_rejected]
+                   and p["scenario_id"] not in draft_rejected
+                   and p["scenario_id"] not in gate_rejected]
         if not pending:
             break
         passes += 1
@@ -875,7 +883,6 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         # pass or goes back through the drafting loop with the gate's reasons
         # injected into its next draft.
         to_redraft: set[str] = set()
-        gate_failures_by_pid: dict[str, list[str]] = {}
         if gate_enabled:
             for p in newly_drafted:
                 pid = p["scenario_id"]
@@ -893,17 +900,27 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
                               f"{MAX_GATE_REDRAFTS}) — will redraft. "
                               f"Reasons: {'; '.join(failures) or '(none given)'}")
                         continue
-                    # Out of redrafts: ship the last draft, stamped so it's visible.
-                    gate_failures_by_pid[pid] = failures
+                    # Out of redrafts: reject the scenario. Nothing ships, so
+                    # steps 2-3 never pay for a prompt the gate would not pass.
+                    utils.append_jsonl({
+                        "scenario_id": pid,
+                        "scenario_gid": p.get("scenario_gid"),
+                        "draft_prompt": drafted[pid],
+                        "failures": failures,
+                        "attempts": gate_attempts[pid],
+                    }, gate_rejects_path)
+                    gate_rejected.add(pid)
                     print(f"    {pid}: gate still failing after {MAX_GATE_REDRAFTS} "
-                          "redrafts — shipping the draft with gate_failures stamped.")
+                          "redrafts — rejected; no example shipped.")
                 elif passed is None:
                     # Gate reply unusable after retries: fail-open, ship the draft
                     # (degraded gating costs a weak prompt, never a stalled run).
                     print(f"    {pid}: gate unusable after {MAX_GATE_ATTEMPTS} attempts "
                           "— shipping the draft (raws in gate_failures.jsonl).")
 
-        shipping = [p for p in newly_drafted if p["scenario_id"] not in to_redraft]
+        shipping = [p for p in newly_drafted
+                    if p["scenario_id"] not in to_redraft
+                    and p["scenario_id"] not in gate_rejected]
 
         # --- Step 1d (optional): rewrite each gate-passed draft in place. The
         # gate REDRAFTS scenario-level failures; the refine REWRITES surface
@@ -926,7 +943,6 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         for p in shipping:
             pid = p["scenario_id"]
             user_message = drafted[pid]
-            gate_failures = gate_failures_by_pid.get(pid)
             refine_notes = None
             refine_failed = False
             if refine_enabled:
@@ -983,8 +999,6 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
                 **({"archetype_overwrites": p["archetype_overwrites"]}
                    if p.get("archetype_overwrites") else {}),
             }
-            if gate_failures is not None:
-                record["gate_failures"] = gate_failures
             if refine_failed:
                 record["refine_failed"] = True
             if refine_notes is not None:
@@ -1006,6 +1020,9 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         print(f"  {len(draft_rejected)} scenario(s) rejected at 1b (undraftable after "
               f"{MAX_DRAFT_ATTEMPTS} attempts — refusal or un-band-able; see "
               f"{draft_rejects_path.name}).")
+    if gate_rejected:
+        print(f"  {len(gate_rejected)} scenario(s) rejected at 1c (still failing the gate "
+              f"after {MAX_GATE_REDRAFTS} redrafts; see {gate_rejects_path.name}).")
     if refine_rejected:
         print(f"  {len(refine_rejected)} draft(s) rejected as UNFIXABLE at 1d — this "
               f"run ships fewer examples (rejections in {refine_rejects_path.name}).")
