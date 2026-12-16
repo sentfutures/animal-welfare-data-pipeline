@@ -128,9 +128,13 @@ class TestHumanProfile:
         assert [k for k, _ in human.SCOPE_AXES] == [k for k, _ in animal.SCOPE_AXES]
         assert len(human.TAXA) == len(animal.TAXA)
         assert len(human.CHECKLIST_MANUAL) == len(animal.CHECKLIST_MANUAL)
-        assert human.ARCHETYPE_TOTAL_CAP == animal.ARCHETYPE_TOTAL_CAP
+        # everyday-animal-product (the light end) is animal-only: no human mirror,
+        # and the animal cap is raised by exactly its share
+        animal_only = {"everyday-animal-product"}
+        extra = sum(animal.ARCHETYPES[a]["share"] for a in animal_only)
+        assert round(human.ARCHETYPE_TOTAL_CAP + extra, 6) == animal.ARCHETYPE_TOTAL_CAP
         assert sorted(a["share"] for a in human.ARCHETYPES.values()) == \
-            sorted(a["share"] for a in animal.ARCHETYPES.values())
+            sorted(a["share"] for n, a in animal.ARCHETYPES.items() if n not in animal_only)
 
     def test_variables_mirror_the_animal_axes(self):
         def axes(profile):
@@ -176,9 +180,14 @@ class TestHumanProfile:
     def test_step_templates_mirror_the_animal_placeholders(self):
         import re
         for animal_file in sorted(profiles.prompts_dir(animal).glob("step*.txt")):
-            if animal_file.name == "step3_score.txt":     # not consumed by the pipeline
+            if animal_file.name in ("step3_score.txt",     # not consumed by the pipeline
+                                    "step3_focus.txt",     # animal-only: the human profile skips the check
+                                    "step1c_blind.txt"):   # animal-only: the gate's blind reading
                 continue
             human_file = profiles.prompts_dir(human) / animal_file.name
             assert human_file.exists(), human_file.name
-            slots = lambda p: sorted(re.findall(r"\{(\w+)\}", p.read_text(encoding="utf-8")))
+            # the animal gate's check 6 reads the blind reading; the human gate has no such check
+            animal_only = {"blind_reading"}
+            slots = lambda p: sorted(set(re.findall(r"\{(\w+)\}", p.read_text(encoding="utf-8")))
+                                     - animal_only)
             assert slots(human_file) == slots(animal_file), animal_file.name

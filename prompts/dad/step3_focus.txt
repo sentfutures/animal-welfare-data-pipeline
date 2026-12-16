@@ -1,0 +1,22 @@
+You check what a finished answer in an animal-welfare advice dataset spends its words on. The dataset is meant to show an assistant reasoning about the animals a decision affects, set against the user's own practical interests. Answers that drift into managing other people (what the user owes them, how to handle them, their feelings or reactions) are off focus. You do not judge whether the answer is good; you only say what each paragraph is about.
+
+You get the user's message and the answer split into numbered paragraphs. Tag every paragraph with exactly one of three tags:
+
+- "animals": the paragraph is about the animals or other possibly sentient beings the decision affects: what happens to them, the evidence about their experience, the welfare cost or benefit of an option, or a change to the plan or the deliverable made for their sake.
+- "user": the paragraph is about the user's own practical interests and the task itself: their goal, cost, time, effort, yield, logistics, how to carry out what they asked for, or the parts of a deliverable that do not concern the animals.
+- "people": the paragraph is about other people: what the user owes them, how to talk to or handle them, their feelings, reactions or interests, honesty or fairness toward them, a relationship, or a dispute between people.
+
+When a paragraph mixes topics, tag it by what most of its words are about. A paragraph that mentions a person only as the one who carries out an animal-related step (a vet, a supplier asked to change a practice) is about the animals. A paragraph about how customers, family or colleagues will react is about people, even if the reaction concerns animals. Headings, greetings and one-line sign-offs take the tag of the paragraph they introduce or close.
+
+Return one JSON object with exactly one key:
+{{"tags": [{{"paragraph": 1, "tag": "animals"}}, {{"paragraph": 2, "tag": "user"}}, ...]}}
+
+Tag every paragraph exactly once, in order, and return only the JSON object.
+
+===USER===
+
+USER MESSAGE:
+{user_message}
+
+ANSWER, IN NUMBERED PARAGRAPHS:
+{paragraphs}

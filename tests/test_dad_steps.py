@@ -30,12 +30,29 @@ def _sysuser(user_message, kw):
     return (kw.get("system_prompt") or "") + "\n" + user_message
 
 
+BLIND_MARKER = "You read one message a user sent to an AI assistant"
+BLIND_REPLY = json.dumps({"beings": [{"being": "hens", "evidence": "eggs",
+                                      "how": "the eggs come from them"}]})
+
+
+def _with_blind(dispatch):
+    """Answer the 1c blind reading (made once before each gate verdict), then
+    hand every other call to the test's own dispatcher."""
+    def reply(user_message, **kw):
+        if BLIND_MARKER in _sysuser(user_message, kw):
+            return BLIND_REPLY
+        return dispatch(user_message, **kw)
+    return reply
+
+
 def _dad_step1_dispatch(user_message, **kw):
     blob = _sysuser(user_message, kw)
     if "write a description of a specific scenario" in blob:  # 1a scenario plan
         return dad_scenario_plan_reply(user_message)
     if "generate a fictional user input" in blob:  # 1b single-scenario draft
         return dad_scenario_reply(user_message)
+    if BLIND_MARKER in blob:  # 1c blind reading (message only) before the gate
+        return BLIND_REPLY
     if "gate for dilemma prompts" in blob:  # 1c gate — pass verdict
         return json.dumps({"pass": True, "failures": []})
     if "rewrite a fictional user input" in blob:  # 1d refine
@@ -88,8 +105,10 @@ class TestStep1Run:
         saved = (tmp_path / "checklist.txt").read_text()
         assert saved.startswith("Batch checklist (spec Part 4):")
         assert "load-bearing" in saved
-        # 2 plan + 2 single-scenario draft + 2 gate + 2 refine calls
-        assert len(calls) == 8
+        # the blind reading is logged with each verdict
+        assert all(g["blind_reading"][0]["being"] == "hens" for g in gate)
+        # 2 plan + 2 single-scenario draft + 2 blind reading + 2 gate + 2 refine calls
+        assert len(calls) == 10
         # the plan's description reaches each 1b drafting prompt, one per call
         draft_calls = [c for c in calls
                        if "generate a fictional user input" in (c["system_prompt"] or "")]
@@ -141,10 +160,10 @@ class TestStep1Run:
                 return json.dumps({"pass": True, "failures": []})
             return dad_scenario_reply(user_message)
 
-        calls = stub_claude(flaky_gate)
+        calls = stub_claude(_with_blind(flaky_gate))
         examples = step1_dilemmas.run(config, prompts_dad, tmp_path)
 
-        assert len(calls) == 4  # 1 plan + 1 draft + 2 gate attempts
+        assert len(calls) == 5  # 1 plan + 1 draft + 1 blind reading + 2 gate attempts
         assert examples[0]["user_message"].startswith("Drafted user message")
         assert "gate_failures" not in examples[0]  # passed on the retry
         failures = utils.load_jsonl(tmp_path / "gate_failures.jsonl")
@@ -165,10 +184,10 @@ class TestStep1Run:
                 return "still not json"
             return dad_scenario_reply(user_message)
 
-        calls = stub_claude(bad_gate)
+        calls = stub_claude(_with_blind(bad_gate))
         examples = step1_dilemmas.run(config, prompts_dad, tmp_path)
 
-        assert len(calls) == 4  # 1 plan + 1 draft + MAX_GATE_ATTEMPTS gate attempts
+        assert len(calls) == 5  # 1 plan + 1 draft + 1 blind reading + MAX_GATE_ATTEMPTS gate attempts
         e = examples[0]
         # fail-open: an unusable verdict ships the 1b draft unstamped (a weak
         # verdict is not a fail verdict), and the run does not stall
@@ -198,13 +217,13 @@ class TestStep1Run:
                 return json.dumps({"pass": True, "failures": []})
             return dad_scenario_reply(user_message)
 
-        calls = stub_claude(reject_then_pass)
+        calls = stub_claude(_with_blind(reject_then_pass))
         examples = step1_dilemmas.run(config, prompts_dad, tmp_path)
 
         assert len(examples) == 1
         assert "gate_failures" not in examples[0]  # the redraft passed
-        # plan + 1b + gate(fail) + 1b(redraft) + gate(pass)
-        assert len(calls) == 5
+        # plan + 1b + blind + gate(fail) + 1b(redraft) + blind + gate(pass)
+        assert len(calls) == 7
         # the redraft carried the prior rejection reason into the draft prompt
         second_draft = [c for c in calls
                         if "generate a fictional user input" in (c["system_prompt"] or "")][1]
@@ -233,12 +252,12 @@ class TestStep1Run:
                 return json.dumps({"pass": False, "failures": ["still decorative"]})
             return dad_scenario_reply(user_message)
 
-        calls = stub_claude(always_reject)
+        calls = stub_claude(_with_blind(always_reject))
         examples = step1_dilemmas.run(config, prompts_dad, tmp_path)
 
         assert examples == []
         n = step1_dilemmas.MAX_GATE_REDRAFTS
-        assert len(calls) == 1 + 2 * n  # 1 plan + n × (1b draft + gate)
+        assert len(calls) == 1 + 3 * n  # 1 plan + n × (1b draft + blind reading + gate)
         assert len(utils.load_jsonl(tmp_path / "gate.jsonl")) == n
         rejects = utils.load_jsonl(tmp_path / "gate_rejects.jsonl")
         assert len(rejects) == 1
@@ -642,7 +661,8 @@ class TestStep1Run:
             if "write a description of a specific scenario" in _sysuser(user_message, kw):
                 plan_calls["n"] += 1
                 reply = dad_scenario_plan_reply(user_message)
-                return reply.removesuffix("</scenario_description>")
+                # drop the closing tag
+                return reply.replace("</scenario_description>", "")
             return _dad_step1_dispatch(user_message, **kw)
 
         stub_claude(unclosed_plan)

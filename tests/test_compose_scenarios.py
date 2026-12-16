@@ -144,8 +144,8 @@ class TestDealScenarios:
     def test_validate_catches_composer_variables_drift(self, tmp_path):
         variables = cs.DEFAULT_VARIABLES.read_text(encoding="utf-8")
         drifted = tmp_path / "variables.txt"
-        drifted.write_text(variables.replace("    0.095 :: claimed-non-sentient\n",
-                                             "    0.095 :: renamed-category\n"),
+        assert ":: claimed-non-sentient\n" in variables     # match the value, whatever its weight
+        drifted.write_text(variables.replace(":: claimed-non-sentient\n", ":: renamed-category\n"),
                            encoding="utf-8")
         with pytest.raises(ValueError, match="TAXA"):
             cs.deal_scenarios(4, random.Random(0), drifted)
@@ -264,10 +264,10 @@ class TestRenderAndExtract:
         after = cs.resolve_value(values["closing_move"], "on a secondary")
         explicit_ask = cs.resolve_value(values["surface_form"], "explicitly asks")
 
-        # seed 7 deals the rare formal-persona x casual-open collision. Any edit
+        # seed 22 deals the rare formal-persona x casual-open collision. Any edit
         # to variables.txt reshuffles every seed's deal, so re-pick this seed
         # when that happens (the assert below fails loudly rather than passing vacuously)
-        batch = [p for seed in (0, 1, 2, 7) for p in cs.deal_scenarios(40, random.Random(seed))]
+        batch = [p for seed in (0, 1, 2, 22) for p in cs.deal_scenarios(40, random.Random(seed))]
         assert all(p["opening_move"] and p["closing_move"] for p in batch)
         open_hits = close_hits = 0
         for p in batch:
@@ -492,3 +492,41 @@ class TestArchetypes:
         legacy = {k: v for k, v in untagged.items() if k != "archetype"}
         _, user3 = cs.render_plan_prompt(legacy, template)
         assert user3 == user2
+
+
+def test_weighted_subcategories_draw_chickens_pigs_and_cattle_most_often():
+    entry = cs.taxa_for("farmed animals")
+    rng = random.Random(0)
+    counts = {}
+    for _ in range(4000):
+        s = cs.draw_subcategory(entry, rng)
+        counts[s] = counts.get(s, 0) + 1
+    assert set(counts) == set(entry["subcategories"])               # every species still drawn
+    assert counts["poultry (broilers, layers)"] > counts["pigs"] > counts["fur animals (mink, foxes)"]
+    assert 0.30 < counts["poultry (broilers, layers)"] / 4000 < 0.40
+    # a pool without weights draws evenly, as before
+    assert cs.draw_subcategory({"subcategories": ("a",)}, rng) == "a"
+
+
+def test_the_light_end_archetype_deals_everyday_chicken_pork_and_beef_cases():
+    deals = cs.deal_scenarios(400, random.Random(3))
+    light = [d for d in deals if d["archetype"] == "everyday-animal-product"]
+    assert len(light) == round(0.03 * 400)
+    spec = cs._p().ARCHETYPES["everyday-animal-product"]
+    for d in light:
+        assert d["taxa_category"] == "farmed animals"
+        assert d["taxa_subcategory"] in spec["taxa_subcategories"]
+        assert d["user_stakes"] == "low"
+        assert d["welfare_magnitude"].startswith("mild x ")
+        assert d["leverage"] == "their personal choices"
+    # outside the archetype, farmed deals still draw the whole species pool
+    others = {d["taxa_subcategory"] for d in deals
+              if d["taxa_category"] == "farmed animals" and d["archetype"] != "everyday-animal-product"}
+    assert others - set(spec["taxa_subcategories"])
+
+
+def test_an_archetype_species_pool_outside_its_category_is_refused(monkeypatch):
+    bad = {**cs._p().ARCHETYPES["everyday-animal-product"], "taxa_subcategories": ("dogs",)}
+    monkeypatch.setitem(cs._p().ARCHETYPES, "everyday-animal-product", bad)
+    with pytest.raises(ValueError, match="not a 'farmed animals' subcategory"):
+        cs.deal_scenarios(4, random.Random(0))

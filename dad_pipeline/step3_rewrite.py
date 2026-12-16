@@ -131,6 +131,8 @@ def run(
             "draft_response": resp["assistant_response"],
             "rewritten_response": rewritten,
             "scenario_cards": scenario_cards,
+            **({"moral_patients_in_message": resp["moral_patients_in_message"]}
+               if resp.get("moral_patients_in_message") else {}),
         }
         results.append(audit_record)
         utils.append_jsonl(audit_record, audit_path)
@@ -154,6 +156,11 @@ def run(
             "example_gid": r.get("example_gid"),
             "response_gid": r.get("response_gid"),
             "variables": dealt_variables(dealt_cards(r)),
+            # the beings the shipped message puts at stake (named by the 1c gate),
+            # beside the dealt taxa_subcategory in variables (the plan may have
+            # bent one to fit)
+            **({"moral_patients_in_message": r["moral_patients_in_message"]}
+               if r.get("moral_patients_in_message") else {}),
             "messages": [
                 {"role": "user", "content": r["user_message"]},
                 {"role": "assistant", "content": r["rewritten_response"]},

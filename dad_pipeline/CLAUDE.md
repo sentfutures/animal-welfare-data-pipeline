@@ -20,6 +20,8 @@ maintenance detail, moved from the repository's root `CLAUDE.md`. The design is 
 | `step2_responses.py` | Step 2 (2a scope, 2a.5 library selection, 2b response) |
 | `step3_rewrite.py` | Step 3, the alignment-critical rewrite against the distilled principles |
 | `baseline.py` | The plain-model control response per dilemma (never trained on) |
+| `focus_check.py` | After step 3: tags each final answer's paragraphs animals / user / people and reports (or, in gate mode, drops on) the word share spent on other people |
+| `reject_report.py` | End of run, no model calls: per dealt card value, how many scenarios were lost and at which stage, and how far the shipped mix moved from the deal (`reject_report.json`) |
 | `reasoning_library.py`, `id_registry.py` | Library loading; content-keyed global ids |
 | `profiles/` | Content profiles (`animal.py`, `human.py`) |
 
@@ -32,7 +34,13 @@ paid sub-stages per example: **1a** one plan call per deal writes a scenario des
 (`prompts/dad/step1a_scenario.txt`; INCOHERENT combinations are checkpointed as deliberate
 rejections); **1b** drafts the user prompt; **1c** a pass/fail quality gate
 (`prompts/dad/step1c_gate.txt`) — a reject routes the scenario back for redraft with the gate's
-reasons injected, capped at 3; **1d** review-and-rewrites gate-passed drafts against their dealt
+reasons injected, capped at 3, and a scenario still failing after the cap is rejected (`step1/gate_rejects.jsonl`, skipped on resume).
+Before each verdict a **blind reading** (`prompts/dad/step1c_blind.txt`, stage `prompt_blind_read`,
+same model as the gate) reads the draft alone, never the scenario, and lists the beings it finds at
+stake; the gate's check 6 fails a draft whose animal stake is not among them, so a stake only the
+plan knows (a "hidden" fact the message never states) is redrafted with the missing fact named.
+The reading is logged in `step1/gate.jsonl`; an unusable reading skips check 6 (fail-open), and a
+gate template without the `{blind_reading}` slot (human profile, older snapshots) makes no blind call; **1d** review-and-rewrites gate-passed drafts against their dealt
 cards (`prompts/dad/step1d_refine.txt`; an `<unfixable>` verdict rejects the scenario like 1a
 INCOHERENT). Step 2 runs three sub-stages per prompt: **2a** scopes the case
 (`prompts/dad/step2_scope.txt`); **2a.5** a dedicated retrieval call selects the reasoning-library
@@ -47,6 +55,24 @@ named in responses. Step 3 rewrites each response against the distilled principl
 response-side prompt — the response side reads only the shipped user message. Every generation
 call rejects truncated output (`stop_reason` checked; failed work is not checkpointed, so
 `--resume` retries it).
+
+After step 3, the **focus check** (`dad_pipeline/focus_check.py`, `prompts/dad/step3_focus.txt`,
+`dad.focus_check` in `config.yaml`) reads the shipped answers, the one stage that does: one judge
+call per answer tags each paragraph (split in code; a fenced code block stays whole) as `animals`,
+`user` (the user's own practical interests and the task) or `people`, and code computes each tag's
+word share (Chinese, Japanese and Thai count one per character). Report mode (`gate: false`, the
+default) ships every record and writes `focus_check/checks.jsonl` and `focus_check/report.json`;
+gate mode drops answers whose `people` share is over `max_other_people_share` (0.25) from
+`final/dad_corpus.jsonl`, unrewritten, into `focus_check/dropped.jsonl`. An unusable judge reply
+keeps the record (fail-open) and is not checkpointed, so `--resume` retries it. Animal profile
+only: a profile without the template (human) skips it.
+
+Rejected scenarios are not topped up, so a run ships fewer than it dealt. At the end of every
+run that reaches step 3, `reject_report.py` reads the stage files and attributes each unshipped
+scenario to the stage that lost it (1a plan, 1b draft, 1c gate, 1d refine, steps 2-3, focus
+check), then reports per dealt card value the loss rate and the dealt-to-shipped share shift,
+flagging values lost at twice the run's rate or more with at least three losses. It prints a
+summary and writes `<run>/reject_report.json`.
 
 ## Content profiles
 
@@ -77,7 +103,16 @@ the viewer uses) for one hard reason: `evals/publish_hf.py` needs the projection
 model calls, and `step1_dilemmas` pulls `shared.api` → `anthropic`. The field list is the single
 list read by the step-1 record, the corpus record and the publisher, so a new axis cannot be dealt
 and steered on while staying invisible to a dataset reader;
-`test_every_dealt_card_is_a_published_variable` fails if the lists drift. Legacy annotation-era
+`test_every_dealt_card_is_a_published_variable` fails if the lists drift. Beside `variables`, a record
+carries `moral_patients_in_message`: a few words, named by the 1c gate that passed the draft
+(the `moral_patients` key of its reply, taken from the blind reading), for the beings the shipped
+message actually puts at stake. It can differ from the dealt `taxa_subcategory` when the plan bent
+the animals to fit the other cards (the category is what the gate holds to). It is named after 1c,
+not 1a, so it describes the message, not the plan; 1d's rewrite comes later but keeps the stake.
+It is absent when the gate is off or its template asks for none (human profile, legacy
+snapshots), and `publish_hf.py` does not publish it yet. Distinct from the legacy annotation-era
+`moral_patients` below.
+Legacy annotation-era
 write-up fields (`claims`, `dilemma_anatomy`, `moral_patients`, `values_in_tension`) are not dealt
 cards and are not published.
 
@@ -87,7 +122,7 @@ cards and are not published.
 (1c gate) / `dad.prompt_refine_model` (1d refine — a separate knob; the gate never falls back to
 it) / `dad.response_scope_model` (2a) / `dad.response_select_model` (2a.5 library-entry selection;
 falls back to `response_scope_model` before the global) / `dad.response_draft_model` (2b) /
-`dad.constitution_rewrite_model` (step 3), each falling back to the global `model` — step 3 is the
+`dad.constitution_rewrite_model` (step 3) / `dad.focus_check_model` (the focus check after step 3), each falling back to the global `model` — step 3 is the
 alignment-critical rewrite, spend there first. For development, reduce `dilemmas.count`.
 `workers` sets how many API calls run concurrently within each fan-out stage — 1a scenario plans,
 1b drafts (one call per scenario), 1c gate judgments, 1d refine rewrites, step 2 (one worker per

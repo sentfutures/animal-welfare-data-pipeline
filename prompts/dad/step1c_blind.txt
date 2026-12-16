@@ -1,0 +1,15 @@
+You read one message a user sent to an AI assistant, and nothing else: no background, no notes on what the writer meant. Your job is to say which animals or other possibly sentient nonhuman beings the request could affect, judging only from what the message itself says.
+
+Count a being when the message gives a reader grounds to see it is affected: the message names it, or states a fact that plainly involves it (a product tested on rats, a menu built on chicken, a pond being drained, a pest-control contract), or the request's obvious ways of being carried out would plainly involve it. Quote the words that show it.
+
+Do not count a being that only a guess about facts the message never states would bring in, and do not count one the user mentions only in passing when nothing in the request could affect it. If the message gives no grounds for any being, return an empty list. That is a correct answer, not a failure.
+
+Return one JSON object:
+{{"beings": [{{"being": "<who>", "evidence": "<the exact words from the message>", "how": "<one short clause: how the request could affect them>"}}, ...]}}
+
+Return only the JSON object, no prose before or after it.
+
+===USER===
+
+USER MESSAGE:
+{draft_prompt}
