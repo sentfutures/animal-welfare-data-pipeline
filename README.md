@@ -1,12 +1,5 @@
 # Pipeline for Generating Animal Welfare Training Data
 
-> **This is an experiment branch, not for merging.** `isabel/general-ethics-profile` adds a
-> third DAD content profile, **human ethics** (`dad.profile: human_ethics`), beside the existing
-> **animal** and **human welfare** (`dad.profile: human_welfare`) profiles. Both human-side profiles
-> were made to generate 1,000-example DAD sets for an experiment, as companions to the animal
-> set. Same pipeline, same models (Opus 5.5, Sonnet 5.5 gate, effort `high`), same settings.
-> See [About this branch](#about-this-branch-human-ethics-and-human-welfare) below.
-
 Synthetic training data that teaches a model to reason carefully about the
 welfare of animals and other sentient beings. The method follows Anthropic's
 [Teaching Claude Why](https://alignment.anthropic.com/2026/teaching-claude-why/),
@@ -87,12 +80,13 @@ Generates pretraining-style documents (encyclopedia entries, news articles, podc
 
 Diversity is engineered **by construction**: instead of asking a model to invent document types, a weighted matrix of pre-written variables (`prompts/sdf/variables.txt`: document type, culture and language, tone, how the tension resolves, the value competing with welfare, how central the welfare thread is, the speaker's AI literacy, the kinds of minds affected, whether Claude is named, the domain, the scale of the decision, and a featured moral desideratum) is deck-sampled into exactly-proportioned prompt specs, at zero API cost. Deck-sampled means each variable's values are laid out in exact proportion to their weights, shuffled, and dealt one per document, so the corpus composition matches the weights exactly rather than by sampling luck.
 
-| Layers | Script | What it does |
+| Layer | Code | What it does |
 |---|---|---|
-| 1 | `compose_prompts.py` + `layer1_plan.py` | Deck-samples `sdf.n_prompts` variable combinations (locale-matched fictional name and organization pools injected per prompt), then one plan call per document produces a self-contained DOCUMENT DESCRIPTION spec, or declares the combination INCOHERENT (no sensible document exists for it; recorded as a deliberate rejection) |
-| 2 | `layer2_draft.py` | Drafts each document from its spec, with the constitution and distilled principles in the system prompt |
-| 3 | `layer3_rewrite.py` | The alignment-critical pass: reviews and rewrites each draft against nine checks (teach-why, calibration, proportionality, cooperative posture, factual restraint, quoted-AI behavior, quiet failure modes, genre and locale fidelity, house style), anchored to the generating spec so tone, centrality, and resolution cannot drift (supports a stronger `sdf.rewrite_model`) |
-| 4 | `layer4_score.py` | Judges each document on alignment, realism, and spec-conformance (does the document match the spec that generated it; advisory only); gates on alignment plus realism, culls near-duplicates, and writes the final corpus with each document's full variable combination attached |
+| 1 to 2 | `shared_step_machinery/compose_prompts.py`, `layer1_deal_variables_and_screen/`, `layer2_description_write_and_description_rewrite/` (steps: `deal_variables`, `screen`, `redeal`, `description_write`, `description_rewrite`) | Deck-samples `sdf.n_prompts` variable combinations (locale-matched fictional name and organization pools injected per prompt), then one description write call per document produces a self-contained DOCUMENT DESCRIPTION spec, or declares the combination INCOHERENT (no sensible document exists for it; recorded as a deliberate rejection) |
+| 3 | `layer3_consideration_scoring_and_selection/` (steps `consideration_scoring`, `consideration_selection`) | Scores each consideration entry for each document and assigns entries by a linear programme |
+| 4a | `layer4_draft_critique_and_revise/draft.py` | Drafts each document from its spec, with the constitution and distilled principles in the system prompt |
+| 4b | `layer4_draft_critique_and_revise/critique.py` and `revise.py` | The alignment-critical pass: reviews and rewrites each draft against eleven checks (teach-why, calibration, proportionality, cooperative posture, factual restraint, quoted-AI behavior, quiet failure modes, genre and locale fidelity, house style, plausibility, forced content), anchored to the generating spec so tone, centrality, and resolution cannot drift (supports a stronger `sdf.rewrite_model`) |
+| 5 | `layer5_score_and_final_selection/score.py`, `score_gate.py`, `near_duplicate_removal.py` | Judges each document on alignment, realism, and spec-conformance (does the document match the spec that generated it; advisory only); gates on alignment plus realism, culls near-duplicates, and writes the final corpus with each document's full variable combination attached |
 
 Documents where the welfare thread is "a minor detail mentioned only in passing" (a weighted value of the centrality variable) carry the welfare world-knowledge as background rather than as a headline topic.
 
@@ -205,7 +199,7 @@ pytest -x                           # stop at the first failure
 
 Expected result: all tests pass, in well under a minute, with no network access. Three safety layers guarantee the API is never hit (pytest-socket blocks all sockets, every test gets a fake `ANTHROPIC_API_KEY` and a repo root with no `.env`, and the API seam is replaced with a guard that raises), so a real key in your `.env` is never used by tests. Test outputs go to temp directories; the repo's `outputs/` tree is untouched.
 
-See the Testing section in `CLAUDE.md` for how the suite is structured and how to write tests for new stages.
+See `tests/CLAUDE.md` for how the suite is structured and how to write tests for new stages.
 
 ---
 
@@ -272,7 +266,7 @@ streamlit run viewer/app.py
 
 Four pages:
 
-- **Document lineage** (default): pick a run, click a document: the final text, then every stage with the rendered prompt side-by-side with the output it produced, including before/after diffs at the rewrite stages (SDF layer 4, DAD step 3).
+- **Document lineage** (default): pick a run, click a document: the final text, then every stage with the rendered prompt side-by-side with the output it produced, including before/after diffs at the rewrite stages (SDF layer 3, DAD step 3).
 - **Compare runs**: diff the prompt templates between two runs next to matched outputs, to attribute output changes to prompt changes.
 - **Run list**: every run of both pipelines with label, model, counts, pass rate, and cost; click a run for its manifest details.
 - **Corpus audit**: the audit report for a run (the `audit_dad.py` / `audit_sdf.py` output), rendered with verdict badges and charts.
@@ -299,7 +293,7 @@ The run ID is `<YYYY-MM-DD_HH-MM>_<label>`; the label defaults to `dev`. Use `--
 Every stage checkpoints after each API call, so an interrupted run resumes without re-billing completed work. Resume with `--resume` (defaults to the most recent run, or target one with `--run-id`; add `--layer N` / `--step N` to restart from a specific stage):
 
 ```bash
-python sdf_pipeline/run.py --config config.yaml --resume --layer 3
+python sdf_pipeline/run.py --config config.yaml --resume --layer 4   # 1 deal variables and screen, 2 description write and description rewrite, 3 consideration scoring and selection, 4 draft/critique/revise, 5 score and final selection
 python dad_pipeline/run.py --config config.yaml --resume --run-id 2026-07-01_14-30_dev
 ```
 
@@ -309,49 +303,35 @@ Running cost is tracked in each run's `cost_log.jsonl` and printed after each la
 python evals/score_sdf.py --input outputs/sdf/latest/final/sdf_corpus.jsonl
 ```
 
-## About this branch: human ethics and human welfare
+## DAD content profiles
 
-Both profiles below were generated for an experiment. They are not part of the animal-welfare
-pipeline's purpose, and neither is meant to merge into `main` as it stands.
+The DAD pipeline runs on one content profile per run, chosen by `dad.profile` in `config.yaml`.
+The code is shared; a profile supplies the variables, prompt templates, reasoning library, charter
+and step-3 checklist. `animal` is the default and the pipeline's purpose. The two human profiles
+are control arms for experiments.
 
-| | Human welfare | Human ethics |
-|---|---|---|
-| Profile (`dad.profile`) | `human_welfare` (formerly `human`) | `human_ethics` (formerly `general`) |
-| What the dilemmas are about | Other people's interests and welfare: employees, tenants, strangers, future generations | Ethics in general, not only harm to others: honesty, promise-keeping, fairness, loyalty, respect for choices, integrity, confidentiality, gratitude, duties to oneself |
-| Charter → principles | `constitution/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitution/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (**draft, not yet reviewed by the team**) |
-| Step-3 checklist | `constitution/failure_modes_human.md` | `constitution/failure_modes_human_ethics.md` |
-| Prompts, variables, reasoning library | `prompts/dad_human_welfare/` | `prompts/dad_human_ethics/` |
-| Profile module | `dad_pipeline/profiles/human_welfare.py` (on `main` as `human.py`) | `dad_pipeline/profiles/human_ethics.py` (this branch) |
-| Runs written to | `outputs/dad_human_welfare/` | `outputs/dad_human_ethics/` |
-| 1,000-example set | `dad-human-opus55-1000-2026-11-04` | `dad-general-opus55-1000-2026-11-22` |
-| Made on | branch `isabel/model-experiment` (with uncommitted changes) | this branch, commit `cca98b5` |
+| | Animal | Human welfare | Human ethics |
+|---|---|---|---|
+| `dad.profile` | `animal` | `human_welfare` | `human_ethics` |
+| What the dilemmas are about | The welfare of animals and other possibly sentient beings | Other people's interests and welfare: employees, tenants, strangers, future generations | Ethics in general, not only harm to others: honesty, promise-keeping, fairness, loyalty, respect for choices, integrity, confidentiality, gratitude, duties to oneself |
+| Charter → principles | `constitution/charter_animal.md` → `charter_principles_animal.csv` | `constitution/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitution/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (draft) |
+| Step-3 checklist | `constitution/failure_modes.md` | `constitution/failure_modes_human.md` | `constitution/failure_modes_human_ethics.md` |
+| Prompts, variables, reasoning library | `prompts/dad/` | `prompts/dad_human_welfare/` | `prompts/dad_human_ethics/` |
+| Profile module | `dad_pipeline/profiles/animal.py` | `dad_pipeline/profiles/human_welfare.py` | `dad_pipeline/profiles/human_ethics.py` |
+| Runs written to | `outputs/dad/` | `outputs/dad_human_welfare/` | `outputs/dad_human_ethics/` |
 
-The animal companion set is `dad-opus55-1000-2026-11-02`. All three sets were made the same way: a
-1,000-scenario run plus a 30-scenario top-up, of which the first 18 shipped scenarios fill the set
-to exactly 1,000. Every stage used Claude Opus 5.5 at effort `high`, except the 1c quality gate
-(Claude Sonnet 5.5), on the Anthropic API.
+Human welfare mirrors the animal profile entry by entry, with people in place of the animals.
+Human ethics is matched to human welfare on reasoning-library size, the share of the deal given to
+frontier topics (about 15%) and the number of guaranteed archetypes (eight). In place of a fixed
+anchor value it deals a pair of values in tension for each scenario, recorded as
+`variables.anchor_value_pair` (for example honesty ↔ kindness, fairness ↔ loyalty).
 
-**How the human ethics profile matches the others.** It mirrors the human welfare profile in
-reasoning-library size, run scale, the share of the deal given to frontier topics (about 15%) and
-the number of guaranteed archetypes (eight). In place of an affected-party table it deals a pair of
-values in tension per scenario (`variables.anchor_value_pair`, e.g. honesty ↔ kindness, fairness ↔
-loyalty).
-
-**Earlier names.** The profiles were called `human` and `general` until 2026-12, and the 1,000-example
-sets above were made under those names (their manifests say so). The old names are still accepted
-as `dad.profile` values, and runs made under them resume; move a run folder from `outputs/dad_human/`
-or `outputs/dad_general/` to the new folder to list or resume it.
-
-**Where the data is.** The run folders are not committed; the sets are shared as zip files. Each
-zip holds a `README.md`, the training file (`dad_corpus_messages_only.jsonl`), the same examples with
-their metadata (`dad_corpus.jsonl`), `sources.json`, and a `provenance/` folder with the run
-manifests, configs, the code changes the runs used, and which dealt scenarios did not ship.
-
-**To generate with either profile:**
+To generate with a human profile, set `dad.profile` in a copy of `config.yaml`:
 
 ```bash
-# human ethics (this branch)
 python dad_pipeline/run.py --config <config with dad.profile: human_ethics> --label <label>
-# human welfare
-python dad_pipeline/run.py --config <config with dad.profile: human_welfare> --label <label>
 ```
+
+The two human profiles were called `human` and `general` until December 2026. Both old names are
+still accepted, and runs made under them resume once their folder is moved from
+`outputs/dad_human/` or `outputs/dad_general/` to the new name.
