@@ -12,9 +12,9 @@ A section-by-section *reading* of the constitution for animal-welfare implicatio
 
 The two markdown files are joined **in memory** (`load_full_constitution()`) wherever the full text is needed — in practice only the viewer and legacy runs now, since no pipeline sends the full constitution plus reading (see "How the constitution reaches generation calls" below). They are never combined on disk.
 
-## `charter_animal.md`, `charter_human.md` and their principles
+## `charter_animal.md`, `charter_human_welfare.md`, `charter_human_ethics.md` and their principles
 
-The DAD pipeline's guiding documents, one per profile: prose charters written about an assistant named Gemma. `charter_principles_animal.csv` and `charter_principles_human.csv` distill them into the step-3 rewrite standard, with columns `number`, `principle`, `application` (what the principle commits a response to) and `charter_excerpts` (the verbatim charter passages it distills, joined by ` [...] `; a test checks every one against the charter). The SDF pipeline does not read them, and DAD runs made before them keep the constitution principles below.
+The DAD pipeline's guiding documents, one per profile: prose charters written about an assistant named Gemma. `charter_principles_animal.csv`, `charter_principles_human_welfare.csv` and `charter_principles_human_ethics.csv` distill them into the step-3 rewrite standard, with columns `number`, `principle`, `application` (what the principle commits a response to) and `charter_excerpts` (the verbatim charter passages it distills, joined by ` [...] `; a test checks every one against the charter). The SDF pipeline does not read them, and DAD runs made before them keep the constitution principles below.
 
 ## `constitution_principles.csv`
 
@@ -30,7 +30,9 @@ This distillation was produced *from* the two documents above, with the full con
 
 A checklist of twelve recurring animal-welfare reasoning failures (not noticing a stake, mentioning welfare without weighing it, treating species or ecosystems as the unit of welfare, scale-blindness, and so on), each with the general principle it conflicts with and an observed model response where one is documented. It is deliberately written against no particular guiding document, so it applies unchanged when another constitution is swapped in. `load_failure_modes()` returns it verbatim; it is embedded as the `<failure_modes>` block of the SDF layer-3 rewrite prompt. The same twelve failures are the source of the SDF `{failure_mode_avoided}` variable. The DAD step-3 rewrite prompt embeds it the same way, as `{failure_modes}`.
 
-`failure_modes_human.md` is the human-ethics profile's mirror of it, entry by entry, with the people a decision affects in place of the animals; the DAD and SDF human profiles both name it as `FAILURE_MODES_FILENAME` (for SDF it is the layer-3 `<failure_modes>` block, and the source of the human `{failure_mode_avoided}` axis). It has no observed model responses yet. `constitution_principles_human.csv` likewise grounds both human profiles: the DAD human profile's legacy principles file, and the SDF human profile's live `PRINCIPLES_FILENAME` (rendered into layers 2–3 in place of `constitution_principles.csv`).
+`failure_modes_human.md` is the human welfare profile's mirror of it, entry by entry, with the people a decision affects in place of the animals; the DAD `human_welfare` and SDF `human` profiles both name it as `FAILURE_MODES_FILENAME` (for SDF it is the layer-3 `<failure_modes>` block, and the source of the human `{failure_mode_avoided}` axis). It has no observed model responses yet. `constitution_principles_human.csv` likewise grounds both human profiles: the DAD `human_welfare` profile's legacy principles file, and the SDF human profile's live `PRINCIPLES_FILENAME` (rendered into layers 2–3 in place of `constitution_principles.csv`).
+
+`failure_modes_human_ethics.md` is the DAD `human_ethics` profile's checklist: common ways AI models fall short on an everyday or professional ethical question (honesty, promises, fairness, loyalty, respect for others' choices). It is its own list, not a mirror of `failure_modes.md`, and only that profile reads it.
 
 ## How the constitution reaches generation calls
 

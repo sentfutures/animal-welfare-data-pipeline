@@ -1,16 +1,19 @@
-"""The human-ethics DAD profile: the animal profile's tables mirrored entry by
+"""The human-welfare DAD profile: the animal profile's tables mirrored entry by
 entry, with the people a decision affects in place of the animals. Same table
 shapes, same shares, same axis constraints; only the content differs. See
 dad_pipeline/profiles/__init__.py for what a profile is."""
 
-NAME = "human"
-PROMPTS_SUBDIR = "dad_human"                 # prompts/dad_human/
-OUTPUT_SUBDIR = "dad_human"                  # outputs/dad_human/runs/
-CHARTER_FILENAME = "charter_human.md"
-PRINCIPLES_FILENAME = "charter_principles_human.csv"   # step-3 principles, distilled from the charter
-# Runs snapshotted before the charter carry this file instead; step 3 and
-# the viewer fall back to it so an older run keeps its own principles.
-LEGACY_PRINCIPLES_FILENAMES = ("constitution_principles_human.csv",)
+NAME = "human_welfare"                       # formerly "human" (still accepted, see ALIASES)
+PROMPTS_SUBDIR = "dad_human_welfare"         # prompts/dad_human_welfare/
+OUTPUT_SUBDIR = "dad_human_welfare"          # outputs/dad_human_welfare/runs/
+CHARTER_FILENAME = "charter_human_welfare.md"
+PRINCIPLES_FILENAME = "charter_principles_human_welfare.csv"   # step-3 principles, distilled from the charter
+# Runs snapshotted under earlier file names carry these instead, newest first
+# (the charter principles before the rename, then the pre-charter constitution
+# principles); step 3 and the viewer fall back to them so an older run keeps
+# its own principles.
+LEGACY_PRINCIPLES_FILENAMES = ("charter_principles_human.csv", "constitution_principles_human.csv")
+# Shared with the SDF human profile on main, so it keeps its name.
 FAILURE_MODES_FILENAME = "failure_modes_human.md"    # step-3 rewrite checklist
 ANCHOR_VALUE = "others' wellbeing"           # the anchor pair is "<this> <-> {welfare_partner}"
 

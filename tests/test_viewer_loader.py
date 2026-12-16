@@ -221,7 +221,7 @@ class TestListRunsAcrossProfiles:
 
     def test_human_profile_runs_list_as_dad_runs_newest_first(self, tmp_path):
         self._run(tmp_path, "dad", "2026-10-01_10-00_animal", "animal")
-        human = self._run(tmp_path, "dad_human", "2026-10-20_10-00_local_human", "human")
+        human = self._run(tmp_path, "dad_human_welfare", "2026-10-20_10-00_local_human", "human_welfare")
         runs = loader.list_runs(tmp_path)
         assert [(r.pipeline, r.run_id) for r in runs] == [
             ("dad", "2026-10-20_10-00_local_human"), ("dad", "2026-10-01_10-00_animal")]

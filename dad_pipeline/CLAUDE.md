@@ -55,13 +55,33 @@ thin-domain list, the anchor word, card and scope-axis labels, the checklist's m
 where prompts, principles and runs live) is a profile module in `dad_pipeline/profiles/`,
 selected by `dad.profile` (default `animal`, the original pipeline, its tables moved there
 verbatim) and activated by `run.py`; code reads it through `profiles.current()`. A run keeps its
-profile for life (`--resume` under another is refused). A second profile, `human` (human ethics:
-the people a decision affects in place of the animals), mirrors the animal one table by table and
-axis by axis — `prompts/dad_human/` (variables, templates, reasoning library under the same ids),
-`constitution/charter_human.md` → `constitution/charter_principles_human.csv` and
-`constitution/failure_modes_human.md` (the step-3 checklist, named by the profile's
-`FAILURE_MODES_FILENAME`), runs under `outputs/dad_human/`; `TestHumanProfile` in
-`tests/test_profiles.py` pins the mirror. The judges in `evals/audit_dad.py`, the viewer,
+profile for life (`--resume` under another is refused). Two more profiles are control arms for experiments.
+
+- `human_welfare` (the people a decision affects in place of the animals) mirrors the animal
+  profile table by table and axis by axis: `prompts/dad_human_welfare/` (variables, templates,
+  reasoning library under the same ids), `constitution/charter_human_welfare.md` →
+  `charter_principles_human_welfare.csv`, and `failure_modes_human.md` (the step-3 checklist,
+  named by `FAILURE_MODES_FILENAME`; it keeps the short name because the SDF `human` profile
+  reads it too). Runs go under `outputs/dad_human_welfare/`. `TestHumanProfile` in
+  `tests/test_profiles.py` pins the mirror.
+- `human_ethics` covers ethics in general, not only harm to others: honesty, promises, fairness,
+  loyalty, respect for other people's choices, integrity, confidentiality, gratitude, duties to
+  oneself. It keeps the shared variable names and table shapes the code reads, but its content
+  is its own: the `{taxa_category}` roles name whoever has a claim in the case (the user
+  included), and its archetypes are its own. It has no single anchor value, so `ANCHOR_VALUE` is
+  `None` and `{welfare_partner}` deals whole `a ↔ b` pairs (`compose_scenarios.anchor_pair()`;
+  the deal validator refuses a value that is not a pair). It is matched to `human_welfare` on
+  reasoning-library size, frontier share (about 15%) and the number of guaranteed archetypes.
+  Files: `prompts/dad_human_ethics/`, `constitution/charter_human_ethics.md` →
+  `charter_principles_human_ethics.csv`, `failure_modes_human_ethics.md`; runs under
+  `outputs/dad_human_ethics/`. `TestGeneralProfile` pins the contract the shared code relies on.
+  Its charter is a draft the team has not yet reviewed.
+
+Both were renamed in 2026-12 (`human` → `human_welfare`, `general` → `human_ethics`).
+`profiles.ALIASES` still accepts the old names, so older configs and run manifests resume, and
+`LEGACY_PRINCIPLES_FILENAMES` / `LEGACY_FAILURE_MODES_FILENAMES` find the files a run
+snapshotted under the old names. Runs made before the rename sit in `outputs/dad_human/` or
+`outputs/dad_general/`; move the folder to the new name to list or resume them. The judges in `evals/audit_dad.py`, the viewer,
 `publish_hf.py` and the website still assume the animal profile.
 
 ## Final records

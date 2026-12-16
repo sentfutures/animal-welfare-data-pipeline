@@ -109,11 +109,11 @@ TEMPLATE_KWARGS = [
     }),
     ("tools/pattern_scan.txt", {"documents": "DOCS-X"}),
 ]
-# The human-ethics profile (prompts/dad_human/) mirrors every DAD step template
+# The human welfare profile (prompts/dad_human_welfare/) mirrors every DAD step template
 # the pipeline renders, with the same placeholders — so each renders with the
 # same kwargs. step3_score is not consumed by pipeline code and has no mirror.
 TEMPLATE_KWARGS += [
-    (rel.replace("dad/", "dad_human/", 1), kwargs)
+    (rel.replace("dad/", "dad_human_welfare/", 1), kwargs)
     for rel, kwargs in TEMPLATE_KWARGS
     if rel.startswith("dad/") and rel != "dad/step3_score.txt"
 ]
@@ -152,7 +152,7 @@ def test_preamble_loads_verbatim(prompts_subdir):
     assert text.strip()
 
 
-@pytest.mark.parametrize("prompts_subdir", ["dad", "dad_human"])
+@pytest.mark.parametrize("prompts_subdir", ["dad", "dad_human_welfare"])
 def test_reasoning_library_loads_with_expected_layers(prompts_subdir):
     """The library CSV is step 2's source of truth: every entry carries the
     schema columns, and all three layers (conduct C*, core moves M*, topic T*)

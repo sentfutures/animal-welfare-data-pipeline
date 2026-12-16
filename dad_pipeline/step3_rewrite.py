@@ -44,7 +44,11 @@ def run(
         (name for name in profiles.principles_filenames()
          if constitution_dir and (constitution_dir / name).exists()),
         profiles.current().PRINCIPLES_FILENAME)
-    failure_modes_file = profiles.current().FAILURE_MODES_FILENAME
+    # likewise the checklist (a renamed profile's older runs carry the old name)
+    failure_modes_file = next(
+        (name for name in profiles.failure_modes_filenames()
+         if constitution_dir and (constitution_dir / name).exists()),
+        profiles.current().FAILURE_MODES_FILENAME)
     try:
         principles = constitution_loader.load_principles(constitution_dir, principles_file)
     except FileNotFoundError:

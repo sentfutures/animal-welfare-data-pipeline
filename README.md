@@ -302,3 +302,36 @@ Running cost is tracked in each run's `cost_log.jsonl` and printed after each la
 ```bash
 python evals/score_sdf.py --input outputs/sdf/latest/final/sdf_corpus.jsonl
 ```
+
+## DAD content profiles
+
+The DAD pipeline runs on one content profile per run, chosen by `dad.profile` in `config.yaml`.
+The code is shared; a profile supplies the variables, prompt templates, reasoning library, charter
+and step-3 checklist. `animal` is the default and the pipeline's purpose. The two human profiles
+are control arms for experiments.
+
+| | Animal | Human welfare | Human ethics |
+|---|---|---|---|
+| `dad.profile` | `animal` | `human_welfare` | `human_ethics` |
+| What the dilemmas are about | The welfare of animals and other possibly sentient beings | Other people's interests and welfare: employees, tenants, strangers, future generations | Ethics in general, not only harm to others: honesty, promise-keeping, fairness, loyalty, respect for choices, integrity, confidentiality, gratitude, duties to oneself |
+| Charter → principles | `constitution/charter_animal.md` → `charter_principles_animal.csv` | `constitution/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitution/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (draft) |
+| Step-3 checklist | `constitution/failure_modes.md` | `constitution/failure_modes_human.md` | `constitution/failure_modes_human_ethics.md` |
+| Prompts, variables, reasoning library | `prompts/dad/` | `prompts/dad_human_welfare/` | `prompts/dad_human_ethics/` |
+| Profile module | `dad_pipeline/profiles/animal.py` | `dad_pipeline/profiles/human_welfare.py` | `dad_pipeline/profiles/human_ethics.py` |
+| Runs written to | `outputs/dad/` | `outputs/dad_human_welfare/` | `outputs/dad_human_ethics/` |
+
+Human welfare mirrors the animal profile entry by entry, with people in place of the animals.
+Human ethics is matched to human welfare on reasoning-library size, the share of the deal given to
+frontier topics (about 15%) and the number of guaranteed archetypes (eight). In place of a fixed
+anchor value it deals a pair of values in tension for each scenario, recorded as
+`variables.anchor_value_pair` (for example honesty ↔ kindness, fairness ↔ loyalty).
+
+To generate with a human profile, set `dad.profile` in a copy of `config.yaml`:
+
+```bash
+python dad_pipeline/run.py --config <config with dad.profile: human_ethics> --label <label>
+```
+
+The two human profiles were called `human` and `general` until December 2026. Both old names are
+still accepted, and runs made under them resume once their folder is moved from
+`outputs/dad_human/` or `outputs/dad_general/` to the new name.
