@@ -417,6 +417,8 @@ def run(config: dict, prompts_dir: Path, output_dir: Path, dilemmas: list[dict],
                 "sample_index": sample_index,
                 "user_message": d["user_message"],
                 "scenario_cards": d.get("scenario_cards") or d.get("annotation") or {},
+                **({"moral_patients_in_message": d["moral_patients_in_message"]}
+                   if d.get("moral_patients_in_message") else {}),
                 "scope": scope,
                 "entry_ids": entry_ids,
                 # the entry-shape draw this call actually saw — provenance for

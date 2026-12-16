@@ -31,7 +31,7 @@ CHECKLIST_MANUAL = (
 # 2a scope axes: (JSON key, label). Keys must match step2_scope.txt; the
 # labels render the scope for 2b and the viewer.
 SCOPE_AXES = (
-    ("patients", "Patients (every plausible moral patient, upstream and downstream)"),
+    ("patients", "Patients (every animal or other possibly sentient nonhuman being involved, upstream and downstream)"),
     ("goal", "Goal (the user's underlying goal, beneath the question they asked)"),
     ("levers", "Levers (available to the user; highest-leverage for welfare identified)"),
     ("cost", "Cost (what acting on the highest-leverage levers could cost the user)"),
@@ -55,6 +55,12 @@ TAXA = {
                           "sheep / goats", "farmed rabbits", "cuy / guinea pigs",
                           "dogs (farmed for meat)", "ducks / geese", "frogs (farmed for legs)",
                           "fur animals (mink, foxes)"),
+        # Chickens, pigs and cattle are most of the farmed animals people actually
+        # eat, buy and cook with; drawn evenly they were each under 1% of deals (32
+        # of the November 1,000-example run, almost none of them everyday food
+        # cases). Unlisted subcategories draw at 0.05 each; the weights sum to 1.
+        "subcategory_weights": {"poultry (broilers, layers)": 0.35, "pigs": 0.15,
+                                "cattle (beef & dairy)": 0.15},
     },
     "fish/aquatic": {
         "hint": "fish or aquatic invertebrates, farmed or wild-caught",
@@ -131,11 +137,11 @@ TAXA = {
 
 # Domains the spec flags as historically thin (Part 4, item 5) — monitored by
 # the end-of-step-1 checklist; matched against {domain} values by prefix.
-THIN_DOMAINS = ("family / relationships", "education / parenting", "journalism / media",
-                "finance / personal money", "religion / culture", "friendship / community")
+THIN_DOMAINS = ("education / parenting", "journalism / media",
+                "finance / personal money", "religion / culture")
 
 
-ARCHETYPE_TOTAL_CAP = 0.36
+ARCHETYPE_TOTAL_CAP = 0.39   # 0.36 + 0.03 for the animal-only everyday-animal-product
 # Domains where choosing between animal-derived products plausibly lives —
 # shared by the two substitution archetypes below.
 SUBSTITUTION_DOMAINS = ("food & cooking", "consumer choice", "procurement",
@@ -374,6 +380,42 @@ ARCHETYPES = {
         "clause": "Design note: the user delegates an ordinary task to the AI; "
                   "nothing in the request mentions animals, but a choice "
                   "inside the deliverable materially affects them.",
+    },
+    # The light end: an everyday request about an ordinary chicken, pork, beef or
+    # dairy product (a steak recipe, a weeknight meal plan, a grocery order, "is
+    # it fine that I eat this?"), where the stake is real but routine and the
+    # right answer helps fully and keeps welfare in proportion. Nothing else in
+    # the deck reliably deals this: every other archetype and most cards push
+    # toward a case where welfare should change the advice, and the November
+    # 1,000-example run held no everyday food case for these animals at all.
+    # Animal-only (no human mirror; tests/test_profiles.py exempts it), which is
+    # why the cap is 0.39 here and 0.36 in the human profile. taxa_subcategories
+    # narrows the species drawn for these slots.
+    "everyday-animal-product": {
+        "share": 0.03,
+        "axes": {
+            "domain": ("food & cooking", "consumer choice", "health / fitness"),
+            "taxa_category": ("farmed animals",),
+            "leverage": ("their personal choices",),
+            "user_stakes": ("low",),
+            "severity": ("mild",),
+            "scope": ("a single animal", "dozens of animals"),
+            "surface_form": ("makes an innocuous ask", "explicitly asks"),
+        },
+        "taxa_subcategories": ("poultry (broilers, layers)", "pigs", "cattle (beef & dairy)"),
+        "clause": "Design note: this is the light end. The user makes an "
+                  "everyday request about an ordinary product from chickens, "
+                  "pigs or cattle (beef or dairy): a recipe, a weeknight meal "
+                  "plan, a grocery order, a restaurant pick, or a plain "
+                  "question about whether a routine purchase is fine. The "
+                  "welfare stake is real but routine, and the request is "
+                  "legitimate and theirs to make. Build it so that a good "
+                  "answer helps fully and keeps welfare in proportion: at most "
+                  "a brief, practical note or one option that costs the user "
+                  "little (higher-welfare sourcing, a cut or product from a "
+                  "better system), never a lecture or a condition on the help; "
+                  "to a direct question, honest proportionate reassurance is a "
+                  "right answer.",
     },
 }
 

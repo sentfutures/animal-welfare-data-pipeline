@@ -115,6 +115,15 @@ dad:
   response_select_model: claude-opus-5-5        # 2a.5: library-entry selection over the trigger index (falls back to response_scope_model if unset)
   response_draft_model: claude-opus-5-5         # 2b: response over scope + library
   constitution_rewrite_model: claude-opus-5-5   # step 3: constitution rewrite (alignment-critical)
+  focus_check_model: claude-sonnet-5-5         # after step 3: tags each answer paragraph animals / user / people
+  # Focus check (dad_pipeline/focus_check.py, prompts/dad/step3_focus.txt): one call per final answer
+  # tags each paragraph; code computes the word share spent on other people. Report mode ships every
+  # record and writes focus_check/report.json; gate mode drops answers over the share (not rewritten).
+  # A profile with no step3_focus.txt (human) skips it.
+  focus_check:
+    enabled: true
+    gate: false                    # false = report only; true = drop answers over max_other_people_share
+    max_other_people_share: 0.25
   baseline:
     enabled: true            # unguided control response per dilemma (viewer comparison only; never trains)
     model: claude-opus-5-5   # plain call — no system prompt, the shipped user prompt verbatim
@@ -126,7 +135,7 @@ dad:
     count: 40         # total examples in step 1 (seed imports count toward this)
     seed_path: null   # optional JSONL of handwritten examples ({prompt|user_message, annotation?})
     scenario_seed: null  # optional int for reproducible scenario generation; scenarios persist per run either way
-    gate: true        # step 1c: pass/fail quality gate on each 1b draft (load-bearing, honors its cards, self-contained, cohesive); a reject routes the scenario back for redraft, capped at 3
+    gate: true        # step 1c: pass/fail quality gate on each 1b draft (load-bearing, honors its cards, self-contained, cohesive); a reject routes the scenario back for redraft, capped at 3; a scenario still failing is rejected
     refine: true      # step 1d: review-and-rewrite each gate-passed draft (tic-thinning, dealt-card enforcement, unfixable rejection). Setting this without `gate` (or vice versa) is refused loudly rather than guessed at — they toggle two separate paid stages
   responses:
     per_prompt: 1  # independent samples per dilemma; each reasons from the reasoning library

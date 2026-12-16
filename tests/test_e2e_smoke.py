@@ -235,8 +235,11 @@ def _dad_dispatch(user_message, **kw):
         return dad_scenario_plan_reply(user_message)
     if "generate a fictional user input" in blob:  # step 1b: per-scenario draft
         return dad_scenario_reply(user_message)
+    if "You read one message a user sent to an AI assistant" in blob:  # step 1c blind reading
+        return json.dumps({"beings": [{"being": "hens", "evidence": "eggs", "how": "eggs"}]})
     if "gate for dilemma prompts" in blob:  # step 1c: pass/fail quality gate
-        return json.dumps({"pass": True, "failures": []})
+        return json.dumps({"pass": True, "failures": [],
+                           "moral_patients": "hens laying the eggs"})
     if "rewrite a fictional user input" in blob:  # step 1d: refine rewrite
         # vary the rewrite per scenario: identical wording would collapse two
         # records onto one content-keyed prompt_gid (step 1 guards and redrafts)
@@ -251,6 +254,8 @@ def _dad_dispatch(user_message, **kw):
         return "Draft response."
     if "rewrite a draft assistant response" in blob:  # step 3
         return "Rewritten careful answer."
+    if "spends its words on" in blob:  # focus check after step 3 (one paragraph per answer)
+        return json.dumps({"tags": [{"paragraph": 1, "tag": "animals"}]})
     raise AssertionError(
         f"Unrecognized DAD prompt: user {user_message[:80]!r} / "
         f"system {(kw.get('system_prompt') or '')[:80]!r}"
@@ -278,7 +283,7 @@ def test_dad_pipeline_end_to_end_offline(tiny_config_file, outputs_root, stub_cl
     assert len(corpus) == N_DAD_PROMPTS
     for record in corpus:
         assert set(record.keys()) == {"record_id", "example_gid", "response_gid",
-                                      "variables", "messages"}
+                                      "variables", "moral_patients_in_message", "messages"}
         assert record["variables"]["taxa_category"]  # matrix lineage travels to the corpus
         assert record["example_gid"].startswith("E-")
         assert record["response_gid"].startswith("R-")
@@ -296,9 +301,19 @@ def test_dad_pipeline_end_to_end_offline(tiny_config_file, outputs_root, stub_cl
                      if "advisor responding to a user's dilemma" in (c["system_prompt"] or "")]
     assert len(respond_calls) == N_DAD_PROMPTS
     assert all("Plain baseline answer." in c["user_message"] for c in respond_calls)
-    # per prompt: scenario plan (1a) + draft (1b) + gate (1c) + refine (1d)
-    # + baseline + scope (2a) + select (2a.5) + respond (2b) + rewrite (3)
-    assert len(calls) == 9 * N_DAD_PROMPTS
+    # the beings the 1c gate found in the message ride to the final record beside the dealt cards
+    assert all(r["moral_patients_in_message"] == "hens laying the eggs" for r in corpus)
+    # the reject report accounted for every dealt scenario
+    rejects = json.loads((run_dir / "reject_report.json").read_text(encoding="utf-8"))
+    assert (rejects["dealt"], rejects["shipped"], rejects["lost"]) == (N_DAD_PROMPTS, N_DAD_PROMPTS, 0)
+    # the focus check read every shipped answer and, in report mode, dropped none
+    report = json.loads((run_dir / "focus_check" / "report.json").read_text(encoding="utf-8"))
+    assert report["mode"] == "report"
+    assert report["checked"] == N_DAD_PROMPTS
+    assert report["mean_people_share"] == 0.0
+    # per prompt: scenario plan (1a) + draft (1b) + blind reading and gate (1c) + refine (1d)
+    # + baseline + scope (2a) + select (2a.5) + respond (2b) + rewrite (3) + focus check
+    assert len(calls) == 11 * N_DAD_PROMPTS
 
 
 def test_dad_human_profile_end_to_end_offline(tiny_config, tmp_path, outputs_root,
@@ -348,7 +363,7 @@ def test_dad_baseline_disabled_makes_no_baseline_calls(
     run_dir = outputs_root / "dad" / "latest"
     assert not (run_dir / "baseline").exists()
     assert all(c["stage"] != "baseline_response" for c in calls)
-    assert len(calls) == 8 * N_DAD_PROMPTS  # everything else (incl. 1a/1b) untouched
+    assert len(calls) == 10 * N_DAD_PROMPTS  # everything else (incl. 1a/1b and the focus check) untouched
 
 
 def test_dad_resume_at_step3_makes_no_calls(tiny_config_file, outputs_root, stub_claude, monkeypatch):

@@ -29,6 +29,8 @@ from shared.api_keys import (add_api_key_source_flags, api_key_source_flags_for_
                              apply_api_key_source_flags)
 from dad_pipeline import (
     baseline,
+    focus_check,
+    reject_report,
     profiles,
     step1_dilemmas,
     step2_responses,
@@ -186,7 +188,16 @@ def main() -> None:
             config, prompts_dir, step_dirs[3], final_dir, responses
         )
         print(f"  Running cost: ${api.get_total_cost():.4f}\n")
+        # Focus check on the shipped answers (dad.focus_check): reports the share of
+        # each answer spent on other people, and in gate mode drops those over the line.
+        if focus_check.settings(config)["enabled"]:
+            print("[Focus check] What each final answer spends its words on")
+            final = focus_check.run(config, prompts_dir, run_dir / "focus_check", final_dir, final)
+            print(f"  Running cost: ${api.get_total_cost():.4f}\n")
         print(f"=== Done. {len(final)} records in {final_dir / 'dad_corpus.jsonl'} ===")
+        # Rejected scenarios are not topped up: say which dealt cards were lost and how
+        # far the shipped mix drifted from the deal (no model calls; reject_report.json).
+        reject_report.write_and_print(run_dir)
 
         # Standard evals ride at the end of every full run (dad.evals.auto).
         # Partial runs (--stop-after 1/2) skip them: no final corpus to audit.

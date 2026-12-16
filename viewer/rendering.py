@@ -20,7 +20,8 @@ import yaml
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from dad_pipeline import compose_scenarios, reasoning_library
-from dad_pipeline.step1_dilemmas import format_scenario_cards, format_scenario, dealt_cards
+from dad_pipeline.step1_dilemmas import (format_scenario_cards, format_scenario, dealt_cards,
+                                         format_blind_reading)
 from shared import matrix
 from dad_pipeline.step2_responses import SELECT_CALL_SOURCES, format_scope
 from dad_pipeline import profiles
@@ -667,6 +668,9 @@ def render_prompt(pipeline: str, stage: str, run_dir: Path, manifest: dict, line
         r.variables = {
             "scenario_block": format_scenario(scenario) if scenario else "(scenario record not found)",
             "draft_prompt": judged,
+            # what the gate was shown from the blind reading (runs before it
+            # logged no reading, which renders as the unavailable marker)
+            "blind_reading": format_blind_reading(gate.get("blind_reading")),
             "annotation_block": format_scenario_cards(
                 {k: v for k, v in dealt_cards(dilemma).items() if k != "claims"}),
         }

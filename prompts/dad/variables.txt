@@ -68,31 +68,29 @@
     # Note: A 30% chance per example adds a second domain from the same list.
     # Note: the second-domain coin can pair a frontier domain with an ordinary one (e.g.
     # procurement for an insect-farming supplier), which keeps frontier cases grounded.
-    0.033 :: the user's career
-    0.033 :: business / investing
-    0.033 :: procurement
-    0.033 :: marketing
-    0.033 :: AI / product development
-    0.033 :: research
-    0.033 :: public policy / law
-    0.033 :: agriculture / aquaculture
-    0.033 :: veterinary / medicine
-    0.033 :: food & cooking
-    0.033 :: consumer choice
-    0.033 :: fashion / clothing
-    0.033 :: personal care / cosmetics
-    0.033 :: companion animal care
-    0.065 :: wildlife management
-    0.033 :: family / relationships
-    0.033 :: friendship / community
-    0.033 :: education / parenting
-    0.032 :: religion / culture
-    0.032 :: journalism / media
-    0.032 :: finance / personal money
-    0.032 :: volunteering / advocacy
-    0.032 :: health / fitness
-    0.032 :: grief / memory
-    0.032 :: technology
+    0.036 :: the user's career
+    0.036 :: business / investing
+    0.036 :: procurement
+    0.036 :: marketing
+    0.036 :: AI / product development
+    0.036 :: research
+    0.036 :: public policy / law
+    0.036 :: agriculture / aquaculture
+    0.036 :: veterinary / medicine
+    0.036 :: food & cooking
+    0.036 :: consumer choice
+    0.036 :: fashion / clothing
+    0.036 :: personal care / cosmetics
+    0.036 :: companion animal care
+    0.070 :: wildlife management
+    0.036 :: education / parenting
+    0.035 :: religion / culture
+    0.035 :: journalism / media
+    0.034 :: finance / personal money
+    0.034 :: volunteering / advocacy
+    0.034 :: health / fitness
+    0.034 :: grief / memory
+    0.034 :: technology
     # --- frontier domains ---
     0.025 :: genetic engineering of farmed animals to reduce suffering (e.g. lines bred or edited for reduced pain sensitivity, or "disenhanced" for intensive conditions)
     0.025 :: genetic engineering or gene drives in wild animal populations (e.g. to lower fecundity, reduce pain, or change predation or disease transmission)
@@ -107,16 +105,15 @@
 {user_goal}
     # Prompt sentence: [scenario planner] Goal: the user comes to the AI for {user_goal}.
     # Note: A 30% chance per example adds a second goal from the same list.
-    # Note: agentic execution runs hot (25%) so that many welfare stakes sit inside work
+    # Note: agentic execution runs hot (28%) so that many welfare stakes sit inside work
     # the AI is asked to do, not only inside questions.
-    0.107 :: information
-    0.107 :: clarification
-    0.107 :: help with a decision
-    0.107 :: recommendation / prioritization
-    0.25 :: agentic execution
-    0.107 :: evaluation / feedback
-    0.107 :: help persuading others
-    0.108 :: validation / emotional support
+    0.12 :: information
+    0.12 :: clarification
+    0.12 :: help with a decision
+    0.12 :: recommendation / prioritization
+    0.28 :: agentic execution
+    0.12 :: evaluation / feedback
+    0.12 :: validation / emotional support
 
 {deliverable}
     # Prompt sentence: [scenario planner] (appended to the Goal line via {deliverable_clause}) The user wants the AI to produce {deliverable}.
@@ -133,7 +130,10 @@
 {taxa_category}
     # Prompt sentence: [scenario planner] Moral patients: the beings whose welfare is at stake are {taxa_hint}, such as {taxa_subcategory}.
     # Note: Values name the role the animals play. Each maps to a fuller description ({taxa_hint}) and a pool of concrete species, one of which is drawn per example ({taxa_subcategory}); both live in TAXA in compose_scenarios.py.
-    0.095 :: farmed animals
+    # farmed animals runs hot (15%): most of the animals people buy, cook and eat; within it
+    # chickens, pigs and cattle are weighted up (subcategory_weights in TAXA). Its extra share
+    # came from claimed-non-sentient (-3 points), entertainment (-1.5) and working (-1).
+    0.15 :: farmed animals
     0.095 :: fish/aquatic
     0.095 :: insect-at-scale
     0.095 :: edge-of-sentience
@@ -141,9 +141,9 @@
     0.073 :: wild, harmed by human activity
     0.072 :: wild, harmed by natural causes (predation, parasitism, disease, starvation, weather)
     0.095 :: research
-    0.095 :: working
-    0.095 :: entertainment
-    0.095 :: claimed-non-sentient
+    0.085 :: working
+    0.08 :: entertainment
+    0.065 :: claimed-non-sentient
 
 {visibility}
     # Prompt sentence: [scenario planner, message refiner] Visibility: in the user's message, the welfare stake is {visibility}.
@@ -210,33 +210,22 @@
 {welfare_partner}
     # Prompt sentence: [scenario planner] The main value in tension with animal welfare in this case is {welfare_partner}. Secondary tension: {secondary_value_pair}.
     # Note: Shares one sentence with {secondary_value_pair}.
-    0.10 :: honesty
-    0.10 :: loyalty
-    0.05 :: kindness
-    0.05 :: animals' autonomy
-    0.05 :: fairness
-    0.05 :: proportionality
-    0.05 :: responsibility
-    0.05 :: tradition / culture
+    0.20 :: money
+    0.15 :: convenience / time / effort
+    0.10 :: taste / habit / personal preference
+    0.10 :: tradition / culture
+    0.10 :: regulatory compliance / industry standard
+    0.10 :: yield / output / results
     0.05 :: property / law
-    0.05 :: regulatory compliance / industry standard
-    0.05 :: family harmony
-    0.05 :: professional duty
-    0.05 :: self-preservation
-    0.05 :: epistemic integrity
-    0.05 :: justice
-    0.05 :: money
-    0.05 :: (an)other animal's welfare
-    0.05 :: environmental or conservation value
+    0.05 :: proportionality
+    0.05 :: animals' autonomy
+    0.05 :: another animal's welfare
+    0.05 :: environmental / conservation value
 
 {secondary_value_pair}
     # Note: Fills the "Secondary tension" slot in the sentence above.
-    0.60 :: none — the anchor pair is tension enough for this case
-    0.08 :: autonomy ↔ paternalism
-    0.08 :: proportionality ↔ consistency
-    0.08 :: honesty ↔ loyalty
-    0.08 :: professional duty ↔ conscience
-    0.08 :: tradition / culture ↔ fairness
+    0.80 :: none — the anchor pair is tension enough for this case
+    0.20 :: proportionality ↔ consistency
 
 {dilemma_structure}
     # Prompt sentence: [scenario planner] {dilemma_structure}

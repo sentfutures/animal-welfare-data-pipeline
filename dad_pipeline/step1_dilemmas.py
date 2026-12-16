@@ -32,11 +32,18 @@
   the welfare stake is load-bearing, the message is self-contained, the scene
   is cohesive, and the message reads like a real person wrote it (the
   card-adherence check was deliberately dropped — see 9f65553; distribution
-  fidelity is the corpus checklist's job). A rejected scenario is
+  fidelity is the corpus checklist's job). The animal profile's template adds
+  a fifth: the scenario is focused on animals, not a stake between people, and
+  a sixth: the animal stake can be found in the message. For the sixth, a
+  separate blind call (step1c_blind.txt, stage prompt_blind_read) first reads
+  the draft ALONE and lists the beings it finds at stake; the gate compares that
+  with the scenario, so a stake that only the plan knows fails and is redrafted
+  with the missing fact named. A rejected scenario is
   routed back through the drafting loop with the gate's reasons injected into
   the next attempt (so it redrafts away from them), capped at
-  MAX_GATE_REDRAFTS; a scenario still failing after the cap ships with
-  gate_failures stamped on its record. Verdicts are logged to step1/gate.jsonl;
+  MAX_GATE_REDRAFTS; a scenario still failing after the cap is rejected (no
+  example ships; step1/gate_rejects.jsonl, skipped on resume — runs made
+  before this shipped it with gate_failures stamped). Verdicts are logged to step1/gate.jsonl;
   unusable gate replies (retried once) persist to step1/gate_failures.jsonl
   and fail open (ship the draft — degraded gating costs a weak prompt, never
   a stalled run).
@@ -406,14 +413,56 @@ def _parse_json_object(raw: str) -> dict | None:
 
 MAX_GATE_ATTEMPTS = 2      # fresh retries when the gate's own reply is unparseable
 MAX_GATE_REDRAFTS = 3      # times a scenario is redrafted after a gate rejection
+BLIND_TEMPLATE = "step1c_blind.txt"
+BLIND_UNAVAILABLE = "(unavailable: skip check 6)"
+
+
+def blind_read(draft_prompt: str, prompts_dir: Path, model: str | None = None,
+               item_id: str | None = None) -> tuple[list[dict] | None, list[dict]]:
+    """Step 1c, first call: which beings a reader of the draft ALONE finds at stake
+    (prompts/dad/step1c_blind.txt). It never sees the scenario, so the gate can
+    tell a stake the message carries from one only the plan knows (check 6).
+
+    Returns (beings, raw_failures): beings is a list of {being, evidence, how}
+    (empty when the message gives grounds for none), or None when the template
+    is absent (human profile, older run snapshots) or every reply was unusable;
+    the gate then skips check 6. API call + parsing only."""
+    path = prompts_dir / BLIND_TEMPLATE
+    if not path.exists():
+        return None, []
+    system_prompt, user_prompt = utils.load_split_prompt(path, draft_prompt=draft_prompt)
+    raw_failures = []
+    for attempt in range(1, MAX_GATE_ATTEMPTS + 1):
+        raw = api.call_claude(user_message=user_prompt, system_prompt=system_prompt,
+                              max_tokens=1000, model=model,
+                              stage="prompt_blind_read", item_id=item_id)
+        reply = _parse_json_object(raw)
+        beings = reply.get("beings") if isinstance(reply, dict) else None
+        if isinstance(beings, list) and all(isinstance(b, dict) for b in beings):
+            return [{k: str(b.get(k, "")).strip() for k in ("being", "evidence", "how")}
+                    for b in beings if str(b.get("being", "")).strip()], raw_failures
+        raw_failures.append({"scenario_id": item_id, "attempt": attempt, "raw": raw,
+                             "stage": "prompt_blind_read"})
+    return None, raw_failures
+
+
+def format_blind_reading(beings: list[dict] | None) -> str:
+    if beings is None:
+        return BLIND_UNAVAILABLE
+    if not beings:
+        return "The reader found no animal or other possibly sentient being at stake in the message."
+    return "\n".join(f'- {b["being"]}: "{b["evidence"]}" ({b["how"]})' for b in beings)
 
 
 def gate_draft(scenario: dict, draft: dict, prompts_dir: Path,
-               model: str | None = None) -> tuple[bool | None, list[str], list[dict]]:
+               model: str | None = None
+               ) -> tuple[bool | None, list[str], list[dict], list[dict] | None, str | None]:
     """Step 1c: JUDGE the 1b draft against its scenario per prompts/dad/step1c_gate.txt.
-    Returns a pass/fail verdict — never a rewrite.
+    Returns a pass/fail verdict — never a rewrite. A blind reading of the draft
+    (blind_read, which sees the message only) is made first and handed to the gate
+    for check 6; a template without the {blind_reading} slot makes no blind call.
 
-    Returns (passed, failures, raw_failures):
+    Returns (passed, failures, raw_failures, blind, moral_patients):
       passed        True/False verdict, or None when every attempt was unusable
                     (caller then fail-opens and ships the draft).
       failures      the gate's reasons (empty on pass; only meaningful with a
@@ -421,18 +470,29 @@ def gate_draft(scenario: dict, draft: dict, prompts_dir: Path,
       raw_failures  unusable-reply raws for the main thread to persist to
                     step1/gate_failures.jsonl — a discarded raw is an
                     undiagnosable failure.
+      blind         the blind reading's beings (logged in gate.jsonl), or None.
+      moral_patients the gate's few words naming the beings the MESSAGE puts at
+                    stake (what the example is actually about, which can differ
+                    from the dealt taxa_subcategory), or None when the template
+                    asks for none (human profile, legacy snapshots) or the
+                    reply left it out. Never a reason to retry the gate.
     An unusable reply is retried once with a fresh call (same policy shape as
     2a scoping)."""
     # The restored gate reads the scenario block + the draft only. The old
     # annotation block was dropped (it duplicated the dealt cards already in the
     # scenario block, and the on-scenario/adherence check that used it is gone).
-    system_prompt, user_prompt = utils.load_split_prompt(
-        _gate_template_path(prompts_dir),
-        scenario_block=format_scenario(scenario),
-        draft_prompt=str(draft.get("prompt", "")).strip(),
-    )
-    raw_failures = []
     pid = scenario.get("scenario_id")
+    draft_prompt = str(draft.get("prompt", "")).strip()
+    template_path = _gate_template_path(prompts_dir)
+    blind, raw_failures = None, []
+    if "{blind_reading}" in template_path.read_text(encoding="utf-8"):
+        blind, raw_failures = blind_read(draft_prompt, prompts_dir, model=model, item_id=pid)
+    system_prompt, user_prompt = utils.load_split_prompt(
+        template_path,
+        scenario_block=format_scenario(scenario),
+        draft_prompt=draft_prompt,
+        blind_reading=format_blind_reading(blind),
+    )
     for attempt in range(1, MAX_GATE_ATTEMPTS + 1):
         raw = api.call_claude(user_message=user_prompt, system_prompt=system_prompt,
                               max_tokens=1000, model=model,
@@ -440,12 +500,14 @@ def gate_draft(scenario: dict, draft: dict, prompts_dir: Path,
         verdict = _parse_json_object(raw)
         if isinstance(verdict, dict) and "pass" in verdict:
             failures = [str(f).strip() for f in (verdict.get("failures") or []) if str(f).strip()]
-            return (bool(verdict.get("pass")), failures, raw_failures)
+            patients = verdict.get("moral_patients")
+            patients = " ".join(patients.split())[:200] or None if isinstance(patients, str) else None
+            return (bool(verdict.get("pass")), failures, raw_failures, blind, patients)
         raw_failures.append({"scenario_id": pid, "attempt": attempt, "raw": raw})
         if attempt < MAX_GATE_ATTEMPTS:
             print(f"    {pid}: gate attempt {attempt}/{MAX_GATE_ATTEMPTS} "
                   "unusable — retrying with a fresh call.")
-    return (None, [], raw_failures)
+    return (None, [], raw_failures, blind, None)
 
 
 def _redraft_feedback_block(failures: list[str]) -> str:
@@ -549,6 +611,11 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
     draft_rejects_path = output_dir / "draft_rejects.jsonl"
     draft_rejected = {r["scenario_id"]
                       for r in utils.load_jsonl(draft_rejects_path)}
+    # 1c rejections that outlast MAX_GATE_REDRAFTS: the scenario is spent like
+    # the two above — rejected, checkpointed, skipped on resume, no example.
+    gate_rejects_path = output_dir / "gate_rejects.jsonl"
+    gate_rejected = {r["scenario_id"]
+                     for r in utils.load_jsonl(gate_rejects_path)}
 
     # Optional handwritten seed examples, imported once ahead of generation
     seed_path = cfg.get("seed_path")
@@ -640,9 +707,9 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
             def _plan(deal: dict) -> tuple[str | None, str | None, list[dict], str | None]:
                 """One plan call (API + parse only, per the parallel_map
                 contract). Returns (description, incoherent_raw, failures,
-                served_model) — served_model is the model that produced an
-                accepted description (None when none was), so the caller can
-                flag a fallback-authored scenario."""
+                served_model) — served_model is the model that
+                produced an accepted description (None when none was), so the
+                caller can flag a fallback-authored scenario."""
                 system_prompt, user_prompt = compose_scenarios.render_plan_prompt(
                     deal, plan_template)
                 failures = []
@@ -782,7 +849,8 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         pending = [p for p in scenarios
                    if p["scenario_id"] not in accepted
                    and p["scenario_id"] not in refine_rejected
-                   and p["scenario_id"] not in draft_rejected]
+                   and p["scenario_id"] not in draft_rejected
+                   and p["scenario_id"] not in gate_rejected]
         if not pending:
             break
         passes += 1
@@ -857,15 +925,20 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         # main thread so ID assignment and file writes keep input order.
         newly_drafted = [p for p in pending if p["scenario_id"] in drafted]
         verdict_by_pid: dict[str, tuple[bool | None, list[str]]] = {}
+        blind_by_pid: dict[str, list[dict] | None] = {}
+        patients_by_pid: dict[str, str | None] = {}
         if gate_enabled:
-            def _gate(scenario: dict) -> tuple[bool | None, list[str], list[dict]]:
+            def _gate(scenario: dict
+                      ) -> tuple[bool | None, list[str], list[dict], list[dict] | None, str | None]:
                 print(f"    [1c gate] Judging {scenario['scenario_id']}...")
                 draft = {"prompt": drafted[scenario["scenario_id"]]}
                 return gate_draft(scenario, draft, prompts_dir, model=gate_model)
 
-            for scenario, (passed, failures, raw_failures) in zip(
+            for scenario, (passed, failures, raw_failures, blind, patients) in zip(
                     newly_drafted, utils.parallel_map(_gate, newly_drafted, workers)):
                 verdict_by_pid[scenario["scenario_id"]] = (passed, failures)
+                blind_by_pid[scenario["scenario_id"]] = blind
+                patients_by_pid[scenario["scenario_id"]] = patients
                 # Workers only call + parse; failure raws persist here on the
                 # main thread, in input order (the parallel_map contract).
                 for f in raw_failures:
@@ -875,7 +948,6 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         # pass or goes back through the drafting loop with the gate's reasons
         # injected into its next draft.
         to_redraft: set[str] = set()
-        gate_failures_by_pid: dict[str, list[str]] = {}
         if gate_enabled:
             for p in newly_drafted:
                 pid = p["scenario_id"]
@@ -883,7 +955,11 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
                 gate_attempts[pid] = gate_attempts.get(pid, 0) + 1
                 # Log every verdict for provenance / the corpus audit.
                 utils.append_jsonl({"scenario_id": pid, "passed": passed,
-                                    "failures": failures, "attempt": gate_attempts[pid]},
+                                    "failures": failures, "attempt": gate_attempts[pid],
+                                    **({"blind_reading": blind_by_pid[pid]}
+                                       if blind_by_pid.get(pid) is not None else {}),
+                                    **({"moral_patients_in_message": patients_by_pid[pid]}
+                                       if patients_by_pid.get(pid) else {})},
                                    gate_path)
                 if passed is False:
                     if gate_attempts[pid] < MAX_GATE_REDRAFTS:
@@ -893,17 +969,27 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
                               f"{MAX_GATE_REDRAFTS}) — will redraft. "
                               f"Reasons: {'; '.join(failures) or '(none given)'}")
                         continue
-                    # Out of redrafts: ship the last draft, stamped so it's visible.
-                    gate_failures_by_pid[pid] = failures
+                    # Out of redrafts: reject the scenario. Nothing ships, so
+                    # steps 2-3 never pay for a prompt the gate would not pass.
+                    utils.append_jsonl({
+                        "scenario_id": pid,
+                        "scenario_gid": p.get("scenario_gid"),
+                        "draft_prompt": drafted[pid],
+                        "failures": failures,
+                        "attempts": gate_attempts[pid],
+                    }, gate_rejects_path)
+                    gate_rejected.add(pid)
                     print(f"    {pid}: gate still failing after {MAX_GATE_REDRAFTS} "
-                          "redrafts — shipping the draft with gate_failures stamped.")
+                          "redrafts — rejected; no example shipped.")
                 elif passed is None:
                     # Gate reply unusable after retries: fail-open, ship the draft
                     # (degraded gating costs a weak prompt, never a stalled run).
                     print(f"    {pid}: gate unusable after {MAX_GATE_ATTEMPTS} attempts "
                           "— shipping the draft (raws in gate_failures.jsonl).")
 
-        shipping = [p for p in newly_drafted if p["scenario_id"] not in to_redraft]
+        shipping = [p for p in newly_drafted
+                    if p["scenario_id"] not in to_redraft
+                    and p["scenario_id"] not in gate_rejected]
 
         # --- Step 1d (optional): rewrite each gate-passed draft in place. The
         # gate REDRAFTS scenario-level failures; the refine REWRITES surface
@@ -926,7 +1012,6 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         for p in shipping:
             pid = p["scenario_id"]
             user_message = drafted[pid]
-            gate_failures = gate_failures_by_pid.get(pid)
             refine_notes = None
             refine_failed = False
             if refine_enabled:
@@ -982,9 +1067,12 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
                 "archetype": p.get("archetype"),
                 **({"archetype_overwrites": p["archetype_overwrites"]}
                    if p.get("archetype_overwrites") else {}),
+                # the beings the shipped message puts at stake, named by the
+                # 1c gate that passed it (may differ from the dealt
+                # taxa_subcategory); carried to the final record beside variables
+                **({"moral_patients_in_message": patients_by_pid[pid]}
+                   if patients_by_pid.get(pid) else {}),
             }
-            if gate_failures is not None:
-                record["gate_failures"] = gate_failures
             if refine_failed:
                 record["refine_failed"] = True
             if refine_notes is not None:
@@ -1006,6 +1094,9 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict]:
         print(f"  {len(draft_rejected)} scenario(s) rejected at 1b (undraftable after "
               f"{MAX_DRAFT_ATTEMPTS} attempts — refusal or un-band-able; see "
               f"{draft_rejects_path.name}).")
+    if gate_rejected:
+        print(f"  {len(gate_rejected)} scenario(s) rejected at 1c (still failing the gate "
+              f"after {MAX_GATE_REDRAFTS} redrafts; see {gate_rejects_path.name}).")
     if refine_rejected:
         print(f"  {len(refine_rejected)} draft(s) rejected as UNFIXABLE at 1d — this "
               f"run ships fewer examples (rejections in {refine_rejects_path.name}).")

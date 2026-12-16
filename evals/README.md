@@ -18,6 +18,7 @@ says so below, and the cost is per run rather than per example.
 | Script | Pipeline | What it measures |
 |---|---|---|
 | `audit_dad.py` | DAD | Corpus-level signals for chat responses: length against the plain-model control arm, tracked phrase tics, recurring rhetorical moves, and a queue of new tic candidates. Offline and free by default. `--judges` adds a paid pass: the welfare-impact and delivery-quality judges, showcase examples, and move discovery. |
+| `score_dad_step3.py` | DAD | Runs `prompts/dad/step3_score.txt`, which the pipeline never calls, over two or more finished corpora (v1 before a change, v2 after) with the same model and template, and compares them: the `welfare_strength` shares (silent, mention, shapes, leads, overrides), the `focus` score and the other dimensions. Writes `audit/step3_scores.jsonl` beside each corpus and `audit/step3_score_comparison.json` beside the last; resumable, `--limit` for a seeded sample, `--dry-run` and `--report` make no calls. Paid. |
 | `audit_sdf.py` | SDF | Corpus-level properties no single-document judge can see: composition and register spread, near-duplicate rate, invented-name collapse, stock phrases, opening shapes. Offline and free by default; `--patterns` and `--principles` each add a paid model pass. |
 | `diversity.py` | both | Semantic diversity in embedding space, the complement to the word-level scans above: nearest-neighbour similarity, near-duplicate rate, topic evenness, and the effective number of distinct documents. Needs an embedding key (`GEMINI_API_KEY` or `OPENAI_API_KEY`); cents per run, cached per run directory. |
 | `external_baseline.py` | SDF | The same diversity measure as `diversity.py`, but against real web text instead of against the corpus itself: a FineWeb-Edu sample matched to our documents on size, length and topic, so the two scores are comparable. Needs `OPENAI_API_KEY`; cents per run, and the streamed sample is cached. |
@@ -231,6 +232,7 @@ and `report_sdf.py` writes to a path you pass it.
 python evals/audit_dad.py --input outputs/dad/latest
 python evals/audit_sdf.py --input outputs/sdf/latest
 python evals/diversity.py --input outputs/dad/latest
+python evals/score_dad_step3.py --corpus v1=outputs/dad/runs/<v1 run> --corpus v2=outputs/dad/runs/<v2 run> --limit 200
 python evals/audit_sdf.py --input outputs/sdf/latest --patterns   # adds the LLM templating scan (scan, consolidate, prevalence)
 python evals/score_sdf.py --input outputs/sdf/latest/final/sdf_corpus.jsonl
 python evals/diversity.py --input outputs/sdf/latest

@@ -146,7 +146,7 @@ The DAD analog of `sdf/variables.txt` + `sdf/layer1.txt`. The weighted variables
 
 **Input:** the rendered scenario block (the dealt cards) and the 1b draft prompt.
 
-**Output:** a pass/fail verdict — `{"pass", "failures"}` — never rewritten text. See the template for the checks it applies. A rejected draft is routed back through 1b (with the gate's reasons injected) and redrafted, capped at a few attempts; a scenario still failing after the cap ships with `gate_failures` stamped. Controlled by config `dad.dilemmas.gate`; verdicts are logged to `step1/gate.jsonl`.
+**Output:** a pass/fail verdict — `{"pass", "failures"}` — never rewritten text. See the template for the checks it applies. A rejected draft is routed back through 1b (with the gate's reasons injected) and redrafted, capped at a few attempts; a scenario still failing after the cap is rejected and ships no example (`step1/gate_rejects.jsonl`). Controlled by config `dad.dilemmas.gate`; verdicts are logged to `step1/gate.jsonl`.
 
 ### `dad/step1d_refine.txt` (sub-stage 1d — optional, on by default)
 

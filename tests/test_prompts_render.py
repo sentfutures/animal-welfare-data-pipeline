@@ -83,7 +83,8 @@ TEMPLATE_KWARGS = [
                                  "opening_move": "OPEN-X", "closing_move": "CLOSE-X",
                                  "redraft_feedback": ""}),
     ("dad/step1c_gate.txt", {"scenario_block": "SCENARIO-BLOCK-X", "draft_prompt": "DRAFT-X",
-                            "annotation_block": "ANNOTATION-X"}),
+                            "blind_reading": "BLIND-X", "annotation_block": "ANNOTATION-X"}),
+    ("dad/step1c_blind.txt", {"draft_prompt": "DRAFT-X"}),
     # step1c refine renders via compose_scenarios.render_refine_prompt (one scenario per call)
     ("dad/step1d_refine.txt", {"scenario_description": "DESC-X", "draft_prompt": "DRAFT-X",
                                "persona": "PERSONA-X", "cultural_setting": "CULTURE-X",
@@ -103,6 +104,7 @@ TEMPLATE_KWARGS = [
         "principles_block": "PRINCIPLES-X", "failure_modes": "FAILURE-MODES-X",
         "user_message": "USER-X", "draft_response": "DRAFT-X",
     }),
+    ("dad/step3_focus.txt", {"user_message": "USER-X", "paragraphs": "PARAGRAPHS-X"}),
     # Not yet consumed by pipeline code; kwargs are the placeholders they declare
     ("dad/step3_score.txt", {
         "user_message": "USER-X", "assistant_response": "RESP-X",
@@ -111,11 +113,14 @@ TEMPLATE_KWARGS = [
 ]
 # The human-ethics profile (prompts/dad_human/) mirrors every DAD step template
 # the pipeline renders, with the same placeholders — so each renders with the
-# same kwargs. step3_score is not consumed by pipeline code and has no mirror.
+# same kwargs. step3_score is not consumed by pipeline code and has no mirror;
+# step3_focus and step1c_blind are animal-only (the human profile skips the focus
+# check and the gate's blind reading; its gate has no {blind_reading} slot).
 TEMPLATE_KWARGS += [
     (rel.replace("dad/", "dad_human/", 1), kwargs)
     for rel, kwargs in TEMPLATE_KWARGS
-    if rel.startswith("dad/") and rel != "dad/step3_score.txt"
+    if rel.startswith("dad/") and rel not in ("dad/step3_score.txt", "dad/step3_focus.txt",
+                                            "dad/step1c_blind.txt")
 ]
 # The human-welfare SDF profile (prompts/sdf_human/) mirrors every SDF template
 # with the same placeholders — so each renders with the same kwargs.

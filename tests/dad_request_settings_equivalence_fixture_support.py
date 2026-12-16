@@ -43,6 +43,8 @@ BACKENDS = ("api", "claude_code", "auto")
 DAD_STAGE_TAGS = (
     "scenario_plan", "prompt_draft", "prompt_gate", "prompt_refine", "baseline_response",
     "response_scope", "response_select", "response_draft", "constitution_rewrite",
+    # prompt_blind_read and response_focus join this list once the recordings
+    # are remade with a main that has those stages (canned replies are below)
 )
 
 # ---------------------------------------------------------------------------------- configurations
@@ -130,6 +132,8 @@ def default_reply_text(stage: str, item_id: str) -> str:
                 "quietly runs its cost through the animals involved.</scenario_description>")
     if stage == "prompt_draft":
         return f"<user_prompt>Drafted user message {_tag_of(item_id)} from the scenario description.</user_prompt>"
+    if stage == "prompt_blind_read":
+        return json.dumps({"beings": [{"being": "hens", "evidence": "eggs", "how": "the eggs come from them"}]})
     if stage == "prompt_gate":
         return json.dumps({"pass": True, "failures": []})
     if stage == "prompt_refine":
@@ -145,6 +149,8 @@ def default_reply_text(stage: str, item_id: str) -> str:
         return f"Draft response {_tag_of(item_id)}."
     if stage == "constitution_rewrite":
         return f"Rewritten careful answer {_tag_of(item_id)}."
+    if stage == "response_focus":  # the rewrite above is one paragraph
+        return json.dumps({"tags": [{"paragraph": 1, "tag": "animals"}]})
     raise AssertionError(f"no canned reply for DAD stage {stage!r} (item {item_id!r})")
 
 

@@ -237,6 +237,30 @@ def taxa_for(taxa_category: str) -> dict:
     return _p().TAXA[matches[0]]
 
 
+DEFAULT_SUBCATEGORY_WEIGHT = 0.05
+
+
+def _archetype_species(arch_name: str | None, taxa: str) -> tuple | None:
+    """An archetype's taxa_subcategories, when the slot holds that archetype's
+    (single) taxa_category; None otherwise (the whole pool is drawn)."""
+    spec = _p().ARCHETYPES.get(arch_name) if arch_name else None
+    if not spec or not spec.get("taxa_subcategories"):
+        return None
+    cats = spec.get("axes", {}).get("taxa_category", ())
+    return spec["taxa_subcategories"] if cats and taxa_for(cats[0]) is taxa_for(taxa) else None
+
+
+def draw_subcategory(entry: dict, rng: random.Random, only: tuple | None = None) -> str:
+    """One species from a TAXA entry's pool: evenly, or by its optional
+    subcategory_weights (unlisted subcategories weigh DEFAULT_SUBCATEGORY_WEIGHT).
+    only narrows the pool (an archetype's taxa_subcategories)."""
+    pool = tuple(s for s in entry["subcategories"] if not only or s in only)
+    weights = entry.get("subcategory_weights")
+    if not weights:
+        return rng.choice(pool)
+    return rng.choices(pool, weights=[weights.get(s, DEFAULT_SUBCATEGORY_WEIGHT) for s in pool])[0]
+
+
 def _quotas(weights: list[float], n: int, rng: random.Random) -> list[int]:
     """Largest-remainder quotas with RANDOM tie-breaking: on a uniform axis
     every remainder ties, and deterministic ordering would hand the spare
@@ -296,6 +320,19 @@ def _validate(values: dict) -> None:
             problems.append(f"archetype {name!r}: share {share} outside "
                             f"(0, {_p().ARCHETYPE_TOTAL_CAP}]")
         total_share += share
+        pool = spec.get("taxa_subcategories")
+        if pool:
+            cats = spec.get("axes", {}).get("taxa_category", ())
+            if len(cats) != 1:
+                problems.append(f"archetype {name!r}: taxa_subcategories needs exactly one "
+                                "taxa_category in its axes")
+            else:
+                try:
+                    known = taxa_for(cats[0])["subcategories"]
+                    problems += [f"archetype {name!r}: {s!r} is not a {cats[0]!r} subcategory"
+                                 for s in pool if s not in known]
+                except KeyError as exc:
+                    problems.append(f"archetype {name!r}: {exc.args[0]}")
         for axis, needed in spec.get("axes", {}).items():
             if axis not in values:
                 problems.append(f"archetype {name!r}: unknown axis {{{axis}}}")
@@ -446,7 +483,8 @@ def deal_scenarios(n: int, rng: random.Random,
             "user_goal": goal,
             "taxa_category": taxa,
             "taxa_hint": taxa_for(taxa)["hint"],
-            "taxa_subcategory": rng.choice(taxa_for(taxa)["subcategories"]),
+            "taxa_subcategory": draw_subcategory(taxa_for(taxa), rng,
+                                                 only=_archetype_species(arch_name, taxa)),
             "visibility": vis,
             "user_attitude": att,
             "conflict": raw["conflict"],
