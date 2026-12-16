@@ -11,7 +11,7 @@ import pytest
 
 from dad_pipeline import compose_scenarios as cs, profiles, step1_dilemmas, step2_responses
 from dad_pipeline import run as dad_run
-from dad_pipeline.profiles import animal, general, human
+from dad_pipeline.profiles import animal, human_ethics as general, human_welfare as human
 from shared import constitution_loader
 
 
@@ -104,9 +104,16 @@ class TestResumeKeepsTheRunsProfile:
         return tmp_path
 
     def test_resuming_under_another_profile_is_refused(self, tmp_path):
-        run = self._manifest(tmp_path, {"dad": {"profile": "human"}})
-        with pytest.raises(SystemExit, match="profile 'human'"):
+        run = self._manifest(tmp_path, {"dad": {"profile": "human_welfare"}})
+        with pytest.raises(SystemExit, match="profile 'human_welfare'"):
             dad_run._refuse_profile_change(run, "animal")
+
+    def test_a_run_made_under_an_earlier_profile_name_resumes_under_the_new_one(self, tmp_path):
+        # runs made before the rename record "human" or "general" in their manifest
+        dad_run._refuse_profile_change(self._manifest(tmp_path, {"dad": {"profile": "human"}}),
+                                       "human_welfare")
+        dad_run._refuse_profile_change(self._manifest(tmp_path, {"dad": {"profile": "general"}}),
+                                       "human_ethics")
 
     def test_same_profile_and_pre_profile_runs_resume(self, tmp_path):
         dad_run._refuse_profile_change(self._manifest(tmp_path, {"dad": {"profile": "animal"}}), "animal")
@@ -119,9 +126,15 @@ class TestHumanProfile:
     pin the mirror so the two cannot drift apart silently."""
 
     def test_registered_and_points_at_its_own_locations(self):
-        assert profiles.get("human") is human
-        assert profiles.prompts_dir(human).name == "dad_human"
-        assert human.OUTPUT_SUBDIR == "dad_human"
+        assert profiles.get("human_welfare") is human
+        assert profiles.get("human") is human       # the earlier name still resolves
+        assert profiles.name_from_config({"dad": {"profile": "human"}}) == "human_welfare"
+        assert profiles.prompts_dir(human).name == "dad_human_welfare"
+        assert human.OUTPUT_SUBDIR == "dad_human_welfare"
+        assert profiles.principles_filenames(human) == (
+            "charter_principles_human_welfare.csv",      # current
+            "charter_principles_human.csv",              # snapshotted before the rename
+            "constitution_principles_human.csv")         # snapshotted before the charter
 
     def test_tables_have_the_animal_profiles_shape(self):
         assert set(human.LABELS) == set(animal.LABELS)
@@ -161,7 +174,7 @@ class TestHumanProfile:
         assert len(rows) == len(constitution_loader.load_principles(filename=animal.PRINCIPLES_FILENAME))
         assert all(r["principle"] in block and r["application"] in block for r in rows)
 
-    @pytest.mark.parametrize("profile", [animal, human, general], ids=["animal", "human", "general"])
+    @pytest.mark.parametrize("profile", [animal, human, general], ids=["animal", "human_welfare", "human_ethics"])
     def test_every_charter_excerpt_is_quoted_verbatim(self, profile):
         """The principles quote their charter; a quote that drifts from the
         charter's own words would put words in its mouth."""
@@ -185,16 +198,21 @@ class TestHumanProfile:
 
 
 class TestGeneralProfile:
-    """The general-ethics profile keeps the shared variable names and table
+    """The human ethics profile keeps the shared variable names and table
     shapes the pipeline code reads, but its content is its own: whoever has a
     claim in the case (the user included) and the value it turns on, not only
     harm. These pin the contract the shared code relies on."""
 
     def test_registered_and_points_at_its_own_locations(self):
-        assert profiles.get("general") is general
-        assert profiles.prompts_dir(general).name == "dad_general"
-        assert general.OUTPUT_SUBDIR == "dad_general"
-        assert profiles.principles_filenames(general) == ("charter_principles_general.csv",)
+        assert profiles.get("human_ethics") is general
+        assert profiles.get("general") is general   # the earlier name still resolves
+        assert profiles.name_from_config({"dad": {"profile": "general"}}) == "human_ethics"
+        assert profiles.prompts_dir(general).name == "dad_human_ethics"
+        assert general.OUTPUT_SUBDIR == "dad_human_ethics"
+        assert profiles.principles_filenames(general) == (
+            "charter_principles_human_ethics.csv", "charter_principles_general.csv")
+        assert profiles.failure_modes_filenames(general) == (
+            "failure_modes_human_ethics.md", "failure_modes_general.md")
 
     def test_tables_have_the_shapes_the_code_reads(self):
         assert set(general.LABELS) == set(animal.LABELS)

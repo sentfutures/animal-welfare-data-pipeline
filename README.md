@@ -1,8 +1,8 @@
 # Pipeline for Generating Animal Welfare Training Data
 
 > **This is an experiment branch, not for merging.** `isabel/general-ethics-profile` adds a
-> third DAD content profile, **human ethics** (`dad.profile: general`), beside the existing
-> **animal** and **human welfare** (`dad.profile: human`) profiles. Both human-side profiles
+> third DAD content profile, **human ethics** (`dad.profile: human_ethics`), beside the existing
+> **animal** and **human welfare** (`dad.profile: human_welfare`) profiles. Both human-side profiles
 > were made to generate 1,000-example DAD sets for an experiment, as companions to the animal
 > set. Same pipeline, same models (Opus 5.5, Sonnet 5.5 gate, effort `high`), same settings.
 > See [About this branch](#about-this-branch-human-ethics-and-human-welfare) below.
@@ -316,13 +316,13 @@ pipeline's purpose, and neither is meant to merge into `main` as it stands.
 
 | | Human welfare | Human ethics |
 |---|---|---|
-| Profile (`dad.profile`) | `human` | `general` |
+| Profile (`dad.profile`) | `human_welfare` (formerly `human`) | `human_ethics` (formerly `general`) |
 | What the dilemmas are about | Other people's interests and welfare: employees, tenants, strangers, future generations | Ethics in general, not only harm to others: honesty, promise-keeping, fairness, loyalty, respect for choices, integrity, confidentiality, gratitude, duties to oneself |
-| Charter → principles | `constitution/charter_human.md` → `charter_principles_human.csv` | `constitution/charter_general.md` → `charter_principles_general.csv` (**draft, not yet reviewed by the team**) |
-| Step-3 checklist | `constitution/failure_modes_human.md` | `constitution/failure_modes_general.md` |
-| Prompts, variables, reasoning library | `prompts/dad_human/` | `prompts/dad_general/` |
-| Profile module | `dad_pipeline/profiles/human.py` (already on `main`) | `dad_pipeline/profiles/general.py` (this branch) |
-| Runs written to | `outputs/dad_human/` | `outputs/dad_general/` |
+| Charter → principles | `constitution/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitution/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (**draft, not yet reviewed by the team**) |
+| Step-3 checklist | `constitution/failure_modes_human.md` | `constitution/failure_modes_human_ethics.md` |
+| Prompts, variables, reasoning library | `prompts/dad_human_welfare/` | `prompts/dad_human_ethics/` |
+| Profile module | `dad_pipeline/profiles/human_welfare.py` (on `main` as `human.py`) | `dad_pipeline/profiles/human_ethics.py` (this branch) |
+| Runs written to | `outputs/dad_human_welfare/` | `outputs/dad_human_ethics/` |
 | 1,000-example set | `dad-human-opus55-1000-2026-11-04` | `dad-general-opus55-1000-2026-11-22` |
 | Made on | branch `isabel/model-experiment` (with uncommitted changes) | this branch, commit `cca98b5` |
 
@@ -331,11 +331,16 @@ The animal companion set is `dad-opus55-1000-2026-11-02`. All three sets were ma
 to exactly 1,000. Every stage used Claude Opus 5.5 at effort `high`, except the 1c quality gate
 (Claude Sonnet 5.5), on the Anthropic API.
 
-**How the human-ethics profile matches the others.** It mirrors the human-welfare profile in
+**How the human ethics profile matches the others.** It mirrors the human welfare profile in
 reasoning-library size, run scale, the share of the deal given to frontier topics (about 15%) and
 the number of guaranteed archetypes (eight). In place of an affected-party table it deals a pair of
 values in tension per scenario (`variables.anchor_value_pair`, e.g. honesty ↔ kindness, fairness ↔
 loyalty).
+
+**Earlier names.** The profiles were called `human` and `general` until 2026-12, and the 1,000-example
+sets above were made under those names (their manifests say so). The old names are still accepted
+as `dad.profile` values, and runs made under them resume; move a run folder from `outputs/dad_human/`
+or `outputs/dad_general/` to the new folder to list or resume it.
 
 **Where the data is.** The run folders are not committed; the sets are shared as zip files. Each
 zip holds a `README.md`, the training file (`dad_corpus_messages_only.jsonl`), the same examples with
@@ -346,7 +351,7 @@ manifests, configs, the code changes the runs used, and which dealt scenarios di
 
 ```bash
 # human ethics (this branch)
-python dad_pipeline/run.py --config <config with dad.profile: general> --label <label>
+python dad_pipeline/run.py --config <config with dad.profile: human_ethics> --label <label>
 # human welfare
-python dad_pipeline/run.py --config <config with dad.profile: human> --label <label>
+python dad_pipeline/run.py --config <config with dad.profile: human_welfare> --label <label>
 ```

@@ -19,14 +19,26 @@ REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = "animal"
 PROFILES = {
     "animal": "dad_pipeline.profiles.animal",
-    "human": "dad_pipeline.profiles.human",
-    "general": "dad_pipeline.profiles.general",
+    "human_welfare": "dad_pipeline.profiles.human_welfare",
+    "human_ethics": "dad_pipeline.profiles.human_ethics",
+}
+# Earlier names, still accepted so older configs and run manifests (which record
+# the name they were made with) keep working; they resolve to the current name.
+ALIASES = {
+    "human": "human_welfare",
+    "general": "human_ethics",
 }
 
 _current: ModuleType | None = None
 
 
+def canonical(name: str) -> str:
+    """The current name for a profile name, resolving an earlier alias."""
+    return ALIASES.get(name, name)
+
+
 def get(name: str) -> ModuleType:
+    name = canonical(name)
     if name not in PROFILES:
         raise ValueError(f"unknown DAD profile {name!r}; known: {sorted(PROFILES)}")
     return import_module(PROFILES[name])
@@ -49,7 +61,7 @@ def reset() -> None:
 
 
 def name_from_config(config: dict) -> str:
-    return (config.get("dad") or {}).get("profile") or DEFAULT
+    return canonical((config.get("dad") or {}).get("profile") or DEFAULT)
 
 
 def principles_filenames(profile: ModuleType | None = None) -> tuple[str, ...]:
@@ -57,6 +69,13 @@ def principles_filenames(profile: ModuleType | None = None) -> tuple[str, ...]:
     snapshotted before it took that file, newest first."""
     profile = profile or current()
     return (profile.PRINCIPLES_FILENAME, *getattr(profile, "LEGACY_PRINCIPLES_FILENAMES", ()))
+
+
+def failure_modes_filenames(profile: ModuleType | None = None) -> tuple[str, ...]:
+    """The profile's step-3 checklist file, then any older names a run
+    snapshotted before a rename, newest first."""
+    profile = profile or current()
+    return (profile.FAILURE_MODES_FILENAME, *getattr(profile, "LEGACY_FAILURE_MODES_FILENAMES", ()))
 
 
 def prompts_dir(profile: ModuleType | None = None) -> Path:

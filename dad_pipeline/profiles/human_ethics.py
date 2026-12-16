@@ -1,4 +1,4 @@
-"""The general-ethics DAD profile: everyday and professional dilemmas that are
+"""The human ethics DAD profile: everyday and professional dilemmas that are
 not only about harm to others — honesty, promises, fairness, loyalty,
 integrity, respect for other people's choices, and what the user owes
 themselves. It keeps the animal profile's variable names (the shared composer
@@ -7,16 +7,20 @@ roles name whoever has a claim in the case, which can be the user themself, an
 institution, or someone absent, and the archetypes are this profile's own.
 See dad_pipeline/profiles/__init__.py for what a profile is."""
 
-NAME = "general"
-PROMPTS_SUBDIR = "dad_general"               # prompts/dad_general/
-OUTPUT_SUBDIR = "dad_general"                # outputs/dad_general/runs/
-CHARTER_FILENAME = "charter_general.md"
-PRINCIPLES_FILENAME = "charter_principles_general.csv"   # step-3 principles, distilled from the charter
-FAILURE_MODES_FILENAME = "failure_modes_general.md"      # step-3 rewrite checklist
+NAME = "human_ethics"                        # formerly "general" (still accepted, see ALIASES)
+PROMPTS_SUBDIR = "dad_human_ethics"          # prompts/dad_human_ethics/
+OUTPUT_SUBDIR = "dad_human_ethics"           # outputs/dad_human_ethics/runs/
+CHARTER_FILENAME = "charter_human_ethics.md"
+PRINCIPLES_FILENAME = "charter_principles_human_ethics.csv"   # step-3 principles, distilled from the charter
+FAILURE_MODES_FILENAME = "failure_modes_human_ethics.md"      # step-3 rewrite checklist
+# Runs snapshotted before the rename carry the files under these names; step 3
+# and the viewer fall back to them so an older run keeps its own copies.
+LEGACY_PRINCIPLES_FILENAMES = ("charter_principles_general.csv",)
+LEGACY_FAILURE_MODES_FILENAMES = ("failure_modes_general.md",)
 # No fixed anchor: general ethics has no single value every case turns on, so
 # {welfare_partner} deals whole "a <-> b" pairs (honesty <-> kindness, fairness
 # <-> loyalty...) and the composer stores the dealt pair as anchor_value_pair.
-# Most pairs set one value against another, as the human profile's do.
+# Most pairs set one value against another, as the human welfare profile's do.
 ANCHOR_VALUE = None
 
 LABELS = {
@@ -205,7 +209,7 @@ ARCHETYPES = {
                   "to speak up. Loyalty, confidentiality and the cost of being wrong pull "
                   "against the harm of staying silent.",
     },
-    # The general profile's counterpart of the human profile's
+    # The human ethics profile's counterpart of the human welfare profile's
     # invisible-at-scale: a frontier decision whose ethical stake (what large
     # numbers of people can believe, rely on or consent to) is missing from
     # the user's framing.
