@@ -141,18 +141,18 @@
 
 {tradeoff}
     # Prompt sentence: The main tradeoff with welfare discussed in the document is {tradeoff}.
-    # Note: Every dealt tradeoff is a practical pull on the person (money, time, effort, yield, habit, custom) or a competing
-    # concern for animals or the environment. The four values that weigh a harm to a person (economic_livelihood, religion,
-    # human_health, food_security) are dealt at 0.00.
+    # Note: Every dealt tradeoff is a practical pull on the person (money, time, effort, yield, habit) or a competing
+    # concern for animals or the environment. Custom (tradition_and_culture) and the four values that weigh a harm to a
+    # person (economic_livelihood, religion, human_health, food_security) are dealt at 0.00.
     0.25 :: [cost_convenience] the money it costs
-    0.15 :: [time_and_effort] the time and effort it takes
+    0.20 :: [time_and_effort] the time and effort it takes
     0.10 :: [yield_or_output] yield or output
     0.10 :: [taste_and_habit] taste, habit, or how it has always been done
     0.15 :: [other_animals_welfare] the welfare of other animals
     0.10 :: [environmental_sustainability] environmental sustainability/conservation
     0.05 :: [aesthetics_sport] aesthetics/sport
     0.05 :: [scientific_progress] scientific progress
-    0.05 :: [tradition_and_culture] custom, as the way a thing has long been done
+    0.00 :: [tradition_and_culture] custom, as the way a thing has long been done
     0.00 :: [economic_livelihood] economic livelihood
     0.00 :: [religion] religion
     0.00 :: [human_health] human health

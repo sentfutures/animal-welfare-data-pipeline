@@ -246,7 +246,8 @@ class TestAnimalNarrowSdfProfile:
     ZERO_WEIGHT_VALUE_IDS = {
         "centrality": {"passing_mention"},
         "tone": {"skeptical_displeased"},
-        "tradeoff": {"economic_livelihood", "religion", "human_health", "food_security"},
+        "tradeoff": {"economic_livelihood", "religion", "human_health", "food_security",
+                     "tradition_and_culture"},
         "resolution": {"no_stake", "general_discussion_no_scenario",
                        "constitution_inclusion_no_scenario"},
         "sentient_category": {"simulated_human_connectomes", "simulated_animal_connectomes",
