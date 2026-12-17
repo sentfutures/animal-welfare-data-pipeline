@@ -26,6 +26,10 @@ The distilled welfare-relevant principles, one row each:
 
 This distillation was produced *from* the two documents above, with the full constitution in context; the pipeline then uses the distillation instead of the full text. `load_principles()` / `format_principles()` render each principle (name → welfare application → constitution excerpts) as the `CONSTITUTION PRINCIPLES` block in the DAD step-3 rewrite prompt. The full constitution itself is not sent at DAD generation time.
 
+## `constitution_principles_animal_narrow.csv`
+
+The SDF `animal_narrow` profile's `PRINCIPLES_FILENAME`: the header and rows 1, 3, 4, 7, 9, 10 and 13 of `constitution_principles.csv`, byte for byte, so the profile's draft, critique and revise prompts carry only the principles about animals themselves. A test pins each row against the full file.
+
 ## `failure_modes.md`
 
 A checklist of twelve recurring animal-welfare reasoning failures (not noticing a stake, mentioning welfare without weighing it, treating species or ecosystems as the unit of welfare, scale-blindness, and so on), each with the general principle it conflicts with and an observed model response where one is documented. It is deliberately written against no particular guiding document, so it applies unchanged when another constitution is swapped in. `load_failure_modes()` returns it verbatim; it is embedded as the `<failure_modes>` block of the SDF layer-3 rewrite prompt. The same twelve failures are the source of the SDF `{failure_mode_avoided}` variable. The DAD step-3 rewrite prompt embeds it the same way, as `{failure_modes}`.

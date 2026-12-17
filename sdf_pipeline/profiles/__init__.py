@@ -19,6 +19,7 @@ DEFAULT = "animal"
 PROFILES = {
     "animal": "sdf_pipeline.profiles.animal",
     "human": "sdf_pipeline.profiles.human",
+    "animal_narrow": "sdf_pipeline.profiles.animal_narrow",
 }
 
 _current: ModuleType | None = None

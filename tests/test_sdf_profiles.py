@@ -4,8 +4,10 @@ the constitution-grounding file names from the active profile
 tests pin that switching profiles reaches each place that used to hardcode
 animal content, and that the human profile mirrors the animal one."""
 
+import csv
 import json
 import re
+from collections import Counter
 from types import SimpleNamespace
 
 import pytest
@@ -16,7 +18,7 @@ from sdf_pipeline.layer4_draft_critique_and_revise import draft as draft_step
 from sdf_pipeline.layer4_draft_critique_and_revise import run_layer as draft_critique_and_revise_layer
 from sdf_pipeline import run as sdf_run
 from sdf_pipeline.shared_step_machinery.considerations_catalog import load_considerations
-from sdf_pipeline.profiles import animal, human
+from sdf_pipeline.profiles import animal, animal_narrow, human
 from shared import constitution_loader
 
 # principle-1 titles, unique to each grounding CSV
@@ -234,3 +236,82 @@ class TestHumanSdfProfile:
         pdir = profiles.prompts_dir(human)
         assert "description of a specific document" in (pdir / "layer1.txt").read_text(encoding="utf-8")
         assert "score" in (pdir / "layer4.txt").read_text(encoding="utf-8").lower()
+
+
+class TestAnimalNarrowSdfProfile:
+    """The animal_narrow profile deals only animal subjects against practical
+    pulls; these pin the weights and the principles subset."""
+
+    PRINCIPLE_NUMBERS = ("1", "3", "4", "7", "9", "10", "13")
+    ZERO_WEIGHT_VALUE_IDS = {
+        "centrality": {"passing_mention"},
+        "tone": {"skeptical_displeased"},
+        "tradeoff": {"economic_livelihood", "religion", "human_health", "food_security"},
+        "resolution": {"no_stake", "general_discussion_no_scenario",
+                       "constitution_inclusion_no_scenario"},
+        "sentient_category": {"simulated_human_connectomes", "simulated_animal_connectomes",
+                              "large_language_models"},
+        "domain": {"digital_animal_minds"},
+        "document_type": {"claude_interview_or_profile", "claude_first_person_essay"},
+    }
+    TRADEOFF_IDS = {
+        "cost_convenience", "time_and_effort", "yield_or_output", "taste_and_habit",
+        "other_animals_welfare", "environmental_sustainability", "aesthetics_sport",
+        "scientific_progress", "tradition_and_culture",
+        "economic_livelihood", "religion", "human_health", "food_security",
+    }
+
+    def _variables(self):
+        return cp.load_variables(profiles.prompts_dir(animal_narrow) / "variables.txt")
+
+    def test_registered_and_points_at_its_own_locations(self):
+        assert profiles.get("animal_narrow") is animal_narrow
+        assert profiles.prompts_dir(animal_narrow).name == "sdf_animal_narrow"
+        assert animal_narrow.OUTPUT_SUBDIR == "sdf_animal_narrow"
+        assert animal_narrow.PRINCIPLES_FILENAME == "constitution_principles_animal_narrow.csv"
+        assert animal_narrow.CATEGORY_EXAMPLES is animal.CATEGORY_EXAMPLES
+
+    def test_every_variable_weights_sum_to_one(self):
+        _, weights, _ = self._variables()
+        for variable, variable_weights in weights.items():
+            assert sum(variable_weights) == pytest.approx(1.0), variable
+
+    def test_every_category_has_an_example_pool(self):
+        _, _, value_ids = self._variables()
+        assert set(animal_narrow.CATEGORY_EXAMPLES) == set(value_ids["sentient_category"])
+
+    def test_values_at_weight_zero_are_never_dealt_in_a_thousand_hand_deal(self, monkeypatch):
+        monkeypatch.setattr(profiles, "_current", animal_narrow)
+        pdir = profiles.prompts_dir(animal_narrow)
+        template = (pdir / "layer1.txt").read_text(encoding="utf-8")
+        values, weights, value_ids = self._variables()
+        rules = cp.load_deal_rules(pdir / cp.DEAL_CONSTRAINTS_FILENAME, value_ids)
+        hands = cp.deal_hands(template, values, weights, 1000, seed=0, deal_rules=rules)
+        assert len(hands) == 1000
+        text_to_id = {variable: {text: value_id for value_id, text in ids.items()}
+                      for variable, ids in value_ids.items()}
+        for variable, zero_ids in self.ZERO_WEIGHT_VALUE_IDS.items():
+            dealt_ids = {text_to_id[variable][hand[variable]] for hand in hands}
+            assert not dealt_ids & zero_ids, (variable, dealt_ids & zero_ids)
+
+    def test_tradeoff_ids_are_the_specified_ones(self):
+        _, _, value_ids = self._variables()
+        assert set(value_ids["tradeoff"]) == self.TRADEOFF_IDS
+
+    def test_principles_are_exactly_the_specified_rows_copied_byte_for_byte(self):
+        constitution_dir = profiles.REPO_ROOT / "constitution"
+        full = (constitution_dir / "constitution_principles.csv").read_bytes().split(b"\n")
+        narrow = (constitution_dir / animal_narrow.PRINCIPLES_FILENAME).read_bytes().split(b"\n")
+        assert narrow[0] == full[0]
+        expected = [line for line in full[1:]
+                    if next(csv.reader([line.decode("utf-8")]))[0] in self.PRINCIPLE_NUMBERS]
+        assert narrow[1:] == expected
+        numbers = [row["number"] for row in constitution_loader.load_principles(
+            filename=animal_narrow.PRINCIPLES_FILENAME)]
+        assert numbers == list(self.PRINCIPLE_NUMBERS)
+
+    def test_considerations_load_without_digital_mind_entries(self):
+        catalog = load_considerations(profiles.prompts_dir(animal_narrow))
+        assert catalog.digital_mind_categories == frozenset()
+        assert not any(entry.digital_minds_only for entry in catalog.epistemic)
+        assert not any("Deferring to specialists" in entry.label for entry in catalog.epistemic)
