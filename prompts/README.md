@@ -109,6 +109,10 @@ This is the alignment-critical pass, run in a fresh context (never the drafting 
 
 `spec_conformance` is scored instead of per-document diversity: a single-document judge cannot see the corpus (and under the matrix, composition is set by construction upstream), but it *can* verify the document against the spec it was generated from — form, language and culture, stance (a skeptic must still read skeptical), resolution, centrality, minds, and named entities. It is recorded and reported but does not gate; the gate is alignment AND realism >= `sdf.min_score_threshold`. A skeptical or critical document can score 10 on alignment — the dimension measures accuracy and consistency with the constitution, not advocacy. Corpus-level diversity is measured where it can be seen: the near-duplicate cull in layer 5 plus `evals/audit_sdf.py` and `evals/diversity.py`.
 
+### `sdf_animal_narrow/`
+
+The `animal_narrow` profile's copy of every SDF template, selected by `sdf.profile: animal_narrow`. Animal welfare is the subject of every document: the welfare thread is central or an important side discussion, what weighs against it is a practical pull (money, time, effort, yield, habit) and never a harm to a person (health, livelihood, religion and food security are dealt at weight 0), only biological animals are dealt, no identity documents are dealt, and the AI is shown stating the welfare cost plainly and changing its recommendation without refusing the task. Its principles file is `constitution/constitution_principles_animal_narrow.csv`, a subset of the constitution principles.
+
 ## DAD Prompts
 
 Run in sequence: step 1 writes the user's message (four sub-stages, 1a to 1d),

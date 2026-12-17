@@ -20,7 +20,7 @@ evals:
   judge_model: claude-opus-5
 
 sdf:
-  profile: animal  # animal | human
+  profile: animal  # animal | human | animal_narrow
   n_prompts: 100
   seed: 0
   entity_pool_seed: 137
