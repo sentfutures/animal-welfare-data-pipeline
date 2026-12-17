@@ -90,9 +90,11 @@ _cc_demoted: str | None = None
 # Deliberately narrow: a transient CLI "rate limit" must stay on the retried ClaudeCodeError path.
 _LIMIT_PATTERN = re.compile(r"usage limit|spend limit", re.IGNORECASE)
 # The CLI's content-policy refusal (observed: "Claude Code is unable to respond
-# to this request, which appears to violate our Usage Policy"). Distinct from
+# to this request, which appears to violate our Usage Policy", and "<model>'s
+# safeguards flagged this message ... Claude Code can't respond to this message
+# with <model>"). Distinct from
 # the window-limit class: per-item, non-retryable, never a backend demotion.
-_REFUSAL_PATTERN = re.compile(r"usage policy|unable to respond to this request",
+_REFUSAL_PATTERN = re.compile(r"usage policy|unable to respond to this request|safeguards flagged this message",
                               re.IGNORECASE)
 
 # Claude Code treats an empty --system-prompt as unset and substitutes its own agentic prompt, so stages with no system prompt get this neutral stand-in;
@@ -308,6 +310,7 @@ def _note_attempt(retry_state) -> None:
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
     before=_note_attempt,
 )
 def _call_with_retry(
@@ -606,6 +609,7 @@ def _run_claude_code_query(
     retry=retry_if_exception_type(ClaudeCodeError),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
     before=_note_attempt,
 )
 def _call_claude_code_with_retry(

@@ -1144,3 +1144,26 @@ class TestAutoBackend:
         monkeypatch.setattr(api, "_call_claude_code_with_retry", limited_cc)
         with pytest.raises(api.UsageLimitExceeded):
             api.call_claude("hi", system_prompt="sys")
+
+
+REAL_CLAUDE_CODE_CALL_WITH_RETRY = api._call_claude_code_with_retry
+
+
+def test_claude_code_call_that_fails_every_attempt_raises_its_own_error_message(monkeypatch):
+    """After the last retry the caller sees the Claude Code error and its message, not tenacity's RetryError."""
+    from tenacity import wait_none
+
+    def always_fails(*args, **kwargs):
+        raise api.ClaudeCodeError("the command-line tool said why it failed")
+
+    monkeypatch.setattr(api, "_run_claude_code_query", always_fails)
+    monkeypatch.setattr(REAL_CLAUDE_CODE_CALL_WITH_RETRY.retry, "wait", wait_none())
+    with pytest.raises(api.ClaudeCodeError, match="said why it failed"):
+        REAL_CLAUDE_CODE_CALL_WITH_RETRY("claude-sonnet-5-5", "system", "user message")
+
+
+def test_safeguards_flagged_message_is_classified_as_a_refusal():
+    """The command-line tool's safeguards message is a per-request refusal, so it is not retried."""
+    error = api._classify_claude_code_error(
+        "API Error: Sonnet 5.5's safeguards flagged this message. Claude Code can't respond to this message with Sonnet 5.5.")
+    assert isinstance(error, api.ClaudeCodeRefusal)

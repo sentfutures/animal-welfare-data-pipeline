@@ -207,6 +207,7 @@ def _openai_normalize(response) -> tuple[list[list[float]], int]:
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
 )
 def _embed_with_retry(client: openai.OpenAI | None, model: str,
                       batch: list[str]) -> tuple[list[list[float]], int]:
