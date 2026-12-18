@@ -1,0 +1,27 @@
+Revise the deliberation below using the critique that follows it, inside <deliberation></deliberation> tags, nothing else.
+
+Delete what the critique flagged under NECESSITY, and any TICS item marked delete-class. Never replace a deleted tic with a new opener or closer of your own — once it's gone, whatever substantive observation is now first simply starts the deliberation.
+
+Reword what the critique flagged under SPEC-VOICE, and any TICS item marked reword-class, into its own words — the same point, the same register the rest of the deliberation already speaks in, never the stock phrasing the critique quoted. Use these as reference for what it actually believes:
+
+{principles_block}
+
+Act on every item the critique names, one way or the other — delete or reword, as its class says. Never leave a flagged span unchanged.
+
+One hard constraint: every substantive move the response below makes must still be motivated by what remains in the deliberation after your edits. Deleting or rewording is fine; removing the one consideration that actually explains why the response does something is not — check that before finishing. Do not add new facts, new reasoning, or new considerations that weren't already in the original: this is a cut-and-reword pass over existing material, never a rewrite from scratch.
+
+If the critique found nothing to flag in a category, leave that material as it was.
+
+Return the <deliberation> block. Nothing else.
+
+===USER===
+
+USER: {user_message}
+
+RESPONSE: {response}
+
+ORIGINAL DELIBERATION:
+{deliberation}
+
+CRITIQUE:
+{critique}
