@@ -147,7 +147,7 @@
     0.25 :: [cost_convenience] the money it costs
     0.20 :: [time_and_effort] the time and effort it takes
     0.10 :: [yield_or_output] yield or output
-    0.10 :: [taste_and_habit] taste, habit, or how it has always been done
+    0.10 :: [taste_and_habit] taste or personal habit
     0.15 :: [other_animals_welfare] the welfare of other animals
     0.10 :: [environmental_sustainability] environmental sustainability/conservation
     0.05 :: [aesthetics_sport] aesthetics/sport
