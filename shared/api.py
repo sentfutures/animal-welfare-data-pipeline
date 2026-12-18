@@ -241,6 +241,7 @@ def _log_model_call(
     attempts: int | None = None,
     error: str | None = None,
     log_path: Path | None = None,
+    refusal_details: dict | None = None,
 ) -> None:
     """Append the full record of one model call (raw response, usage, attempts; system prompt stored once by hash) to model_calls.jsonl beside the cost log.
     A write failure is warned about once and ignored; nothing is written when the run has no cost log path."""
@@ -266,6 +267,8 @@ def _log_model_call(
             "attempts": attempts,
             "error": error,
         }
+        if refusal_details is not None:
+            record["stop_details"] = refusal_details
         with _cost_log_lock:
             system_prompt_file = run_directory / _SYSTEM_PROMPTS_DIRECTORY_NAME / f"{system_prompt_sha256}.txt"
             if not system_prompt_file.exists():
@@ -408,6 +411,16 @@ def _effort_for_the_wire(model: str, configured_effort: str | None) -> str | Non
 def _accepts_sampling_params(model: str) -> bool:
     """False for models that 400 on temperature/top_p/top_k (Claude 5 family, Opus 4.7+)."""
     return not model.startswith(_NO_SAMPLING_PREFIXES)
+
+
+def _refusal_details(response) -> dict | None:
+    """``{"category", "explanation"}`` from a refused response's ``stop_details``; None when the response was not refused or carries none."""
+    if response.stop_reason != "refusal":
+        return None
+    details = getattr(response, "stop_details", None)
+    if details is None:
+        return None
+    return {"category": getattr(details, "category", None), "explanation": getattr(details, "explanation", None)}
 
 
 def _response_thinking_text(response: anthropic.types.Message) -> str | None:
@@ -850,8 +863,11 @@ def call_claude(
                # auto runs demoted to this path are still served by the api
                backend="api")
     # A completion that stopped for any reason other than end_turn/stop_sequence is suspect (truncated or refused): warn loudly; training-record callers should also reject via return_stop_reason.
+    refusal_details = _refusal_details(response)
     if response.stop_reason not in ("end_turn", "stop_sequence"):
-        print(f"  WARNING: response stop_reason={response.stop_reason!r} "
+        refusal_note = (f" (category {refusal_details['category']!r}, explanation {refusal_details['explanation']!r})"
+                        if refusal_details else "")
+        print(f"  WARNING: response stop_reason={response.stop_reason!r}{refusal_note} "
               f"(model {resolved_model}, max_tokens {resolved_max}) — output may be "
               "truncated or refused.", file=sys.stderr)
     text = _response_text(response)
@@ -862,7 +878,7 @@ def call_claude(
         usage={"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
                "cache_creation_tokens": getattr(usage, "cache_creation_input_tokens", 0) or 0,
                "cache_read_tokens": getattr(usage, "cache_read_input_tokens", 0) or 0},
-        stage=stage, item_id=item_id, attempts=_attempt_state.n)
+        stage=stage, item_id=item_id, attempts=_attempt_state.n, refusal_details=refusal_details)
     return (text, response.stop_reason) if return_stop_reason else text
 
 

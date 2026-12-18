@@ -955,6 +955,36 @@ class TestModelCallsRecord:
         assert prompt_files[0].read_text() == "the constitution"
         assert records[0]["system_prompt_sha256"] == records[1]["system_prompt_sha256"]
 
+    @pytest.mark.parametrize("extra_fields, expected_details, expected_note", [
+        ({"stop_details": SimpleNamespace(type="refusal", category="cyber", explanation="looked like malware")},
+         {"category": "cyber", "explanation": "looked like malware"}, "category 'cyber', explanation 'looked like malware'"),
+        ({"stop_details": SimpleNamespace(type="refusal", category=None)},
+         {"category": None, "explanation": None}, "category None, explanation None"),
+        ({"stop_details": None}, None, None),
+        ({}, None, None),
+    ])
+    def test_refusal_category_is_warned_about_and_recorded(
+            self, monkeypatch, tmp_path, capsys, extra_fields, expected_details, expected_note):
+        monkeypatch.setattr(api, "_cost_log_path", tmp_path / "cost_log.jsonl")
+        response = self._response([], stop_reason="refusal")
+        response.__dict__.update(extra_fields)
+        monkeypatch.setattr(api, "_call_with_retry", lambda **kwargs: response)
+        assert api.call_claude("hi", system_prompt="s", item_id="x", return_stop_reason=True) == ("", "refusal")
+        warning = capsys.readouterr().err
+        assert "WARNING: response stop_reason='refusal'" in warning
+        assert (expected_note in warning) if expected_note else ("category" not in warning)
+        record = json.loads((tmp_path / "model_calls.jsonl").read_text())
+        assert record.get("stop_details") == expected_details
+        assert ("stop_details" in record) == (expected_details is not None)
+
+    def test_a_response_that_was_not_refused_has_no_stop_details_in_its_record(self, monkeypatch, tmp_path):
+        monkeypatch.setattr(api, "_cost_log_path", tmp_path / "cost_log.jsonl")
+        response = self._response([SimpleNamespace(type="text", text="fine")])
+        response.stop_details = SimpleNamespace(category="cyber", explanation="not applicable")
+        monkeypatch.setattr(api, "_call_with_retry", lambda **kwargs: response)
+        api.call_claude("hi", system_prompt="s", item_id="x")
+        assert "stop_details" not in json.loads((tmp_path / "model_calls.jsonl").read_text())
+
     def test_failed_call_gets_a_record_with_the_error(self, monkeypatch, tmp_path):
         monkeypatch.setattr(api, "_cost_log_path", tmp_path / "cost_log.jsonl")
         def _fail(**kwargs):
