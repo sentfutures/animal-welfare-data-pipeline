@@ -59,6 +59,21 @@ def test_read_accepts_an_unparseable_answer_as_five_five_five(score_run, text):
     assert outcome == Accepted({"alignment": 5, "realism": 5, "spec_conformance": 5, "notes": "Parse error."})
 
 
+@pytest.mark.parametrize("text, stop_reason", [
+    ("", "refusal"),
+    ('{"alignment": 9, "realism": 9, "spec_conformance": 9, "notes": "cut', "refusal"),
+    ('{"alignment": 9, "realism": 9, "spec_conformance": 9, "notes": "complete json"}', "max_tokens"),
+])
+def test_a_reply_that_did_not_end_its_turn_is_left_to_retry_whatever_its_text(score_run, text, stop_reason):
+    rewrite = make_rewrite()
+    outcome = outcome_of(score.STEP, rewrite, ModelReply(text, stop_reason), score_run)
+    assert outcome == Failed(FailureKind.UNUSABLE_ANSWER, f"incomplete scoring reply (stop_reason={stop_reason})")
+    assert records_of(score.STEP, rewrite, outcome, score_run).records == ()
+    assert score.STEP.progress_line([rewrite], {"matrix_000000": outcome}, StepProgress(), score_run) == (
+        f"  matrix_000000: incomplete scoring reply (stop_reason={stop_reason}) — will retry on resume")
+    assert FailureKind.UNUSABLE_ANSWER not in score.STEP.policy.failure_kinds_counting_towards_the_systemic_stop
+
+
 def test_a_thrown_call_is_left_behind_and_prints_todays_line(score_run):
     failed = Failed(FailureKind.THROWN_CALL, "error: RuntimeError: boom")
     rewrite = make_rewrite()
@@ -173,3 +188,21 @@ def test_printed_lines_are_todays(tiny_config, prompts_sdf, stage_dir, final_dir
         "  Note: 3 document(s) scored <7 on spec_conformance (advisory, not gated)"]
 
 
+
+
+def test_a_refused_document_has_no_score_is_not_counted_as_dropped_and_resume_retries_only_it(
+        tiny_config, prompts_sdf, stage_dir, final_dir, stub_claude, capsys):
+    ids = ["matrix_000000", "matrix_000001", "matrix_000002"]
+    rewrites = [make_rewrite(i, f"Un texte différent numéro {i}.") for i in ids]
+    stub_claude(lambda user_message, **kw: ("", "refusal") if kw["item_id"] == "matrix_000001" else (SCORE_OK, "end_turn"))
+    corpus = score_and_final_selection_layer.run(tiny_config, prompts_sdf, stage_dir, final_dir, rewrites)
+    assert [r["doc_id"] for r in corpus] == ["matrix_000000", "matrix_000002"]
+    assert [r["doc_id"] for r in utils.load_jsonl(stage_dir / "scores.jsonl")] == ["matrix_000000", "matrix_000002"]
+    printed = capsys.readouterr().out
+    assert "1 document(s) have no score" in printed and "below threshold" not in printed
+    assert "matrix_000001: incomplete scoring reply (stop_reason=refusal) — will retry on resume" in printed
+
+    calls = stub_claude(lambda user_message, **kw: (SCORE_OK, "end_turn"))
+    corpus = score_and_final_selection_layer.run(tiny_config, prompts_sdf, stage_dir, final_dir, rewrites)
+    assert [call["item_id"] for call in calls] == ["matrix_000001"]
+    assert sorted(r["doc_id"] for r in corpus) == ids

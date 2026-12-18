@@ -1,4 +1,5 @@
 """Layer 5: the driver ``run`` scores each rewrite (``score.py``), gates (``score_gate.py``), removes near-duplicates (``near_duplicate_removal.py``) and writes the final corpus.
+A document whose scoring failed has no score record: it is left out of the gate and the corpus, and a resume scores it.
 Documents reach the removal in scored order (earlier runs' scores in ``rewrites`` order, then this run's), and the removal keeps the first of each pair."""
 
 from pathlib import Path
@@ -48,7 +49,11 @@ def run(
     sdf = config["sdf"]
     threshold = sdf["min_score_threshold"]
 
-    results = run_step(score.STEP, Run(config, prompts_dir, {SCORE: output_dir}), rewrites).records_in_input_order
+    step_result = run_step(score.STEP, Run(config, prompts_dir, {SCORE: output_dir}), rewrites)
+    results = step_result.records_in_input_order
+    if step_result.failed_document_ids:
+        print(f"  {len(step_result.failed_document_ids)} document(s) have no score and are not gated or in the final corpus — "
+              "--resume retries them")
     rewrites_by_id = {rw["doc_id"]: rw for rw in rewrites}
 
     passed = keep_documents_at_or_above_threshold(results, threshold)
