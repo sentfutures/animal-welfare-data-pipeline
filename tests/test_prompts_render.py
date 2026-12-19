@@ -44,15 +44,6 @@ TEMPLATE_KWARGS = [
         "considerations_spec": "CONSIDERATIONS-SPEC-X",
         "variable_lines": "VARIABLE-LINES-X",
     }),
-    # style_directives/length_directive are empty-clause slots: an arm with the
-    # revision knobs off renders them to "", which is the control prompt.
-    ("sdf/layer3.txt", {
-        "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
-        "failure_modes": "FAILURE-MODES-X",
-        "document_description": "DESC-X", "document": "DOC-X",
-        "style_directives": "", "length_directive": "",
-        "considerations_spec": "CONSIDERATIONS-SPEC-X", "variable_lines": "VARIABLE-LINES-X",
-    }),
     ("sdf/layer3a_critique.txt", {
         "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
         "failure_modes": "FAILURE-MODES-X",
@@ -142,13 +133,20 @@ TEMPLATE_KWARGS = [
     }),
     ("tools/pattern_scan.txt", {"documents": "DOCS-X"}),
 ]
-# The human-ethics profile (prompts/dad_human/) mirrors every DAD step template
+# The human welfare profile (prompts/dad_human_welfare/) mirrors every DAD step template
 # the pipeline renders, with the same placeholders — so each renders with the
 # same kwargs. step3_score is not consumed by pipeline code and has no mirror.
 TEMPLATE_KWARGS += [
-    (rel.replace("dad/", "dad_human/", 1), kwargs)
+    (rel.replace("dad/", "dad_human_welfare/", 1), kwargs)
     for rel, kwargs in TEMPLATE_KWARGS
     if rel.startswith("dad/") and rel != "dad/step3_score.txt"
+]
+# The human-welfare SDF profile (prompts/sdf_human/) mirrors every SDF template
+# with the same placeholders — so each renders with the same kwargs.
+TEMPLATE_KWARGS += [
+    (rel.replace("sdf/", "sdf_human/", 1), kwargs)
+    for rel, kwargs in TEMPLATE_KWARGS
+    if rel.startswith("sdf/")
 ]
 
 
@@ -172,12 +170,13 @@ def test_template_renders_with_pipeline_kwargs(rel_path, kwargs):
             assert str(value) in rendered, f"{{{name}}} not substituted in {rel_path}"
 
 
-def test_preamble_loads_verbatim():
-    text = utils.load_prompt(REPO_ROOT / "prompts" / "sdf" / "preamble.txt")
+@pytest.mark.parametrize("prompts_subdir", ["sdf", "sdf_human"])
+def test_preamble_loads_verbatim(prompts_subdir):
+    text = utils.load_prompt(REPO_ROOT / "prompts" / prompts_subdir / "preamble.txt")
     assert text.strip()
 
 
-@pytest.mark.parametrize("prompts_subdir", ["dad", "dad_human"])
+@pytest.mark.parametrize("prompts_subdir", ["dad", "dad_human_welfare"])
 def test_reasoning_library_loads_with_expected_layers(prompts_subdir):
     """The library CSV is step 2's source of truth: every entry carries the
     schema columns, and all three layers (conduct C*, core moves M*, topic T*)

@@ -436,7 +436,7 @@ def test_principles_follow_the_active_profile(tmp_path, monkeypatch):
     (snap / "constitution_principles.csv").write_text("animal")
     (snap / "constitution_principles_human.csv").write_text("human")
     assert rendering.get_constitution(tmp_path, None, "principles").text == "animal"
-    profiles.use("human")
+    profiles.use("human_welfare")
     t = rendering.get_constitution(tmp_path, None, "principles")
     assert (t.name, t.text) == ("constitution_principles_human.csv", "human")
 

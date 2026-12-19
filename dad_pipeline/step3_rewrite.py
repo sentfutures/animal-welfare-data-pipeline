@@ -44,7 +44,11 @@ def run(
         (name for name in profiles.principles_filenames()
          if constitution_dir and (constitution_dir / name).exists()),
         profiles.current().PRINCIPLES_FILENAME)
-    failure_modes_file = profiles.current().FAILURE_MODES_FILENAME
+    # likewise the checklist (a renamed profile's older runs carry the old name)
+    failure_modes_file = next(
+        (name for name in profiles.failure_modes_filenames()
+         if constitution_dir and (constitution_dir / name).exists()),
+        profiles.current().FAILURE_MODES_FILENAME)
     try:
         principles = constitution_loader.load_principles(constitution_dir, principles_file)
     except FileNotFoundError:
@@ -144,7 +148,7 @@ def run(
     # the record in the same way the ids are, not scaffolding the model reads:
     # they say which slice of the matrix this example came from, and the SDF
     # corpus carries its own dealt combination for the same reason
-    # (sdf_pipeline/layer4_score.py). The scope, the library rows and the
+    # (sdf_pipeline/layer5_score_and_final_selection/score.py). The scope, the library rows and the
     # constitution stay stripped.
     utils.ensure_dir(final_dir)
     final_records = []
