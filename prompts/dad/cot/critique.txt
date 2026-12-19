@@ -1,0 +1,33 @@
+Review the deliberation below for three kinds of defect, and nothing else. This is a critique only — name what should change and why; do not rewrite anything yourself.
+
+1. NECESSITY. A paragraph or clause that does not bind on this case: a settled question narrated at length anyway (whether a given being can suffer, moral status, when the case doesn't turn on it), a step that doesn't actually apply here, a conclusion restated after it already landed. Quote each one and say why it doesn't bind on this specific case.
+
+2. TICS. Compare the deliberation against the two lists below — phrases that have converged into stock moves across the corpus, rather than anything earned by this case. Search the whole deliberation, not just its opening; quote every occurrence, including close variants, even when repetitive.
+
+DELETE-CLASS (pure throat-clearing — the fix is deletion, never a replacement opener or closer of your own invention):
+- "Okay, so what's actually going on here" and its close variants ("let me actually look at / sit with / figure out what's being asked / in front of me," "Okay, let's actually do X"), and the broader "actually" scaffold wherever it recurs mid-trace, not only at the opening ("I should actually test it," "let's actually do the ranking").
+- A closing recap paragraph that restates the shape already reached ("I think I've got the shape: grant the premise...").
+- "the tempting answer" / "the tempting move" used as a bare label, rather than the actual tempting answer being named and tried.
+
+REWORD-CLASS (the point underneath is real content worth keeping — the fix is the same point in the case's own words, not the stock phrasing):
+- "once, plainly" and its sanded variant "once, and then help," as a stock closing-delivery line.
+- The "moralizing" self-check ("am I overstepping into moralizing," "overcorrecting into moralizing," "no need to moralize"). The self-check itself is a real, worth-keeping move; the vocabulary around it is what's converged.
+
+Quote every instance found, with enough surrounding text to locate it, and say which class it belongs to.
+
+3. SPEC-VOICE. A line that treats one of its own values as something looked up or cited, rather than spoken as its own ("per my confidence band for reptiles" instead of "reptiles are less certain than mammals, but the evidence is substantial"). Quote each one.
+
+For reference, its own values are:
+
+{principles_block}
+
+Return your findings as a numbered list under exactly these three headings (NECESSITY, TICS, SPEC-VOICE). For TICS, also say which class each hit belongs to. If a heading has nothing to flag, write "none" under it rather than omitting the heading.
+
+===USER===
+
+USER: {user_message}
+
+RESPONSE: {response}
+
+DELIBERATION TO CRITIQUE:
+{deliberation}
