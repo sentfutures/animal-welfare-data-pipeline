@@ -87,7 +87,7 @@ def test_format_principles_renders_pre_rename_snapshot_columns():
 
 
 def test_format_principles_as_values_strips_every_provenance_marker():
-    # dad_pipeline/cot_posthoc.py's post-hoc teacher call: a teacher model
+    # dad_pipeline/cot/posthoc.py's post-hoc teacher call: a teacher model
     # echoed format_principles' own numbering/"Charter:" label back as
     # citations ("principle 11", "the charter tells me") — this renderer
     # must leave nothing of that shape for it to echo.

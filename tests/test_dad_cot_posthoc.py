@@ -1,4 +1,4 @@
-"""The post-hoc deliberation stage (dad_pipeline/cot_posthoc.py): backfills a
+"""The post-hoc deliberation stage (dad_pipeline/cot/posthoc.py): backfills a
 <deliberation> trace onto each record of an already-finished DAD corpus, in
 one call per record, without touching the shipped response text. This is the
 only chain-of-thought arm in the pipeline — the earlier in-line arm (2b/step-3
@@ -7,7 +7,8 @@ writing a trace live during generation) was removed in favor of this one.
 
 import pytest
 
-from dad_pipeline import cot, cot_posthoc
+from dad_pipeline import cot
+from dad_pipeline.cot import posthoc as cot_posthoc
 from shared import utils
 from test_dad_steps import _sysuser
 

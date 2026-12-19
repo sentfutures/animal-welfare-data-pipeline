@@ -1,12 +1,12 @@
-"""The critique-then-revise stage (dad_pipeline/cot_critique_revise.py): two
+"""The critique-then-revise stage (dad_pipeline/cot/critique_revise.py): two
 separate calls per record — a read-only critique, then a revise call that
 takes the critique back in — over records that already carry a
-<deliberation> from dad_pipeline/cot_posthoc.py.
+<deliberation> from dad_pipeline/cot/posthoc.py.
 """
 
 import pytest
 
-from dad_pipeline import cot_critique_revise as m
+from dad_pipeline.cot import critique_revise as m
 from shared import utils
 from test_dad_steps import _sysuser
 

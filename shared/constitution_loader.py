@@ -190,7 +190,7 @@ def _degemma(text: str) -> str:
 def format_principles_as_values(principles: list[dict]) -> str:
     """Render principles for a context that must read as the advisor's own
     held values, not an external, citable document — the post-hoc
-    deliberation teacher call (dad_pipeline/cot_posthoc.py), which found a
+    deliberation teacher call (dad_pipeline/cot/posthoc.py), which found a
     teacher model echoing format_principles' own provenance markers back as
     citations ("principle 11", "the charter tells me"). Companion to
     format_principles, not a mode flag on it: the two callers want opposite

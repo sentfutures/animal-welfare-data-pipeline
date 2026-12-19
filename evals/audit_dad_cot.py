@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Quality audit for a dad_pipeline/cot_posthoc.py run: deterministic checks
+"""Quality audit for a dad_pipeline/cot/posthoc.py run: deterministic checks
 plus a two-pass LLM judge, over each record's (user_message, response,
 deliberation) triple.
 
@@ -34,7 +34,7 @@ section (J1-J8) as the rubric:
   Corpus-level stats (this file, no LLM): opening/skeleton similarity across
   the run (J8 — openers converging was a real, measured problem; see
   prompts/dad/cot/critique.txt's inline tic lists and
-  dad_pipeline/cot_critique_revise.py, which dropped mean opening Jaccard
+  dad_pipeline/cot/critique_revise.py, which dropped mean opening Jaccard
   0.18 to 0.08 by pruning non-binding content per case rather than by
   forcing shape variety at generation time) and trace
   length distribution.
@@ -77,14 +77,14 @@ STAGE_SIGHTED = "cot_judge_sighted"
 
 def resolve_input(input_arg: str) -> tuple[list[dict], Path, str]:
     """(deliberation records, run_dir, profile_name). Accepts a
-    dad_pipeline/cot_posthoc.py run directory (deliberations/deliberations.jsonl)
-    or a dad_pipeline/cot_critique_revise.py one (revisions/revisions.jsonl,
+    dad_pipeline/cot/posthoc.py run directory (deliberations/deliberations.jsonl)
+    or a dad_pipeline/cot/critique_revise.py one (revisions/revisions.jsonl,
     read with its `revised_deliberation` field under the same `deliberation`
     key every check below expects) — the profile comes from either run's
     manifest, since the judge needs the matching distilled-principles file."""
     run_dir = Path(input_arg)
     if not run_dir.is_dir():
-        raise SystemExit(f"Expected a dad_pipeline/cot_posthoc.py or cot_critique_revise.py "
+        raise SystemExit(f"Expected a dad_pipeline/cot/posthoc.py or cot/critique_revise.py "
                          f"run directory, got: {run_dir}")
     posthoc_path = run_dir / "deliberations" / "deliberations.jsonl"
     revise_path = run_dir / "revisions" / "revisions.jsonl"
@@ -389,7 +389,7 @@ def length_distribution(records: list[dict]) -> dict:
 def main() -> None:
     parser = argparse.ArgumentParser(
         description="Quality audit (deterministic checks + two-pass LLM judge) for a "
-                    "dad_pipeline/cot_posthoc.py run.")
+                    "dad_pipeline/cot/posthoc.py run.")
     parser.add_argument("--input", required=True, help="A cot_posthoc.py run directory")
     parser.add_argument("--config", default="config.yaml")
     add_api_key_source_flags(parser)

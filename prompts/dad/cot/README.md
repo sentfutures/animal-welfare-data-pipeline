@@ -6,7 +6,7 @@ produced by the ordinary pipeline (steps 1-3, no trace), and a
 `<deliberation>` trace is backfilled afterward onto the finished
 (question, answer) pairs by a separate teacher call — reverse chain-of-thought
 generation (RCG; see "The post-hoc arm" below), implemented in
-`dad_pipeline/cot_posthoc.py`. The final record's assistant message carries
+`dad_pipeline/cot/posthoc.py`. The final record's assistant message carries
 the trace under `deliberation` beside `content`
 (`{"role": "assistant", "deliberation": ..., "content": ...}`). These are
 **authored, synthetic reasoning** — written by the teacher from the fixed
@@ -123,7 +123,7 @@ Here are framing decisions for our CoT prompt.
    The post-hoc arm first tried the same fix — `DELIBERATION_HINTS`, per-record
    sampled shape emphases, mirroring `OPENING_HINTS` exactly — and then
    dropped it (2026-12). Measured opening-Jaccard with the hints active was
-   0.18, no better than what `dad_pipeline/cot_critique_revise.py`'s
+   0.18, no better than what `dad_pipeline/cot/critique_revise.py`'s
    necessity-pruning alone later produced (0.08) with no hints in play at
    all: pruning non-binding content per case differentiates traces by letting
    the *case* decide what's in a trace, which forcing a sampled emphasis
@@ -191,7 +191,7 @@ key). Probe any new teacher with one un-retried call before committing an arm.
 
 These numbers were measured against the prompt wording as it stood before the
 rules below were applied (first-person, explicit `<reasoning>` tag, an
-explicit synthetic-data disclaimer). The prompt and `cot.py`'s tag/field names
+explicit synthetic-data disclaimer). The prompt and `dad_pipeline/cot`'s tag/field names
 were since rewritten to follow rules 1-4 below (no reasoning vocabulary, third
 person about the advisor, `<deliberation>` in place of `<reasoning>`) — the
 refusal rates above have not been re-measured against that wording and should
@@ -340,7 +340,7 @@ and the filter pass rate is logged per profile — if one charter's traces are
 filtered out at a noticeably different rate, the A/B comparison itself is
 confounded.
 
-**Implementation.** `dad_pipeline/cot_posthoc.py` is the standalone stage:
+**Implementation.** `dad_pipeline/cot/posthoc.py` is the standalone stage:
 one call per record against `cot/posthoc_trace.txt` (mirrored byte-identically
 into `prompts/dad_human/cot/`), run after a corpus is already finished — it
 never touches the shipped response, only adds a trace beside it. The prompt

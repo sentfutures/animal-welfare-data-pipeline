@@ -112,12 +112,12 @@ TEMPLATE_KWARGS = [
         "principles_block": "PRINCIPLES-X", "failure_modes": "FAILURE-MODES-X",
         "user_message": "USER-X", "draft_response": "DRAFT-X",
     }),
-    # dad_pipeline/cot_posthoc.py's single teacher call: principles in
+    # dad_pipeline/cot/posthoc.py's single teacher call: principles in
     # context, the case and the already-fixed response.
     ("dad/cot/posthoc_trace.txt", {
         "principles_block": "PRINCIPLES-X", "user_message": "USER-X", "response": "RESPONSE-X",
     }),
-    # dad_pipeline/cot_critique_revise.py's two separate calls (the SDF
+    # dad_pipeline/cot/critique_revise.py's two separate calls (the SDF
     # layer-3 split pattern): a read-only critique, then a revise call that
     # takes the critique back in.
     ("dad/cot/critique.txt", {

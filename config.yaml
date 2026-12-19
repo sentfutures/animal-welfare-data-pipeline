@@ -125,9 +125,9 @@ dad:
     enabled: true            # unguided control response per dilemma (viewer comparison only; never trains)
     model: claude-opus-5-5   # plain call — no system prompt, the shipped user prompt verbatim
   cot:
-    posthoc_model: claude-sonnet-5  # dad_pipeline/cot_posthoc.py (standalone, run after a
-    critique_model: claude-opus-5-5  # dad_pipeline/cot_critique_revise.py (standalone,
-    revise_model: claude-sonnet-5
+    posthoc_model: claude-sonnet-5   # dad_pipeline/cot/posthoc.py teacher (standalone, run on a finished corpus); Sonnet 5 is the one probed model that serves the trace request — see prompts/dad/cot/README.md "Teacher-model constraint"
+    critique_model: claude-opus-5-5  # dad_pipeline/cot/critique_revise.py call 1: read-only critique of a trace, never writes one, so the refusal constraint above does not apply — probed clean 2026-12-11 (outputs/dad_cot_revise/runs/..._probe-critique-opus55)
+    revise_model: claude-sonnet-5    # call 2: rewrites the trace from the critique — trace-writing, so the low-refusal teacher
   evals:
     auto: true  # after every full run: evals/audit_dad.py --judges + evals/diversity.py on the run dir
                 # (paid: the two-judge pass on a 40-example run + embedding cents, logged to the global
