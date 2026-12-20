@@ -211,6 +211,8 @@ def format_principles_as_values(principles: list[dict]) -> str:
         excerpt = (p.get("charter_excerpts") or p.get("constitution_excerpts")
                   or p.get("raw_text_from_constitution") or "").strip()
         if excerpt:
+            # a quote mark renders the excerpt as cited document text
+            excerpt = excerpt.translate(str.maketrans("", "", '"“”'))
             lines.append(f"   {_degemma(excerpt)}")
         lines.append("")
     return "\n".join(lines).strip()

@@ -5,11 +5,10 @@ prompts/dad/cot/README.md: reverse chain-of-thought generation).
 Backfills a <deliberation> trace onto each record of an already-finished DAD
 corpus (user + assistant messages, no system prompt), one call per record,
 via a low-refusal teacher model — Sonnet 5 by default (README,
-"Teacher-model constraint"). Separate from dad_pipeline/run.py's in-line
-dad.cot arm (2b/step-3): that arm asks the generating model to write its own
-deliberation live; this one runs afterward, over a corpus the generating
-model already finished, and never touches the shipped response text — only
-adds the trace beside it. The teacher's prompt (cot/posthoc_trace.txt) is a
+"Teacher-model constraint"). This is the pipeline's only chain-of-thought
+arm: it runs after the fact, over a corpus the generating model already
+finished, and never touches the shipped response text — only adds the trace
+beside it. The teacher's prompt (cot/posthoc_trace.txt) is a
 single call: given the case, the guiding principles and the response as
 fixed material, it writes the deliberation that gets there, per README rule
 2 ("give it the content and ask it to write").
@@ -219,6 +218,7 @@ def main() -> None:
         run_dir = utils.resolve_run_dir(runs_root, args.run_id)
         cot.refuse_profile_mismatch(run_dir, profile.NAME)
     else:
+        cot.require_cot_templates(root / "prompts" / profile.PROMPTS_SUBDIR, profile.NAME)
         run_dir = utils.create_run_dir(
             runs_root,
             label=args.label,

@@ -127,6 +127,45 @@ class TestRun:
         assert calls[0]["model"] == "claude-opus-5"
         assert calls[1]["model"] == m.DEFAULT_MODEL
 
+    def test_a_refused_critique_is_skipped_before_the_revise_call_and_retried_on_resume(
+        self, tiny_config, prompts_dad, tmp_path, stub_claude
+    ):
+        # a refused critique is empty; revise.txt tells the reviser to leave
+        # unflagged material as it was, so letting it through would checkpoint
+        # the record as revised without it ever being critiqued
+        calls = stub_claude([("", "refusal")])
+        final = m.run(
+            tiny_config, prompts_dad, tmp_path / "revisions", tmp_path / "final",
+            [_corpus_record()]
+        )
+        assert final == []
+        assert len(calls) == 1  # no revise call, no second bill, on a dead critique
+        failures = utils.load_jsonl(tmp_path / "revisions" / "revision_failures.jsonl")
+        assert failures[0]["record_id"] == "rec-1"
+        assert "critique" in failures[0]["reason"]
+
+        # resume: the record was not checkpointed, so it is retried in full
+        calls = stub_claude([CRITIQUE_TEXT, TAGGED_REVISION])
+        final = m.run(
+            tiny_config, prompts_dad, tmp_path / "revisions", tmp_path / "final",
+            [_corpus_record()]
+        )
+        assert len(calls) == 2
+        assert final[0]["messages"][1]["deliberation"] == "Revised, tighter."
+
+    def test_a_truncated_critique_gets_one_doubled_budget_retry(
+        self, tiny_config, prompts_dad, tmp_path, stub_claude
+    ):
+        calls = stub_claude([("half a critique", "max_tokens"),
+                             CRITIQUE_TEXT, TAGGED_REVISION])
+        final = m.run(
+            tiny_config, prompts_dad, tmp_path / "revisions", tmp_path / "final",
+            [_corpus_record()]
+        )
+        assert calls[0]["max_tokens"] == 3000
+        assert calls[1]["max_tokens"] == 6000
+        assert len(final) == 1
+
 
 def test_main_records_a_profile_override_in_the_manifest(
     monkeypatch, tiny_config_file, tmp_path, stub_claude

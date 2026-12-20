@@ -94,13 +94,17 @@ def test_format_principles_as_values_strips_every_provenance_marker():
     block = constitution_loader.format_principles_as_values(
         constitution_loader.parse_principles(
             "number,principle,application,charter_excerpts\n"
-            '11,TITLE-X,APPLICATION-X,"Gemma should hold its ground when Gemma\'s view is strong."\n'
+            '11,TITLE-X,APPLICATION-X,"Gemma should hold its ground, not ""cave"", '
+            'when Gemma\'s view is strong."\n'
         ))
     assert "TITLE-X" in block
     assert "APPLICATION-X" in block
     assert "11" not in block
     assert "Charter" not in block
+    # the CSV parser strips only the OUTER quotes; the ""cave"" pair (a
+    # literal " each, by csv doubling) must be stripped by the renderer itself
     assert '"' not in block
+    assert "cave" in block
     assert "Gemma" not in block
 
 

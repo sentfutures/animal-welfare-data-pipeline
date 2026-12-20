@@ -195,7 +195,14 @@ explicit synthetic-data disclaimer). The prompt and `dad_pipeline/cot`'s tag/fie
 were since rewritten to follow rules 1-4 below (no reasoning vocabulary, third
 person about the advisor, `<deliberation>` in place of `<reasoning>`) — the
 refusal rates above have not been re-measured against that wording and should
-not be assumed to still hold, in either direction.
+not be assumed to still hold, in either direction. A second rewording
+(2026-12-20) made the templates profile-neutral for the cross-profile mirror:
+the arithmetic example, the charter-voice example and two sighted-judge items
+lost their animal-specific wording. The refusal rates, the opening-Jaccard
+numbers and the pilot-run judge verdicts above all predate it; re-probe the
+teacher and re-read a small batch against the current wording before the next
+paid run, and treat judge verdicts across the rewording as not directly
+comparable (item 8's first verdict and item 10 changed what they ask).
 
 ## Prompting around the refusal
 
@@ -341,8 +348,12 @@ filtered out at a noticeably different rate, the A/B comparison itself is
 confounded.
 
 **Implementation.** `dad_pipeline/cot/posthoc.py` is the standalone stage:
-one call per record against `cot/posthoc_trace.txt` (mirrored byte-identically
-into `prompts/dad_human_welfare/cot/`), run after a corpus is already finished — it
+one call per record against `cot/posthoc_trace.txt` (profile-neutral wording,
+mirrored byte-identically into `prompts/dad_human_welfare/cot/` and
+`prompts/dad_human_ethics/cot/` — the domain enters only via the principles
+block and the record itself; the mirror is pinned by
+`test_cot_templates_are_mirrored_byte_identically_across_profiles`), run
+after a corpus is already finished — it
 never touches the shipped response, only adds a trace beside it. The prompt
 gives the teacher the question, the response (as fixed material, visible —
 no suppression instruction) and the distilled principles, and asks for the

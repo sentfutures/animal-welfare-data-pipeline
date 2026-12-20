@@ -95,6 +95,22 @@ def run(
         critique, c_stop = api.call_claude(
             user_message=c_user, system_prompt=c_system, max_tokens=3000,
             return_stop_reason=True, model=c_model, stage="cot_critique", item_id=rid)
+        if c_stop == "max_tokens":
+            print(f"    {rid}: critique hit the 3000-token cap — retrying at 6000.")
+            critique, c_stop = api.call_claude(
+                user_message=c_user, system_prompt=c_system, max_tokens=6000,
+                return_stop_reason=True, model=c_model, stage="cot_critique", item_id=rid)
+        # A bad critique must not reach the reviser: revise.txt tells it to
+        # leave unflagged material as it was, so an empty critique returns the
+        # trace unchanged and the record would checkpoint as revised.
+        if (not critique.strip() or c_stop in ("max_tokens", "refusal")
+                or utils.looks_like_transcript_echo(critique)):
+            why = ("critique truncated at max_tokens (even at 6000)" if c_stop == "max_tokens"
+                   else "critique cut by the refusal classifier (stop_reason=refusal)"
+                   if c_stop == "refusal"
+                   else "critique transcript echo (reply wrapped in USER:/ASSISTANT: replay)"
+                   if critique.strip() else "critique empty")
+            return {"record": record, "critique_failed": why}
 
         print(f"  Revising {rid}...")
         r_system, r_user = utils.load_split_prompt(
@@ -118,8 +134,17 @@ def run(
 
     workers = int(config.get("workers", 1))
     for out in utils.parallel_map(process, pending, workers):
-        record, revised_text, revised_stop = out["record"], out["revised_text"], out["revised_stop"]
+        record = out["record"]
         rid = record["record_id"]
+
+        if out.get("critique_failed"):
+            why = out["critique_failed"]
+            print(f"    Skipping {rid}: {why} — not written, will retry on resume.")
+            utils.append_jsonl({"record_id": rid, "reason": why},
+                               output_dir / "revision_failures.jsonl")
+            continue
+
+        revised_text, revised_stop = out["revised_text"], out["revised_stop"]
 
         if (not revised_text or revised_stop in ("max_tokens", "refusal")
                 or utils.looks_like_transcript_echo(revised_text)):
@@ -212,6 +237,7 @@ def main() -> None:
         run_dir = utils.resolve_run_dir(runs_root, args.run_id)
         cot.refuse_profile_mismatch(run_dir, profile.NAME)
     else:
+        cot.require_cot_templates(root / "prompts" / profile.PROMPTS_SUBDIR, profile.NAME)
         run_dir = utils.create_run_dir(
             runs_root, label=args.label, config=config,
             snapshot_dirs={

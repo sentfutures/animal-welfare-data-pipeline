@@ -187,3 +187,20 @@ class TestProfileForLife:
         with pytest.raises(SystemExit, match="mix profiles"):
             self._main(monkeypatch, tiny_config_file, tmp_path, "--resume")
         assert calls == []
+
+    def test_every_registered_profile_reaches_its_own_cot_templates(
+        self, monkeypatch, tiny_config_file, tmp_path, stub_claude
+    ):
+        # the review-found failure mode: a profile whose prompts dir lacked
+        # cot/ crashed mid-run — every profile carries the mirror now
+        stub_claude(lambda user_message, **kw: TAGGED)
+        run_dir = self._main(monkeypatch, tiny_config_file, tmp_path, "--profile", "human_ethics")
+        manifest = json.loads((run_dir / "run_manifest.json").read_text())
+        assert manifest["profile"] == "human_ethics"
+        assert (run_dir / "inputs" / "prompts" / "cot" / "posthoc_trace.txt").is_file()
+
+    def test_a_profile_without_cot_templates_is_refused_before_a_run_dir_exists(
+        self, tmp_path
+    ):
+        with pytest.raises(SystemExit, match="no cot/ prompt templates"):
+            cot.require_cot_templates(tmp_path / "prompts" / "dad_future", "future")

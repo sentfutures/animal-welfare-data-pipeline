@@ -16,6 +16,20 @@ OPEN_TAG = "<deliberation>"
 CLOSE_TAG = "</deliberation>"
 
 
+def require_cot_templates(prompts_dir: Path, profile_name: str) -> None:
+    """the deliberation stages exist only for profiles whose prompts dir has
+    cot/ templates — fail here, before a run dir or any paid call, not with a
+    raw FileNotFoundError on the first record."""
+    if (prompts_dir / "cot").is_dir():
+        return
+    supported = sorted(
+        name for name in profiles.PROFILES
+        if (profiles.REPO_ROOT / "prompts" / profiles.get(name).PROMPTS_SUBDIR / "cot").is_dir())
+    raise SystemExit(
+        f"profile {profile_name!r} has no cot/ prompt templates ({prompts_dir / 'cot'} is "
+        f"missing) — the deliberation stages currently support: {', '.join(supported)}.")
+
+
 def refuse_profile_mismatch(run_dir: Path, name: str) -> None:
     """a run keeps its profile for life (the dad_pipeline/run.py rule):
     resuming under another would write traces against the wrong principles."""

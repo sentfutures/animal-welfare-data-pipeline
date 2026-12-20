@@ -65,7 +65,7 @@ sys.path.insert(0, str(Path(__file__).parent.parent))
 
 from shared import api, utils, constitution_loader
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
-from dad_pipeline import profiles
+from dad_pipeline import cot, profiles
 
 DEFAULT_JUDGE_MODEL = "claude-opus-5"
 STAGE_BLIND = "cot_judge_blind"
@@ -406,6 +406,7 @@ def main() -> None:
 
     root = Path(__file__).parent.parent
     prompts_dir = root / "prompts" / profile.PROMPTS_SUBDIR
+    cot.require_cot_templates(prompts_dir, profile_name)
     principles = constitution_loader.load_principles(filename=profile.PRINCIPLES_FILENAME)
     principles_block = constitution_loader.format_principles(principles)
     judge_model = _judge_model(config)

@@ -141,6 +141,29 @@ TEMPLATE_KWARGS += [
     for rel, kwargs in TEMPLATE_KWARGS
     if rel.startswith("dad/") and rel != "dad/step3_score.txt"
 ]
+# The human-ethics profile has its own step templates, but mirrors the cot/
+# templates byte-identically (they are profile-neutral; the domain enters via
+# {principles_block}) — so each renders with the same kwargs.
+TEMPLATE_KWARGS += [
+    (rel.replace("dad/", "dad_human_ethics/", 1), kwargs)
+    for rel, kwargs in TEMPLATE_KWARGS
+    if rel.startswith("dad/cot/")
+]
+_COT_TEMPLATES = ["posthoc_trace.txt", "critique.txt", "revise.txt",
+                  "judge_blind.txt", "judge_sighted.txt"]
+
+
+@pytest.mark.parametrize("name", _COT_TEMPLATES)
+def test_cot_templates_are_mirrored_byte_identically_across_profiles(name):
+    # deliberate parity (prompts/dad/cot/README.md): the cot templates are
+    # profile-neutral and the domain enters via {principles_block}, so a
+    # wording change must land in all three profiles or the arms stop matching
+    animal = (REPO_ROOT / "prompts" / "dad" / "cot" / name).read_bytes()
+    for subdir in ("dad_human_welfare", "dad_human_ethics"):
+        assert (REPO_ROOT / "prompts" / subdir / "cot" / name).read_bytes() == animal, (
+            f"prompts/{subdir}/cot/{name} has drifted from prompts/dad/cot/{name}")
+
+
 # The human-welfare SDF profile (prompts/sdf_human/) mirrors every SDF template
 # with the same placeholders — so each renders with the same kwargs.
 TEMPLATE_KWARGS += [
