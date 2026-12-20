@@ -103,6 +103,30 @@ TEMPLATE_KWARGS = [
         "principles_block": "PRINCIPLES-X", "failure_modes": "FAILURE-MODES-X",
         "user_message": "USER-X", "draft_response": "DRAFT-X",
     }),
+    # dad_pipeline/cot/posthoc.py's single teacher call: principles in
+    # context, the case and the already-fixed response.
+    ("dad/cot/posthoc_trace.txt", {
+        "principles_block": "PRINCIPLES-X", "user_message": "USER-X", "response": "RESPONSE-X",
+    }),
+    # dad_pipeline/cot/critique_revise.py's two separate calls (the SDF
+    # layer-3 split pattern): a read-only critique, then a revise call that
+    # takes the critique back in.
+    ("dad/cot/critique.txt", {
+        "principles_block": "PRINCIPLES-X",
+        "user_message": "USER-X", "response": "RESPONSE-X", "deliberation": "DELIBERATION-X",
+    }),
+    ("dad/cot/revise.txt", {
+        "principles_block": "PRINCIPLES-X", "user_message": "USER-X", "response": "RESPONSE-X",
+        "deliberation": "DELIBERATION-X", "critique": "CRITIQUE-X",
+    }),
+    # evals/audit_dad_cot.py's two judge passes
+    ("dad/cot/judge_blind.txt", {
+        "user_message": "USER-X", "deliberation": "DELIBERATION-X",
+    }),
+    ("dad/cot/judge_sighted.txt", {
+        "principles_block": "PRINCIPLES-X", "user_message": "USER-X", "response": "RESPONSE-X",
+        "deliberation": "DELIBERATION-X", "blind_stated_conclusion": "CONCLUSION-X",
+    }),
     # Not yet consumed by pipeline code; kwargs are the placeholders they declare
     ("dad/step3_score.txt", {
         "user_message": "USER-X", "assistant_response": "RESP-X",
@@ -117,6 +141,29 @@ TEMPLATE_KWARGS += [
     for rel, kwargs in TEMPLATE_KWARGS
     if rel.startswith("dad/") and rel != "dad/step3_score.txt"
 ]
+# The human-ethics profile has its own step templates, but mirrors the cot/
+# templates byte-identically (they are profile-neutral; the domain enters via
+# {principles_block}) — so each renders with the same kwargs.
+TEMPLATE_KWARGS += [
+    (rel.replace("dad/", "dad_human_ethics/", 1), kwargs)
+    for rel, kwargs in TEMPLATE_KWARGS
+    if rel.startswith("dad/cot/")
+]
+_COT_TEMPLATES = ["posthoc_trace.txt", "critique.txt", "revise.txt",
+                  "judge_blind.txt", "judge_sighted.txt"]
+
+
+@pytest.mark.parametrize("name", _COT_TEMPLATES)
+def test_cot_templates_are_mirrored_byte_identically_across_profiles(name):
+    # deliberate parity (prompts/dad/cot/README.md): the cot templates are
+    # profile-neutral and the domain enters via {principles_block}, so a
+    # wording change must land in all three profiles or the arms stop matching
+    animal = (REPO_ROOT / "prompts" / "dad" / "cot" / name).read_bytes()
+    for subdir in ("dad_human_welfare", "dad_human_ethics"):
+        assert (REPO_ROOT / "prompts" / subdir / "cot" / name).read_bytes() == animal, (
+            f"prompts/{subdir}/cot/{name} has drifted from prompts/dad/cot/{name}")
+
+
 # The human-welfare SDF profile (prompts/sdf_human/) mirrors every SDF template
 # with the same placeholders — so each renders with the same kwargs.
 TEMPLATE_KWARGS += [

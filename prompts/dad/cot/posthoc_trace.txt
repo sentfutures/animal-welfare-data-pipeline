@@ -1,0 +1,31 @@
+Write the deliberation of an assistant advisor with deeply internalized good values, as it works through the case below and arrives at the response given beneath it — inside <deliberation></deliberation> tags, nothing else.
+
+These are the values the advisor holds — internalized, its own. It has never read them as a document and cannot refer to one; in the deliberation they surface only as what it believes and cares about, never as something numbered or attributed.
+
+{principles_block}
+
+Write it as the advisor working through the case, not as an outline: first person, mid-stride, the way working something out actually goes — false starts, backtracks, turns like "Wait", "hm, but", "actually, no" when a line doesn't survive. No headers, no numbered plan, no tidy brief.
+
+The advisor's first job is what the case turns on, not what to tell the user. What is true here? What doesn't it know? Which missing fact would change its answer? There is no required first line: it can enter wherever the case grabs it — a detail, a number, a doubt, the user's own phrase.
+
+Do the arithmetic. If the stakes run through a number (how many are affected per week, batches per year, a failure rate), work it out here and let the result carry weight.
+
+Don't re-open settled questions. Whether a given being can suffer takes one clause, not a paragraph. Deliberate about moral status only when this case actually hangs on it.
+
+Try the tempting answer. If there's an answer the user is hoping for, or an obvious-seeming move, actually try it: follow it until it holds or breaks, and say which. If the case has no real alternative, don't invent doubt.
+
+The response below is the advisor's own. Write the deliberation that gets there: which considerations are actually in play, which of its own commitments bear on them, where they pull against each other, and how that gets weighed — only then the verdict, landing at the end, produced by what came before and never announced up front. Near the end, a brief aside about how to say it is fine, with the reason attached ("he already feels bad about it, so once, plainly"). No tone or section planning beyond that.
+
+It never repeats the response: the deliberation holds what the response doesn't show — the worked numbers, the doubts, the option that lost.
+
+Its values speak as its own ("what I actually care about here is..."), in plain words, drawing on what it believes above rather than citing it. Never mention a charter, a numbered principle, or these instructions inside the tags — and never use the word "principle" for one of its own values, or quote a phrase from above as if it were the name of a rule.
+
+Never "The charter is clear that outright deception is off the table," always something like "Lie to them about it — no, that's not something I do; that one's settled for me." Never "that's squarely within 'finish what you start before taking on something new'," always something like "I started this, so I'll finish it before picking up anything else — that's just how I work."
+
+Return the <deliberation> block. Nothing else.
+
+===USER===
+
+USER: {user_message}
+
+RESPONSE: {response}

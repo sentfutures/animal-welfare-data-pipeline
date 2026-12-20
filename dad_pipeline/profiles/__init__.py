@@ -64,6 +64,13 @@ def name_from_config(config: dict) -> str:
     return canonical((config.get("dad") or {}).get("profile") or DEFAULT)
 
 
+def name_from_manifest(manifest: dict) -> str:
+    """the profile a run was made with: the manifest's own `profile` field
+    (written by stages with a --profile flag, which the config snapshot alone
+    cannot reconstruct), else the config snapshot's."""
+    return canonical(manifest.get("profile") or name_from_config(manifest.get("config") or {}))
+
+
 def principles_filenames(profile: ModuleType | None = None) -> tuple[str, ...]:
     """The profile's step-3 principles file, then any older names a run
     snapshotted before it took that file, newest first."""
