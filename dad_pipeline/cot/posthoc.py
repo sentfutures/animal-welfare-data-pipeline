@@ -217,6 +217,7 @@ def main() -> None:
 
     if args.resume:
         run_dir = utils.resolve_run_dir(runs_root, args.run_id)
+        cot.refuse_profile_mismatch(run_dir, profile.NAME)
     else:
         run_dir = utils.create_run_dir(
             runs_root,
@@ -226,6 +227,7 @@ def main() -> None:
                 "prompts": root / "prompts" / profile.PROMPTS_SUBDIR,
                 "constitution": root / "constitution",
             },
+            extra_manifest_fields={"profile": profile.NAME},
         )
 
     prompts_dir = run_dir / "inputs" / "prompts"

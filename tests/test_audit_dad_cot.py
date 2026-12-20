@@ -179,3 +179,15 @@ class TestResolveInput:
         self._write_manifest(tmp_path)
         with pytest.raises(SystemExit, match="No deliberations.*or revisions"):
             m.resolve_input(str(tmp_path))
+
+    def test_the_manifests_profile_field_wins_over_the_config_snapshot(self, tmp_path):
+        # a run made with --profile: the manifest's own field records it, the
+        # config snapshot still carries the default — the field must win, and
+        # a pre-rename name must resolve to the current one
+        (tmp_path / "deliberations").mkdir()
+        (tmp_path / "deliberations" / "deliberations.jsonl").write_text(
+            json.dumps({"record_id": "r1", "deliberation": "D1"}) + "\n")
+        (tmp_path / "run_manifest.json").write_text(
+            json.dumps({"profile": "human", "config": {"dad": {"profile": "animal"}}}))
+        _, _, profile_name = m.resolve_input(str(tmp_path))
+        assert profile_name == "human_welfare"

@@ -4,6 +4,9 @@ takes the critique back in — over records that already carry a
 <deliberation> from dad_pipeline/cot/posthoc.py.
 """
 
+import json
+import sys
+
 import pytest
 
 from dad_pipeline.cot import critique_revise as m
@@ -123,3 +126,21 @@ class TestRun:
         )
         assert calls[0]["model"] == "claude-opus-5"
         assert calls[1]["model"] == m.DEFAULT_MODEL
+
+
+def test_main_records_a_profile_override_in_the_manifest(
+    monkeypatch, tiny_config_file, tmp_path, stub_claude
+):
+    # same rule as posthoc (see TestProfileForLife there): the config snapshot
+    # alone cannot reconstruct a --profile override, so the manifest must
+    corpus = tmp_path / "dad_corpus.jsonl"
+    corpus.write_text(json.dumps(_corpus_record()) + "\n")
+    monkeypatch.setenv("PIPELINE_OUTPUT_ROOT", str(tmp_path / "outputs"))
+    monkeypatch.setattr(sys, "argv", ["critique_revise.py", "--input", str(corpus),
+                                      "--config", str(tiny_config_file),
+                                      "--profile", "human_welfare"])
+    stub_claude([CRITIQUE_TEXT, TAGGED_REVISION])
+    m.main()
+    runs = sorted((tmp_path / "outputs" / "dad_cot_revise" / "runs").iterdir())
+    manifest = json.loads((runs[-1] / "run_manifest.json").read_text())
+    assert manifest["profile"] == "human_welfare"

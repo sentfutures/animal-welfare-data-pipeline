@@ -7,8 +7,26 @@ prompts/dad/cot/README.md, "Prompting around the refusal") — several
 frontier models refuse a request that reads as reasoning extraction.
 """
 
+import json
+from pathlib import Path
+
+from dad_pipeline import profiles
+
 OPEN_TAG = "<deliberation>"
 CLOSE_TAG = "</deliberation>"
+
+
+def refuse_profile_mismatch(run_dir: Path, name: str) -> None:
+    """a run keeps its profile for life (the dad_pipeline/run.py rule):
+    resuming under another would write traces against the wrong principles."""
+    try:
+        manifest = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return
+    was = profiles.name_from_manifest(manifest)
+    if was != name:
+        raise SystemExit(f"{run_dir.name} was made with DAD profile {was!r}; resuming it "
+                         f"with {name!r} would mix profiles. Pass --profile {was}.")
 
 
 def extract_deliberation(text: str) -> str | None:

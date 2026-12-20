@@ -5,6 +5,9 @@ only chain-of-thought arm in the pipeline — the earlier in-line arm (2b/step-3
 writing a trace live during generation) was removed in favor of this one.
 """
 
+import json
+import sys
+
 import pytest
 
 from dad_pipeline import cot
@@ -147,3 +150,40 @@ class TestRun:
             [_corpus_record()], teacher_model="claude-opus-5"
         )
         assert calls[0]["model"] == "claude-opus-5"
+
+
+class TestProfileForLife:
+    """A --profile override must be recorded in the run's manifest (the config
+    snapshot alone says the wrong profile), and a resume under another profile
+    must be refused — the dad_pipeline/run.py rule."""
+
+    def _main(self, monkeypatch, tiny_config_file, tmp_path, *extra):
+        corpus = tmp_path / "dad_corpus.jsonl"
+        if not corpus.exists():
+            corpus.write_text(json.dumps(_corpus_record()) + "\n")
+        monkeypatch.setenv("PIPELINE_OUTPUT_ROOT", str(tmp_path / "outputs"))
+        monkeypatch.setattr(sys, "argv", ["posthoc.py", "--input", str(corpus),
+                                          "--config", str(tiny_config_file), *extra])
+        cot_posthoc.main()
+        runs = sorted((tmp_path / "outputs" / "dad_cot" / "runs").iterdir())
+        return runs[-1]
+
+    def test_a_profile_override_is_recorded_canonically_in_the_manifest(
+        self, monkeypatch, tiny_config_file, tmp_path, stub_claude
+    ):
+        stub_claude([TAGGED])
+        # the pre-rename alias on the command line; the manifest gets the current name
+        run_dir = self._main(monkeypatch, tiny_config_file, tmp_path, "--profile", "human")
+        manifest = json.loads((run_dir / "run_manifest.json").read_text())
+        assert manifest["profile"] == "human_welfare"
+
+    def test_resume_under_another_profile_is_refused_before_any_call(
+        self, monkeypatch, tiny_config_file, tmp_path, stub_claude
+    ):
+        stub_claude([TAGGED])
+        self._main(monkeypatch, tiny_config_file, tmp_path, "--profile", "human_welfare")
+        # no --profile on resume: the config's default (animal) disagrees with the run
+        calls = stub_claude([])
+        with pytest.raises(SystemExit, match="mix profiles"):
+            self._main(monkeypatch, tiny_config_file, tmp_path, "--resume")
+        assert calls == []

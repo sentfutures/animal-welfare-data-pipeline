@@ -342,7 +342,7 @@ confounded.
 
 **Implementation.** `dad_pipeline/cot/posthoc.py` is the standalone stage:
 one call per record against `cot/posthoc_trace.txt` (mirrored byte-identically
-into `prompts/dad_human/cot/`), run after a corpus is already finished — it
+into `prompts/dad_human_welfare/cot/`), run after a corpus is already finished — it
 never touches the shipped response, only adds a trace beside it. The prompt
 gives the teacher the question, the response (as fixed material, visible —
 no suppression instruction) and the distilled principles, and asks for the

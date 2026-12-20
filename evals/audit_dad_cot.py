@@ -81,7 +81,9 @@ def resolve_input(input_arg: str) -> tuple[list[dict], Path, str]:
     or a dad_pipeline/cot/critique_revise.py one (revisions/revisions.jsonl,
     read with its `revised_deliberation` field under the same `deliberation`
     key every check below expects) — the profile comes from either run's
-    manifest, since the judge needs the matching distilled-principles file."""
+    manifest (its own `profile` field, which records a --profile override the
+    config snapshot cannot), since the judge needs the matching
+    distilled-principles file."""
     run_dir = Path(input_arg)
     if not run_dir.is_dir():
         raise SystemExit(f"Expected a dad_pipeline/cot/posthoc.py or cot/critique_revise.py "
@@ -95,7 +97,7 @@ def resolve_input(input_arg: str) -> tuple[list[dict], Path, str]:
     else:
         raise SystemExit(f"No deliberations/deliberations.jsonl or revisions/revisions.jsonl under {run_dir}")
     manifest = json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8"))
-    profile_name = profiles.name_from_config(manifest.get("config") or {})
+    profile_name = profiles.name_from_manifest(manifest)
     return records, run_dir, profile_name
 
 
