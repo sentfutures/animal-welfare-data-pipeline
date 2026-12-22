@@ -131,24 +131,3 @@ require domain is not one of:
     genetic_engineering_or_gene_drives_in_wild_animals
     wild_animal_suffering_interventions
     ecosystem_engineering_for_climate_or_biodiversity
-
-# --- rule: side-discussion documents ---
-# A side-discussion document is mainly about something else, and planners tend to pick AI
-# adoption or people's affairs as that something, which carries general AI conduct and human
-# ethics into the corpus. For these hands the dilemma line also names what the main subject
-# may and may not be.
-
-[side_discussion_rewords_main_subject]
-when centrality is one of:
-    side_discussion
-reword planning-prompt lines using:
-    layer1_wording_for_side_discussion_centrality.txt
-
-# The no-scenario wording also rewords the dilemma line, and two rules may not reword one
-# line differently, so a no-scenario hand is never dealt as a side discussion.
-[no_scenario_resolutions_exclude_side_discussion]
-when resolution is one of:
-    general_discussion_no_scenario
-    constitution_inclusion_no_scenario
-require centrality is not one of:
-    side_discussion
