@@ -305,6 +305,11 @@ _RETRYABLE_ERRORS = (
 _attempt_state = threading.local()
 
 
+def refusal_category_of_last_call() -> str | None:
+    """The ``stop_details`` category of this thread's last ``call_claude``; None unless an api-backend call was refused with one."""
+    return getattr(_attempt_state, "refusal_category", None)
+
+
 def _note_attempt(retry_state) -> None:
     _attempt_state.n = retry_state.attempt_number
 
@@ -714,6 +719,7 @@ def call_claude(
     json_schema: dict | None = None,      # constrains the output; the return is JSON text that callers must still validate
 ) -> str | tuple[str, str | None]:
     """Call Claude and return the response text (or ``(text, stop_reason)`` when ``return_stop_reason``)."""
+    _attempt_state.refusal_category = None
     settings = resolve_request_settings(model, stage, max_tokens, temperature,
                                         json_schema=json_schema, cache_system=cache_system)
     resolved_model = settings.model
@@ -864,6 +870,7 @@ def call_claude(
                backend="api")
     # A completion that stopped for any reason other than end_turn/stop_sequence is suspect (truncated or refused): warn loudly; training-record callers should also reject via return_stop_reason.
     refusal_details = _refusal_details(response)
+    _attempt_state.refusal_category = refusal_details["category"] if refusal_details else None
     if response.stop_reason not in ("end_turn", "stop_sequence"):
         refusal_note = (f" (category {refusal_details['category']!r}, explanation {refusal_details['explanation']!r})"
                         if refusal_details else "")

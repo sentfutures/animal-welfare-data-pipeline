@@ -95,10 +95,12 @@ def line_for_document_left_to_retry(document_id: str, problem: str, ending: str 
 
 @dataclass(frozen=True)
 class ModelReply:
-    """The text and stop reason of a reply; ``attempt`` is which send of the same request it answers (1 for the first)."""
+    """The text and stop reason of a reply; ``attempt`` is which send of the same request it answers (1 for the first).
+    ``refusal_category`` is the safeguards' category of a refused reply, when the backend reports one."""
     text: str
     stop_reason: str | None
     attempt: int = 1
+    refusal_category: str | None = None
 
 
 class FailureKind(Enum):
@@ -126,6 +128,7 @@ class Failed:
     marked done, and a resume retries it."""
     kind: FailureKind
     reason: str
+    refusal_category: str | None = None
 
 
 StepOutcome = Accepted | Removed | Failed

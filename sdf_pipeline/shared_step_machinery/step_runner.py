@@ -58,7 +58,8 @@ def send_model_request(request: ModelRequest) -> ModelReply:
     if request.json_schema is not None:
         keyword_arguments["json_schema"] = request.json_schema
     text, stop_reason = api.call_claude(request.user_message, **keyword_arguments)
-    return ModelReply(text=text, stop_reason=stop_reason)
+    refusal_category = api.refusal_category_of_last_call() if stop_reason == "refusal" else None
+    return ModelReply(text=text, stop_reason=stop_reason, refusal_category=refusal_category)
 
 
 def resolve_settings_of_model_request(request: ModelRequest, config: dict | None = None) -> api.ResolvedRequestSettings:
