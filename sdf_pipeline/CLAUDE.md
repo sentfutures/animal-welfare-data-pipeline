@@ -38,7 +38,7 @@ docstring has the detail.
 | 1 | Deal variables (`layer1_deal_variables_and_screen/deal_variables.py`, no model) | A hand of variables is deck-sampled and repaired by the deal rules | No |
 | 2 | Implausibility screen (`layer1_deal_variables_and_screen/screen.py`, tag `layer1_screen`) | Hands judged 10 per call (`sdf.screen_batch_size`); removed hands redealt for up to 3 rounds (`sdf.screen_redeal_rounds`), and hands still removed after the last round are dropped | Yes: extremely implausible |
 | 3 | Compose description write prompt (`compose_prompts`, no model) | Entity names and variable lines put into the description write template | No |
-| 4 | Description write (`layer2_description_write_and_description_rewrite/description_write.py`, tag `layer2_description_write`) | Working notes plus a document description | Yes: declared incoherent |
+| 4 | Description write (`layer2_description_write_and_description_rewrite/description_write.py`, tag `layer2_description_write`) | Working notes plus a document description (the description only, for a retried `reasoning_extraction` refusal with the setting below on) | Yes: declared incoherent |
 | 5 | Description rewrite (`layer2_description_write_and_description_rewrite/description_rewrite.py`, tag `layer2_description_rewrite`) | Description kept or rewritten; original and changes kept | Yes: dealt-value conflict |
 | 6 | Consideration scoring (`layer3_consideration_scoring_and_selection/consideration_scoring.py`, tag `layer3_consideration_scoring`) | Each moral and epistemic entry scored 1 to 5 | No |
 | 7 | Consideration selection (`considerations_assignment`, no model; step `consideration_selection`) | Global linear programme assigns entries | No |
@@ -50,6 +50,13 @@ docstring has the detail.
 
 Steps 2, 5 and 6 can be switched off by their `sdf.*_enabled` keys. A draft, plan, critique, revision or score whose answer
 is unusable is not recorded and is retried on `--resume`; it is not dropped.
+
+**`reasoning_extraction` refusals of the description write.** Each one is recorded in layer 2's
+`description_write_reasoning_extraction_refusals.jsonl` and the document is retried on `--resume`. With
+`sdf.description_write_drop_planning_notes_after_reasoning_extraction_refusal: true` (default false), that retry replaces the
+prompt's planning-notes paragraph using `layer1_wording_without_planning_notes.txt` from the run's prompt snapshot, the
+plan record carries `planning_notes_dropped: true`, and the step prints how many documents were sent that way. The
+category is reported by the api backend only, so `claude_code` refusals are not recorded.
 
 ### The step catalogue
 
