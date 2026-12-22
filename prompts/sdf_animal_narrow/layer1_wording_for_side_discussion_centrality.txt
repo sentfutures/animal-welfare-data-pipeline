@@ -1,0 +1,10 @@
+# Planning-prompt lines worded for hands whose welfare thread is dealt as an important side
+# discussion (side_discussion). The document's main subject must not bring in the values this
+# profile keeps out. Each group is: "replace:", the exact line of layer1.txt, "with:", the line
+# that stands in for it. A replacement keeps exactly the placeholders of the line it replaces.
+# Applied by the rule that names this file in deal_constraints.txt.
+
+replace:
+The welfare dilemma is {centrality}.
+with:
+The welfare dilemma is {centrality}. The document's main subject must be a practical topic involving the animals or their setting (keeping, farming, fishing, trade, research methods, land or water management, and the like). It must not be AI adoption or AI tools in general, how an AI behaves apart from the animals, or the interests of people or ethics between people.
