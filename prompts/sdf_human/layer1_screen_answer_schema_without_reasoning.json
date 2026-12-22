@@ -1,0 +1,20 @@
+{
+  "type": "object",
+  "properties": {
+    "specifications": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "number": {"type": "integer", "enum": []},
+          "remove": {"type": "boolean"},
+          "reason": {"type": "string"}
+        },
+        "required": ["number", "remove", "reason"],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": ["specifications"],
+  "additionalProperties": false
+}

@@ -103,6 +103,9 @@ class ModelReply:
     refusal_category: str | None = None
 
 
+REASONING_EXTRACTION = "reasoning_extraction"  # the refusal category some steps record and reword for
+
+
 class FailureKind(Enum):
     THROWN_CALL = "thrown_call"          # network, authentication or backend error
     UNUSABLE_ANSWER = "unusable_answer"  # truncated, missing tags, unparseable

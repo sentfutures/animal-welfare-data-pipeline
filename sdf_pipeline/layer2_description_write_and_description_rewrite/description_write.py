@@ -18,7 +18,7 @@ from sdf_pipeline.shared_step_machinery.step_record import (
     Run, StageFile, Step, description_write_prompt_files, loaded_once_per_run)
 from sdf_pipeline.shared_step_machinery.step_runner import run_step
 from sdf_pipeline.shared_step_machinery.update_steps import (
-    Accepted, Failed, FailureKind, ModelReply, ModelRequest, OutcomeRecords, Removed, StepProgress,
+    REASONING_EXTRACTION, Accepted, Failed, FailureKind, ModelReply, ModelRequest, OutcomeRecords, Removed, StepProgress,
     line_for_document_left_to_retry)
 from shared.sdf_run_layouts import DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE
 
@@ -26,7 +26,6 @@ from shared.sdf_run_layouts import DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE
 PLANS = StageFile(DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE, "plans.jsonl", "prompt_id")
 REASONING_EXTRACTION_REFUSALS = StageFile(
     DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE, "description_write_reasoning_extraction_refusals.jsonl", "prompt_id")
-REASONING_EXTRACTION = "reasoning_extraction"
 DROP_NOTES_SETTING = "description_write_drop_planning_notes_after_reasoning_extraction_refusal"
 WORDING_WITHOUT_NOTES_FILE = "layer1_wording_without_planning_notes.txt"
 

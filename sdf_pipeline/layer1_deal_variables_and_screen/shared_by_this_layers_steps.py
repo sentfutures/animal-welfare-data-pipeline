@@ -21,11 +21,17 @@ JUDGMENTS_FILENAME = "screen_judgments.jsonl"
 REJECTIONS_FILENAME = "screen_rejections.jsonl"
 SCREENED_HANDS_FILENAME = "screened_hands.jsonl"
 SUMMARY_FILENAME = "screen_summary.json"
+# The fallback after a reasoning_extraction refusal (``screen.py``): its setting and its two prompt files.
+DROP_REASONING_SETTING = "screen_drop_reasoning_after_reasoning_extraction_refusal"
+WORDING_WITHOUT_REASONING_FILENAME = "layer1_screen_wording_without_reasoning.txt"
+SCHEMA_WITHOUT_REASONING_FILENAME = "layer1_screen_answer_schema_without_reasoning.json"
 # The accepted hands (what planning reads) and the composed planning prompts. The compose step between the screen and
 # the plan has no step of its own; seeding at the plan copies prompts.jsonl (which lives in the plan's folder) with the
 # screen's files.
 SCREENED_HANDS = StageFile(sdf_run_layouts.DEAL_VARIABLES_AND_SCREEN, SCREENED_HANDS_FILENAME, "prompt_id")
 PROMPTS = StageFile(sdf_run_layouts.DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE, "prompts.jsonl", "prompt_id")
+REASONING_EXTRACTION_REFUSALS = StageFile(
+    sdf_run_layouts.DEAL_VARIABLES_AND_SCREEN, "screen_reasoning_extraction_refusals.jsonl", "batch_id")
 DEFAULT_BATCH_SIZE = 10
 DEFAULT_REDEAL_ROUNDS = 3
 MAX_REDEAL_ATTEMPTS = 25  # reshuffles tried per round before the removed cards are given up on

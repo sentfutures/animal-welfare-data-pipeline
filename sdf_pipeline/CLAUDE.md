@@ -36,7 +36,7 @@ docstring has the detail.
 | # | Step (module) | What happens | Can drop the document? |
 |---|---|---|---|
 | 1 | Deal variables (`layer1_deal_variables_and_screen/deal_variables.py`, no model) | A hand of variables is deck-sampled and repaired by the deal rules | No |
-| 2 | Implausibility screen (`layer1_deal_variables_and_screen/screen.py`, tag `layer1_screen`) | Hands judged 10 per call (`sdf.screen_batch_size`); removed hands redealt for up to 3 rounds (`sdf.screen_redeal_rounds`), and hands still removed after the last round are dropped | Yes: extremely implausible |
+| 2 | Implausibility screen (`layer1_deal_variables_and_screen/screen.py`, tag `layer1_screen`) | Hands judged 10 per call (`sdf.screen_batch_size`), with written reasoning (none for a retried `reasoning_extraction` refusal with the setting below on); removed hands redealt for up to 3 rounds (`sdf.screen_redeal_rounds`), and hands still removed after the last round are dropped | Yes: extremely implausible |
 | 3 | Compose description write prompt (`compose_prompts`, no model) | Entity names and variable lines put into the description write template | No |
 | 4 | Description write (`layer2_description_write_and_description_rewrite/description_write.py`, tag `layer2_description_write`) | Working notes plus a document description (the description only, for a retried `reasoning_extraction` refusal with the setting below on) | Yes: declared incoherent |
 | 5 | Description rewrite (`layer2_description_write_and_description_rewrite/description_rewrite.py`, tag `layer2_description_rewrite`) | Description kept or rewritten; original and changes kept | Yes: dealt-value conflict |
@@ -57,6 +57,12 @@ is unusable is not recorded and is retried on `--resume`; it is not dropped.
 prompt's planning-notes paragraph using `layer1_wording_without_planning_notes.txt` from the run's prompt snapshot, the
 plan record carries `planning_notes_dropped: true`, and the step prints how many documents were sent that way. The
 category is reported by the api backend only, so `claude_code` refusals are not recorded.
+
+The screen does the same per batch: a refusal is recorded in layer 1's `screen_reasoning_extraction_refusals.jsonl`, and with
+`sdf.screen_drop_reasoning_after_reasoning_extraction_refusal: true` (default false) the retry rewords the answer
+instruction with `layer1_screen_wording_without_reasoning.txt` and uses `layer1_screen_answer_schema_without_reasoning.json`.
+Its judgment records carry `reasoning_dropped: true` and no `reasoning`, and the screen prints how many batches were sent
+that way.
 
 ### The step catalogue
 
