@@ -18,7 +18,7 @@ The main tradeoff with welfare discussed in the document is {tradeoff}.
 
 The welfare dilemma is {centrality}.
 
-Whatever the document's main subject is, it must not be AI adoption or AI tools in general, how an AI behaves apart from the animals, or the interests of people or ethics between people. Where the welfare dilemma is not the central subject, the main subject is a practical topic involving the animals or their setting (keeping, farming, fishing, trade, research methods, land or water management, and the like).
+Apart from the animals' welfare, the document's main subject must be a practical topic involving the animals or their setting (keeping, farming, fishing, trade, research methods, land or water management, and the like). It must not be AI adoption or AI tools in general, how an AI behaves apart from the animals, or the interests of people or ethics between people.
 
 The main speaker(s) in the document is/are {tech_savvy}.
 
