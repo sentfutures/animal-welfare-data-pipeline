@@ -74,6 +74,17 @@ check), then reports per dealt card value the loss rate and the dealt-to-shipped
 flagging values lost at twice the run's rate or more with at least three losses. It prints a
 summary and writes `<run>/reject_report.json`.
 
+**1a wording and Opus refusals.** Opus 5.5's refusal classifier is sensitive to 1a prompt wording
+that spells out where a welfare harm sits in the user's message. Three additions tried in December
+2026 (a sentence saying however hidden the stake, its facts are in what the user types; "Which fact
+in their message puts the animals at stake?" in question 4; a paragraph that the animals win card
+conflicts, keeping "the welfare cost the tempting option puts on them") took plan refusals on the
+same 30 hard deals from 9-14 of 30 to 25-29 of 30, mostly before any text, and removing any one of
+the three did not fix it. The template keeps a one-line version of the animals rule instead ("keep
+the dealt animals as the beings at stake and adapt the other variables to fit"), which measured the
+same as no rule. Stake visibility is enforced by the 1c blind reading and gate check 6, not by 1a.
+A/B-test any 1a wording change for refusals (interleaved arms, same deals) before a full run.
+
 ## Content profiles
 
 Everything domain-specific beyond the prompt files (the affected-party table `TAXA`, archetypes,
