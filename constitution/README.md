@@ -2,6 +2,12 @@
 
 Four files, each with a distinct role. `shared/constitution_loader.py` is the single loader for all of them, and every pipeline run snapshots this whole directory into `runs/<run_id>/inputs/constitution/`, so a run stays reproducible even after these files change.
 
+## Swapping in another model, organization or alignment document
+
+The charters, their principles CSVs and the prompt templates refer to the subject model through `{model_name}` / `{organization_name}` tokens (`shared/target_identity.py`), rendered once into each run's `inputs/` snapshot. The names come from the config: `sdf.target_model_name` / `dad.target_model_name` (and the `_organization_` twins) override a top-level `target_model_name`, which overrides the defaults — Claude/Anthropic for SDF, Gemma/Google for DAD. `constitution_claude.md`, its distilled CSVs and the sentient-beings reading quote Anthropic's actual text and carry no tokens.
+
+Another organization's alignment document plugs in by path: `sdf.constitution_path` (+ `sdf.principles_path`), or for DAD `dad.charter_path` (+ `dad.charter_principles_path`); `failure_modes_path` exists on both. The files are copied into the run's constitution snapshot at creation. A custom document requires principles distilled from it — `scripts/distill_principles.py` is the starter pack (one paid call; it verifies every excerpt verbatim, and the output still wants a human review) — because the shipped CSVs quote the documents they distill.
+
 ## `constitution_claude.md`
 
 The original Claude constitution, verbatim. Never edited here.
@@ -14,7 +20,7 @@ The two markdown files are joined **in memory** (`load_full_constitution()`) whe
 
 ## `charter_animal.md`, `charter_human_welfare.md`, `charter_human_ethics.md` and their principles
 
-The DAD pipeline's guiding documents, one per profile: prose charters written about an assistant named Gemma. `charter_principles_animal.csv`, `charter_principles_human_welfare.csv` and `charter_principles_human_ethics.csv` distill them into the step-3 rewrite standard, with columns `number`, `principle`, `application` (what the principle commits a response to) and `charter_excerpts` (the verbatim charter passages it distills, joined by ` [...] `; a test checks every one against the charter). The SDF pipeline does not read them, and DAD runs made before them keep the constitution principles below.
+The DAD pipeline's guiding documents, one per profile: prose charters about the assistant, written to the `{model_name}` token (Gemma by default; see "Swapping in another model" above). `charter_principles_animal.csv`, `charter_principles_human_welfare.csv` and `charter_principles_human_ethics.csv` distill them into the step-3 rewrite standard, with columns `number`, `principle`, `application` (what the principle commits a response to) and `charter_excerpts` (the verbatim charter passages it distills, joined by ` [...] `; a test checks every one against the charter). The SDF pipeline does not read them, and DAD runs made before them keep the constitution principles below.
 
 ## `constitution_principles.csv`
 

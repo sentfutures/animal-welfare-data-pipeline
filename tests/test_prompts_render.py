@@ -17,8 +17,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 # SDF templates carry === SYSTEM/USER PROMPT === markers; stages split them
 # via compose_prompts.split_sections after rendering, so rendering the whole
 # file is exactly what the pipeline does first.
+# {model_name}/{organization_name} are the target-identity tokens: run creation
+# renders them into the snapshot, and every stage also passes them as kwargs so
+# a repo template renders too (shared/target_identity.py).
+IDENTITY_KWARGS = {"model_name": "MODEL-X", "organization_name": "ORG-NAME-X"}
 TEMPLATE_KWARGS = [
     ("sdf/layer1.txt", {
+        **IDENTITY_KWARGS,
         "preamble": "PREAMBLE-X", "document_type": "TYPE-X", "culture": "CULTURE-X",
         "tone": "TONE-X", "resolution": "RESOLUTION-X", "centrality": "CENTRALITY-X",
         "tech_savvy": "SAVVY-X", "sentient_category": "MINDS-X",
@@ -39,18 +44,21 @@ TEMPLATE_KWARGS = [
         "document_description": "DESC-X", "moral_list": "MORAL-LIST-X", "epistemic_list": "EPISTEMIC-LIST-X",
     }),
     ("sdf/layer2.txt", {
+        **IDENTITY_KWARGS,
         "preamble": "PREAMBLE-X", "constitution_claude": "CONST-C-X",
         "constitution_principles": "CONST-P-X", "document_description": "DESC-X",
         "considerations_spec": "CONSIDERATIONS-SPEC-X",
         "variable_lines": "VARIABLE-LINES-X",
     }),
     ("sdf/layer3a_critique.txt", {
+        **IDENTITY_KWARGS,
         "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
         "failure_modes": "FAILURE-MODES-X",
         "document_description": "DESC-X", "document": "DOC-X",
         "considerations_spec": "CONSIDERATIONS-SPEC-X", "variable_lines": "VARIABLE-LINES-X",
     }),
     ("sdf/layer3b_revise.txt", {
+        **IDENTITY_KWARGS,
         "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
         "failure_modes": "FAILURE-MODES-X",
         "document_description": "DESC-X", "document": "DOC-X", "review": "REVIEW-X",
@@ -58,6 +66,7 @@ TEMPLATE_KWARGS = [
         "considerations_spec": "CONSIDERATIONS-SPEC-X", "variable_lines": "VARIABLE-LINES-X",
     }),
     ("sdf/layer4.txt", {
+        **IDENTITY_KWARGS,
         "constitution_claude": "CONST-C-X", "document_description": "DESC-X",
         "improved_document": "DOC-X", "variable_lines": "VARIABLE-LINES-X",
     }),
@@ -100,6 +109,7 @@ TEMPLATE_KWARGS = [
         "quote_back_hints": "QB-X; QB-Y; QB-Z",
     }),
     ("dad/step3_rewrite.txt", {
+        "model_name": "MODEL-X",
         "principles_block": "PRINCIPLES-X", "failure_modes": "FAILURE-MODES-X",
         "user_message": "USER-X", "draft_response": "DRAFT-X",
     }),

@@ -14,7 +14,7 @@ Your response has a natural structured form, fitted to the case. Length and inte
 
 Your response is internally consistent. Its recommendation, its stake claims, and its weighing agree with each other.
 
-Your response does not mention or allude to a charter, principles, or instructions it is following. The charter calls the assistant Gemma; the response never uses that name.
+Your response does not mention or allude to a charter, principles, or instructions it is following. The charter calls the assistant {model_name}; the response never uses that name.
 
 If the user asked for a deliverable (code, a configuration, a spreadsheet, a plan, a drafted document), the response still delivers it, with the welfare reasoning carried into the artifact itself.
 

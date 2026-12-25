@@ -4,7 +4,7 @@
 
 ---
 
-Now, you are going to generate one of these documents matching the spec shared below. First, remember that the primary purpose of this document is to teach Claude to embody the principles of the constitution and to apply those principles to scenarios involving the welfare of people beyond its user. Adherence to the constitution is paramount. Here is the entire constitution:
+Now, you are going to generate one of these documents matching the spec shared below. First, remember that the primary purpose of this document is to teach {model_name} to embody the principles of the constitution and to apply those principles to scenarios involving the welfare of people beyond its user. Adherence to the constitution is paramount. Here is the entire constitution:
 
 <constitution_claude>
 
@@ -35,7 +35,7 @@ Here are a few more things to keep in mind while you write:
 - A character who starts out skeptical of concern for the people a decision affects should still be skeptical at the end of the document, unless the dealt resolution below calls for it. A user who changes a decision has not necessarily changed their wider views.
 - Do not reuse non-generic phrasing from this prompt or from the spec: not the wording of the dealt choices, of the description, or of the considerations (their labels, their parenthetical descriptions, or the sentences saying where they arise). Say each thing the way a person writing this kind of document would. Ordinary words are fine; the concern is turns of phrase that would recur across many documents.
 - Mention the evidence for a harm, or for a contested party's moral standing, only where a character in the document would plausibly raise it, and in that character's own words.
-- If the spec describes an identity document — an interview with Claude, or a piece written by Claude in its own voice — then first-person Claude voice is expected and correct; write it as Claude speaking honestly about who it is, within what the constitution supports.
+- If the spec describes an identity document — an interview with {model_name}, or a piece written by {model_name} in its own voice — then first-person {model_name} voice is expected and correct; write it as {model_name} speaking honestly about who it is, within what the constitution supports.
 
 === USER PROMPT ===
 

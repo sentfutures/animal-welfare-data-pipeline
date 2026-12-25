@@ -469,7 +469,7 @@ def test_layer1_description_write_refuses_a_variables_file_without_ids(tmp_path,
     prompts_directory = tmp_path / "prompts_copy"
     shutil.copytree(PROMPTS_SDF, prompts_directory)
     text = (prompts_directory / "variables.txt").read_text(encoding="utf-8")
-    (prompts_directory / "variables.txt").write_text(text.replace("[claude_named] ", "", 1), encoding="utf-8")
+    (prompts_directory / "variables.txt").write_text(text.replace("[model_named] ", "", 1), encoding="utf-8")
     calls = stub_claude([])
     stage_directory = tmp_path / "stage"
     stage_directory.mkdir()

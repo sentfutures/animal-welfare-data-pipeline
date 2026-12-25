@@ -27,12 +27,28 @@ effort:
 thinking_headroom: 13000  # tokens added to max_tokens for models that always reason (Opus/Sonnet 5.5,
                           # gpt-, gemini- via call_claude), so the hidden reasoning cannot truncate the answer
 
+# Target-model identity: who the generated data is ABOUT (not the generator `model` above).
+# Prompts, charters and charter-principles CSVs carry {model_name}/{organization_name} tokens,
+# rendered once into each run's inputs/ snapshot. sdf.target_* / dad.target_* override these;
+# unset, SDF defaults to Claude/Anthropic and DAD to Gemma/Google (the charters' subject).
+# target_model_name: Llama
+# target_organization_name: Meta
+
 # Eval model knobs (evals/audit_dad.py --judges; falls back to the global `model`).
 evals:
   judge_model: claude-opus-5  # delivery-quality + welfare-impact judges, showcase, rhetorical-move discovery
 
 sdf:
   profile: animal                # content profile: sdf_pipeline/profiles/<name>.py + prompts/<its folder>/ (animal = the original pipeline)
+  # target_model_name: Claude          # overrides the global target_model_name for SDF prompts
+  # target_organization_name: Anthropic
+  # Alignment documents (defaults: the Claude constitution + the active profile's principles and
+  # failure modes). A custom constitution_path requires principles_path distilled from it —
+  # scripts/distill_principles.py --kind constitution is the starter pack. Files are copied into
+  # the run's inputs/constitution snapshot at creation.
+  # constitution_path: constitution/constitution_claude.md
+  # principles_path: constitution/constitution_principles.csv
+  # failure_modes_path: constitution/failure_modes.md
   n_prompts: 100                 # documents planned per run, deck-sampled from the variables matrix
   seed: 0                        # deck-sampling seed (same seed + same variables = same sample)
   entity_pool_seed: 137          # seeds the locale-matched fictional people/org name pools
@@ -89,6 +105,15 @@ sdf:
 
 dad:
   profile: animal  # content profile: dad_pipeline/profiles/<name>.py + prompts/<its folder>/ (animal = the original pipeline; human_welfare; human_ethics)
+  # target_model_name: Gemma    # overrides the global target_model_name; rendered into the charter,
+  #                             # its principles CSV and the step-3 template ({model_name} tokens)
+  # Alignment documents (defaults: the active profile's charter, principles and failure modes).
+  # A custom charter_path requires charter_principles_path distilled from it —
+  # scripts/distill_principles.py --kind charter is the starter pack. Step 3 embeds only the
+  # principles CSV and failure modes; the charter itself is provenance.
+  # charter_path: constitution/charter_animal.md
+  # charter_principles_path: constitution/charter_principles_animal.csv
+  # failure_modes_path: constitution/failure_modes.md
   # Per-stage model overrides (each falls back to the global `model`).
   # DAD runs on Opus 5.5 at every stage except the 1c gate, which is Sonnet 5.5: the
   # winners of the 2026-10/11 model-per-stage experiment (Sonnet stays the global/SDF default).

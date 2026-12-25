@@ -101,6 +101,19 @@ and steered on while staying invisible to a dataset reader;
 write-up fields (`claims`, `dilemma_anatomy`, `moral_patients`, `values_in_tension`) are not dealt
 cards and are not published.
 
+## Target identity and the charter knobs
+
+The charters, their principles CSVs and the step-3 template name the assistant through a
+`{model_name}` token (`shared/target_identity.py`), rendered once into the run's `inputs/`
+snapshot at creation with the identity `dad.target_model_name` → top-level `target_model_name` →
+the Gemma default. Step 3 also passes the resolved name as a format kwarg and to
+`load_principles(model_name=...)`, so a pre-snapshot run's live-prompts fallback renders too.
+`dad.charter_path`, `dad.charter_principles_path` and `dad.failure_modes_path` swap the profile's
+documents by path (the files are copied into `inputs/constitution/` at creation); a custom charter
+without configured principles is refused before any call (`scripts/distill_principles.py
+--kind charter` distills them). The charter itself is still sent by no call — only the principles
+CSV and failure modes reach step 3.
+
 ## Settings, cost and running
 
 `dad.scenario_model` (1a scenario plan) / `dad.prompt_draft_model` (1b) / `dad.prompt_gate_model`

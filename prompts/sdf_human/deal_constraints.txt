@@ -88,12 +88,12 @@ when resolution is one of:
 reword planning-prompt lines using:
     layer1_wording_for_no_scenario_resolutions.txt
 
-# --- rule 3: identity documents are written by or about Claude, so the AI is named ---
+# --- rule 3: identity documents are written by or about {model_name}, so the AI is named ---
 
 [identity_documents_exclude_unnamed_ai]
 when document_type is one of:
-    claude_interview_or_profile
-    claude_first_person_essay
+    model_interview_or_profile
+    model_first_person_essay
 require naming is not one of:
     generic_unnamed_ai
 

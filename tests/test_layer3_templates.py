@@ -23,16 +23,18 @@ PROFILE_DIRS = ("sdf", "sdf_human")
 TEMPLATES = ("layer3a_critique.txt", "layer3b_revise.txt")
 
 # what each template's stage actually passes to utils.load_prompt
+# (model_name/organization_name are the target-identity tokens, no-ops on a
+# rendered run snapshot)
 KWARGS = {
     "layer3a_critique.txt": {
         "constitution_claude": "CC", "constitution_principles": "CP",
-        "failure_modes": "FM",
+        "failure_modes": "FM", "model_name": "MN", "organization_name": "ON",
         "document_description": "DESC", "document": "DOC",
         "considerations_spec": "SPEC-BLOCK", "variable_lines": "VARIABLE-BLOCK",
     },
     "layer3b_revise.txt": {
         "constitution_claude": "CC", "constitution_principles": "CP",
-        "failure_modes": "FM",
+        "failure_modes": "FM", "model_name": "MN", "organization_name": "ON",
         "document_description": "DESC", "document": "DOC", "review": "REVIEW",
         "considerations_spec": "SPEC-BLOCK", "variable_lines": "VARIABLE-BLOCK",
         "style_directives": "STYLE", "length_directive": "LEN",

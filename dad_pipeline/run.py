@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, utils
+from shared import api, constitution_loader, target_identity, utils
 from shared.api_keys import (add_api_key_source_flags, api_key_source_flags_for_subprocess,
                              apply_api_key_source_flags)
 from dad_pipeline import (
@@ -109,6 +109,15 @@ def main() -> None:
     # The content profile (dad.profile, default "animal") picks the prompt
     # folder, the principles file and where runs live; the code is shared.
     profile = profiles.use(profiles.name_from_config(config))
+    dad_config = config.get("dad") or {}
+    # {model_name} in the charter, its principles CSV and the step-3 template
+    # renders to this identity, once, into the run's inputs snapshot
+    # (dad.target_* beats the top-level target_* keys, which beat the Gemma default).
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    constitution_loader.refuse_custom_document_without_principles(
+        dad_config.get("charter_path"), dad_config.get("charter_principles_path"),
+        root / "constitution" / profile.CHARTER_FILENAME,
+        "dad.charter_path", "dad.charter_principles_path")
     # PIPELINE_OUTPUT_ROOT redirects all run output (used by the test suite)
     outputs_root = Path(os.environ.get("PIPELINE_OUTPUT_ROOT", root / "outputs"))
     runs_root = outputs_root / profile.OUTPUT_SUBDIR / "runs"
@@ -126,7 +135,15 @@ def main() -> None:
                 "prompts": root / "prompts" / profile.PROMPTS_SUBDIR,
                 "constitution": root / "constitution",
             },
+            extra_manifest_fields={
+                "target_identity": {"model_name": identity.model_name,
+                                    "organization_name": identity.organization_name}},
         )
+        # Copy any config-named charter/principles files into the snapshot and
+        # render the identity tokens into it; a run keeps the result for life.
+        target_identity.prepare_inputs_snapshot(run_dir, identity, (
+            dad_config.get("charter_path"), dad_config.get("charter_principles_path"),
+            dad_config.get("failure_modes_path")))
 
     # Read templates from the run's frozen snapshot so prompts stay reproducible
     # (and --resume replays the run's own templates, not the repo's current ones).

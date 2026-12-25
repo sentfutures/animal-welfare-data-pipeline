@@ -18,7 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
-from shared import deal_constraints, entity_pools  # noqa: E402
+from shared import deal_constraints, entity_pools, target_identity  # noqa: E402
 # Generic matrix machinery lives in shared/matrix.py (used by the DAD composer
 # too); re-exported here.
 from shared.matrix import (  # noqa: E402,F401
@@ -89,7 +89,9 @@ def parse_variables(path: Path) -> dict[str, list[tuple[str, float | None]]]:
 
 
 def matrix_axes(template: str) -> list[str]:
-    return _matrix.matrix_axes(template, reserved=RESERVED)
+    # identity tokens are rendered before axis detection, so an unrendered repo
+    # template never reports {model_name} as a matrix axis
+    return _matrix.matrix_axes(_render_default_identity(template), reserved=RESERVED)
 
 
 def is_incoherent(plan: str) -> bool:
@@ -135,6 +137,14 @@ def revision_cards(variables: dict | None) -> dict[str, str]:
     return {axis: v[axis] for axis in REVISION_AXES if v.get(axis)}
 
 
+def _render_default_identity(text: str) -> str:
+    """Renders the target-identity tokens with the SDF default (Claude/Anthropic).
+    A run's snapshot is rendered with the configured identity at creation, so
+    there this is a no-op; it makes the repo's own files (tests, the CLI,
+    category lookups) read like a default run's snapshot."""
+    return target_identity.render_text(text, profiles.DEFAULT_TARGET_IDENTITY)
+
+
 def load_variables(
     path: Path, require_ids: bool = True
 ) -> tuple[dict[str, list[str]], dict[str, list[float]], dict[str, dict[str, str]]]:
@@ -142,6 +152,9 @@ def load_variables(
     parsed, ids = _matrix.parse_variables_with_ids(path, reserved=RESERVED)
     value_ids = _matrix.value_ids_by_variable(parsed, ids, require_ids, path.name)
     values, weights = split_weights(parsed)
+    values = {name: [_render_default_identity(v) for v in vals] for name, vals in values.items()}
+    value_ids = {name: {vid: _render_default_identity(text) for vid, text in by_id.items()}
+                 for name, by_id in value_ids.items()}
     return values, weights, value_ids
 
 
@@ -250,6 +263,7 @@ def render_variable_lines(
     """The planning prompt's variable lines for one hand, as the planner sees them, with the deal rules' rendering rules applied.
     ``template`` defaults to the repo's layer1.txt (pass a run's snapshot to match that run)."""
     template = template if template is not None else DEFAULT_TEMPLATE.read_text(encoding="utf-8")
+    template = _render_default_identity(template)
     assignment = record["variables"]
     rendered_template = deal_constraints.render_template_for_hand(template, deal_rules or [], assignment)
     shown = {*matrix_axes(template), "sentient_example"}
@@ -298,6 +312,8 @@ def compose_records(
     """Yield ``{"prompt_id", "variables", "system", "prompt"}`` for the whole matrix or a deck sample of ``n_prompts``.
     ``hands`` renders exactly those hands under their ids instead of dealing; ``deal_rules``: ``shared/deal_constraints.py``."""
     deal_rules = deal_rules or []
+    template = _render_default_identity(template)
+    preamble = _render_default_identity(preamble) if preamble is not None else None
     placeholders = template_placeholders(template)
     # variables.txt is authoritative: the plan template's axes come first (template order), then any downstream-only axis (still dealt and recorded in ``variables``, ignored by str.format here).
     # A variable no stage consumes is caught by the template/variables contract test, not here.

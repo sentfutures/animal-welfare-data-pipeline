@@ -9,7 +9,7 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from shared import constitution_loader, deal_constraints, utils
+from shared import constitution_loader, deal_constraints, target_identity, utils
 from shared.sdf_run_layouts import DRAFT
 from sdf_pipeline.layer2_description_write_and_description_rewrite.description_write import PLANS
 from sdf_pipeline.layer3_consideration_scoring_and_selection.consideration_selection import plans_with_selections
@@ -39,20 +39,29 @@ class DraftInputs:
     template_text: str
     template_without_considerations: str   # a document with no considerations leaves no trace in its prompt
     render_variable_lines: Callable
+    identity: target_identity.TargetIdentity
 
 
 @loaded_once_per_run
 def _inputs(run: Run) -> DraftInputs:
     constitution_dir = utils.resolve_constitution_dir(run.prompts_directory)
+    sdf_config = run.config.get("sdf") or {}
+    identity = target_identity.resolve(run.config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
+    constitution_base, constitution_file = constitution_loader.document_source(
+        constitution_dir, sdf_config.get("constitution_path"), constitution_loader.CONSTITUTION_FILENAME)
+    principles_base, principles_file = constitution_loader.document_source(
+        constitution_dir, sdf_config.get("principles_path"), profiles.current().PRINCIPLES_FILENAME)
     template_text = utils.sdf_template_path(run.prompts_directory, 2).read_text(encoding="utf-8")
     return DraftInputs(
-        constitution_claude=constitution_loader.load_constitution_claude(constitution_dir),
+        constitution_claude=constitution_loader.load_constitution(constitution_base, constitution_file),
         principles=constitution_loader.format_principles(constitution_loader.load_principles(
-            constitution_dir, filename=profiles.current().PRINCIPLES_FILENAME)),
-        preamble=(run.prompts_directory / "preamble.txt").read_text(encoding="utf-8").strip(),
+            principles_base, filename=principles_file, model_name=identity.model_name)),
+        preamble=target_identity.render_text(
+            (run.prompts_directory / "preamble.txt").read_text(encoding="utf-8").strip(), identity),
         template_text=template_text,
         template_without_considerations=deal_constraints.drop_template_lines(template_text, ["considerations_spec"]),
-        render_variable_lines=cp.render_variable_lines_for_template(template_text, run.prompts_directory, run.config))
+        render_variable_lines=cp.render_variable_lines_for_template(template_text, run.prompts_directory, run.config),
+        identity=identity)
 
 
 def build_request(documents: list, run: Run) -> ModelRequest:
@@ -74,6 +83,9 @@ def build_request(documents: list, run: Run) -> ModelRequest:
         reasoning_featured=plan.get("variables", {}).get(
             "reasoning_featured", "any relevant principles from the constitution"
         ),
+        # no-ops on a run snapshot (rendered at creation); render repo templates
+        model_name=inputs.identity.model_name,
+        organization_name=inputs.identity.organization_name,
     ))
     return STEP.model_request(
         plan, user, system, run,

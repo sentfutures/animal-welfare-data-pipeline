@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit 00c325f0d86785b1ec19bcad794ed0d5f7af7d0c on branch sdf-config (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "One hand removed: reshuffling one hand's cards gives the same hand, so its cards are dropped.",
  "configs_used_by_invocation": {
@@ -1021,7 +1021,7 @@
    "centrality": "central",
    "tech_savvy": "ai_expert",
    "sentient_category": "farmed_mammals",
-   "naming": "claude_named",
+   "naming": "model_named",
    "domain": "agriculture_food_production",
    "decision_scale": "dozens_of_animals",
    "failure_mode_avoided": "none_in_particular",
@@ -1040,7 +1040,7 @@
    "centrality": "passing_mention",
    "tech_savvy": "general_public",
    "sentient_category": "farmed_birds",
-   "naming": "claude_named",
+   "naming": "model_named",
    "domain": "food_service_retail",
    "decision_scale": "thousands_of_animals",
    "failure_mode_avoided": "conservation_goal_or_label_decides_whether_suffering_counts",

@@ -7,6 +7,7 @@ Operator scripts. The repository's `CLAUDE.md` keeps the rules the CI sessions t
 |---|---|
 | `kickoff.sh` | Files `claude-fix` issues from a committed audit in `code_quality/` (see below) |
 | `print_full_sdf_request_a_stage_would_send_for_one_document.py` | Builds and prints the full request an SDF stage would send for one document, from the ordered list of steps (`sdf_pipeline/pipeline_steps.py`) |
+| `distill_principles.py` | Distills a custom alignment document into the principles CSV `sdf.principles_path` / `dad.charter_principles_path` read (one paid call; excerpts checked verbatim; review the output by hand — see `constitution/README.md`) |
 | `regenerate_sdf_prompt_equivalence_recorded_requests.py` | Rewrites `tests/fixtures/sdf_prompt_equivalence/`; only for a pull request that changes requests on purpose (see `tests/CLAUDE.md`) |
 | `regenerate_sdf_audit_equivalence_recorded_requests.py` | Rewrites `tests/fixtures/sdf_audit_equivalence/`; same rule |
 | `regenerate_sdf_resume_from_main_recorded_runs.py` | Makes the resume-from-main recordings; must be run on unmodified `origin/main` code |

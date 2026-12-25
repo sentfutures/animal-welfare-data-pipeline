@@ -326,7 +326,26 @@ The `human` profile (the people a decision affects in place of the animals) mirr
 
 The draft, critique and revise templates embed the constitution (and the formatted principles
 CSV) in each template's labeled SYSTEM section via `{constitution_claude}` /
-`{constitution_principles}` (`load_constitution_claude()` + `format_principles()`); the score
+`{constitution_principles}` (`load_constitution()` + `format_principles()`); the score
 template embeds the constitution only. The pipeline splits the rendered file on the
 `=== SYSTEM PROMPT ===` / `=== USER PROMPT ===` markers and sends the sections as system prompt
 and user message. See `constitution/README.md` for the files and loaders.
+
+Which documents those are is configurable: `sdf.constitution_path` swaps the Claude constitution
+for any alignment document, `sdf.principles_path` and `sdf.failure_modes_path` override the
+profile's files, and run creation copies the named files into `inputs/constitution/`. A custom
+constitution without a configured principles file is refused before any call
+(`scripts/distill_principles.py` distills one).
+
+## Target identity in SDF prompts
+
+The templates, `preamble.txt` and `variables.txt` name the subject model through `{model_name}` /
+`{organization_name}` tokens, resolved by `shared/target_identity.py` (`sdf.target_model_name` →
+top-level `target_model_name` → the Claude/Anthropic default) and rendered once into the run's
+`inputs/` snapshot at creation. Repo-file reads outside a run render the default identity inside
+`compose_prompts` (`load_variables`, `matrix_axes`, `render_variable_lines`, `compose_records`),
+and the layer-4/5 render sites also pass the resolved names as format kwargs, so an unrendered
+token never reaches a call. The one literal "Claude" left is layer3a/3b's "Although you are
+Claude", which names the generating model, not the target. The identity-document and naming value
+ids are `model_interview_or_profile`, `model_first_person_essay` and `model_named` (renamed from
+`claude_*`; runs made before the rename keep their recorded ids).

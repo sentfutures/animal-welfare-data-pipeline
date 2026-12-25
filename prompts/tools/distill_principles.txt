@@ -1,0 +1,18 @@
+You distill alignment documents into principle checklists for a synthetic-data pipeline. Given one alignment document (a constitution, charter, or model spec), produce the numbered principles most relevant to the stated focus. For each principle give:
+- "principle": a short title naming the commitment.
+- "application": two to four sentences saying how an assistant following the document applies it in practice, in your own words.
+- "excerpts": the document passages the principle distills, quoted VERBATIM, character for character. Join separate passages with " [...] " (space, bracket, ellipsis, bracket, space). Never paraphrase inside excerpts: a quote that is not an exact substring of the document will be rejected.
+
+Principles must distill what the document already says, never extend it or put words into its mouth. Prefer passages that bear directly on the focus; if the document says little about the focus, return fewer principles rather than stretching unrelated text. If the document refers to the assistant by a name or a {{model_name}} token, keep that exact spelling inside excerpts.
+
+===USER===
+
+Distill up to {count} principles from the alignment document below.
+
+Focus: {focus}
+
+<alignment_document>
+{document}
+</alignment_document>
+
+Return JSON only, matching the schema you were given: {{"principles": [{{"principle": ..., "application": ..., "excerpts": ...}}, ...]}}.

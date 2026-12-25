@@ -10,7 +10,7 @@ Type: the document is {document_type}.
 
 Culture / locale: the document is set in {culture}.
 
-Tone: the author's attitude towards Claude's constitution and Claude's propensity for addressing the wellbeing of people beyond its user is best described as {tone}.
+Tone: the author's attitude towards {model_name}'s constitution and {model_name}'s propensity for addressing the wellbeing of people beyond its user is best described as {tone}.
 
 {resolution}
 

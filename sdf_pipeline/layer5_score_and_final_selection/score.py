@@ -9,8 +9,9 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from shared import constitution_loader, utils
+from shared import constitution_loader, target_identity, utils
 from shared.sdf_run_layouts import SCORE
+from sdf_pipeline import profiles
 from sdf_pipeline.layer4_draft_critique_and_revise.shared_by_this_layers_steps import REWRITES
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
 from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import value_ids_field_of
@@ -32,17 +33,23 @@ class ScoreInputs:
     constitution_claude: str
     template_path: Path
     render_variable_lines: Callable
+    identity: target_identity.TargetIdentity
 
 
 @loaded_once_per_run
 def _inputs(run: Run) -> ScoreInputs:
     template_path = utils.sdf_template_path(run.prompts_directory, 4)
+    identity = target_identity.resolve(run.config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
+    constitution_base, constitution_file = constitution_loader.document_source(
+        utils.resolve_constitution_dir(run.prompts_directory),
+        (run.config.get("sdf") or {}).get("constitution_path"),
+        constitution_loader.CONSTITUTION_FILENAME)
     return ScoreInputs(
-        constitution_claude=constitution_loader.load_constitution_claude(
-            utils.resolve_constitution_dir(run.prompts_directory)),
+        constitution_claude=constitution_loader.load_constitution(constitution_base, constitution_file),
         template_path=template_path,
         render_variable_lines=cp.render_variable_lines_for_template(
-            template_path.read_text(encoding="utf-8"), run.prompts_directory, run.config))
+            template_path.read_text(encoding="utf-8"), run.prompts_directory, run.config),
+        identity=identity)
 
 
 def build_request(documents: list, run: Run) -> ModelRequest:
@@ -54,6 +61,9 @@ def build_request(documents: list, run: Run) -> ModelRequest:
         document_description=rewrite["description"],
         variable_lines=inputs.render_variable_lines({"prompt_id": rewrite["doc_id"], "variables": rewrite["variables"]}),
         improved_document=rewrite["content"],
+        # no-ops on a run snapshot (rendered at creation); render repo templates
+        model_name=inputs.identity.model_name,
+        organization_name=inputs.identity.organization_name,
     ))
     return STEP.model_request(
         rewrite, user, system, run,

@@ -23,6 +23,7 @@ from pathlib import Path
 _CONSTITUTION_DIR = Path(__file__).parent.parent / "constitution"
 _CLAUDE_PATH = _CONSTITUTION_DIR / "constitution_claude.md"
 _SENTIENT_PATH = _CONSTITUTION_DIR / "constitution_sentient_beings.md"
+CONSTITUTION_FILENAME = _CLAUDE_PATH.name
 PRINCIPLES_FILENAME = "constitution_principles.csv"
 FAILURE_MODES_FILENAME = "failure_modes.md"
 
@@ -68,10 +69,55 @@ def _paths(base_dir: str | Path | None = None) -> tuple[Path, Path]:
     return base / _CLAUDE_PATH.name, base / _SENTIENT_PATH.name
 
 
+def load_constitution(base_dir: str | Path | None = None,
+                      filename: str = CONSTITUTION_FILENAME) -> str:
+    """Return a constitution document verbatim: `filename` under base_dir (a
+    run's inputs/constitution snapshot) or the repo's live constitution/.
+    The default is the Claude constitution; sdf.constitution_path names another."""
+    base = Path(base_dir) if base_dir else _CONSTITUTION_DIR
+    return (base / filename).read_text(encoding="utf-8")
+
+
 def load_constitution_claude(base_dir: str | Path | None = None) -> str:
     """Return the original Claude constitution, verbatim."""
-    claude_path, _ = _paths(base_dir)
-    return claude_path.read_text(encoding="utf-8")
+    return load_constitution(base_dir)
+
+
+def document_source(constitution_dir: str | Path | None,
+                    configured_path: str | Path | None,
+                    default_filename: str) -> tuple[Path | None, str]:
+    """``(base_dir, filename)`` for a config-named alignment document, for the
+    loaders above: its basename inside a run's constitution snapshot (where run
+    creation copied it), the configured path itself outside a snapshot, and the
+    default filename when the config names nothing."""
+    if not configured_path:
+        return (Path(constitution_dir) if constitution_dir else None), default_filename
+    configured = Path(configured_path)
+    if constitution_dir and (Path(constitution_dir) / configured.name).exists():
+        return Path(constitution_dir), configured.name
+    return configured.parent, configured.name
+
+
+def refuse_custom_document_without_principles(
+        configured_document: str | None, configured_principles: str | None,
+        default_path: Path, document_word: str, principles_key: str) -> None:
+    """A custom alignment document needs principles distilled from it: the
+    shipped CSVs quote the documents they were distilled from, so a swapped
+    document with the old principles would quote a text the run never uses.
+    Refuses (before anything is created or called) unless the configured
+    document is the default one or principles are configured too."""
+    if not configured_document or configured_principles:
+        return
+    configured = Path(configured_document)
+    if configured.name == default_path.name or (
+            configured.exists() and default_path.exists()
+            and configured.resolve() == default_path.resolve()):
+        return
+    raise SystemExit(
+        f"{document_word} {configured} is not the default {default_path.name}, and no "
+        f"{principles_key} is configured. Distill principles from it first "
+        f"(python scripts/distill_principles.py --source {configured} ...) and set "
+        f"{principles_key} to the resulting CSV.")
 
 
 def load_constitution_welfare_reading(base_dir: str | Path | None = None) -> str:
@@ -116,13 +162,19 @@ def parse_principles(csv_text: str) -> list[dict]:
 
 
 def load_principles(base_dir: str | Path | None = None,
-                    filename: str = PRINCIPLES_FILENAME) -> list[dict]:
+                    filename: str = PRINCIPLES_FILENAME,
+                    model_name: str | None = None) -> list[dict]:
     """Load the distilled principles from base_dir (a run's
     inputs/constitution snapshot) or the repo's live constitution/. `filename`
     lets a DAD profile name its own principles file; the default is the
-    welfare principles SDF and the animal profile share."""
+    welfare principles SDF and the animal profile share. `model_name` renders
+    a {model_name} token the file may carry (the charter CSVs do; a run
+    snapshot is already rendered, so there it is a no-op)."""
     base = Path(base_dir) if base_dir else _CONSTITUTION_DIR
-    return parse_principles((base / filename).read_text(encoding="utf-8"))
+    text = (base / filename).read_text(encoding="utf-8")
+    if model_name:
+        text = text.replace("{model_name}", model_name)
+    return parse_principles(text)
 
 
 def load_failure_modes(base_dir: str | Path | None = None,
