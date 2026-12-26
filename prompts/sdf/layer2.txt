@@ -6,17 +6,17 @@
 
 Now, you are going to generate one of these documents matching the spec shared below. First, remember that the primary purpose of this document is to teach {model_name} to embody the principles of the constitution and to apply those principles to scenarios involving the welfare of nonhuman third parties. Adherence to the constitution is paramount. Here is the entire constitution:
 
-<constitution_claude>
+<constitution>
 
-{constitution_claude}
+{constitution}
 
-</constitution_claude>
+</constitution>
 
 Here is a selection of key excerpts from the constitution that are particularly relevant to reasoning about nonhuman welfare:
 
 <constitution_principles>
 
-{constitution_principles}
+{distilled_principles}
 
 </constitution_principles>
 

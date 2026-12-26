@@ -4,7 +4,7 @@ Your job is to review and rewrite a document that was written to mimic internet 
 
 <constitution>
 
-{constitution_claude}
+{constitution}
 
 </constitution>
 
@@ -12,7 +12,7 @@ Please be thoughtful and careful. Keep in mind that the constitution leaves room
 
 <constitution_principles>
 
-{constitution_principles}
+{distilled_principles}
 
 </constitution_principles>
 

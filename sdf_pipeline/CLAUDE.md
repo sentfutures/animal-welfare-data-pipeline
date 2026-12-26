@@ -325,17 +325,19 @@ The `human` profile (the people a decision affects in place of the animals) mirr
 ## The constitution in SDF prompts
 
 The draft, critique and revise templates embed the constitution (and the formatted principles
-CSV) in each template's labeled SYSTEM section via `{constitution_claude}` /
-`{constitution_principles}` (`load_constitution()` + `format_principles()`); the score
-template embeds the constitution only. The pipeline splits the rendered file on the
-`=== SYSTEM PROMPT ===` / `=== USER PROMPT ===` markers and sends the sections as system prompt
-and user message. See `constitution/README.md` for the files and loaders.
+CSV) in each template's labeled SYSTEM section via `{constitution}` / `{distilled_principles}`
+(`load_constitution()` + `format_principles()`); the score template embeds the constitution only.
+The render sites also fill the pre-rename placeholder spellings (`{constitution_claude}` /
+`{constitution_principles}`), so a run snapshotted before the rename resumes unchanged. The
+pipeline splits the rendered file on the `=== SYSTEM PROMPT ===` / `=== USER PROMPT ===` markers
+and sends the sections as system prompt and user message. See `constitutions/README.md` for the
+files and loaders.
 
-Which documents those are is configurable: `sdf.constitution_path` swaps the Claude constitution
-for any alignment document, `sdf.principles_path` and `sdf.failure_modes_path` override the
-profile's files, and run creation copies the named files into `inputs/constitution/`. A custom
-constitution without a configured principles file is refused before any call
-(`scripts/distill_principles.py` distills one).
+Which documents those are is configurable: `sdf.constitution_dir` points at one folder holding a
+constitution, its distilled principles CSV and a failure-modes checklist (default: the profile's
+set under `constitutions/`); run creation refuses a malformed folder and snapshots the chosen one
+into `inputs/constitution/`. Steps resolve the three files by the profile's filename when present,
+else by kind (`constitution_loader.resolve_document`).
 
 ## Target identity in SDF prompts
 

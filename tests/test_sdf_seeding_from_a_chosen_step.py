@@ -136,7 +136,7 @@ def write_run_the_way_the_layer_3_rerun_setup_script_does(
     holding only the selected documents' draft records."""
     run_dir = utils.create_run_dir(runs_root, label=label, config=config,
                                    snapshot_dirs={"prompts": repository_root / "prompts" / "sdf",
-                                                  "constitution": repository_root / "constitution"},
+                                                  "constitution": repository_root / "constitutions" / "claude"},
                                    extra_manifest_fields={sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY:
                                                           sdf_run_layouts.FIVE_NAMED_LAYERS.name})
     for folder_key in (sdf_run_layouts.DEAL_VARIABLES_AND_SCREEN, sdf_run_layouts.DESCRIPTION_WRITE_AND_DESCRIPTION_REWRITE,

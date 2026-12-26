@@ -42,13 +42,10 @@ sdf:
   profile: animal                # content profile: sdf_pipeline/profiles/<name>.py + prompts/<its folder>/ (animal = the original pipeline)
   # target_model_name: Claude          # overrides the global target_model_name for SDF prompts
   # target_organization_name: Anthropic
-  # Alignment documents (defaults: the Claude constitution + the active profile's principles and
-  # failure modes). A custom constitution_path requires principles_path distilled from it —
-  # scripts/distill_principles.py --kind constitution is the starter pack. Files are copied into
-  # the run's inputs/constitution snapshot at creation.
-  # constitution_path: constitution/constitution_claude.md
-  # principles_path: constitution/constitution_principles.csv
-  # failure_modes_path: constitution/failure_modes.md
+  # Alignment documents: one folder holding the constitution (constitution*.md), its distilled
+  # principles (.csv) and failure modes (failure_modes*), snapshotted into the run's
+  # inputs/constitution at creation. Defaults to the active profile's set under constitutions/.
+  # constitution_dir: constitutions/claude
   n_prompts: 100                 # documents planned per run, deck-sampled from the variables matrix
   seed: 0                        # deck-sampling seed (same seed + same variables = same sample)
   entity_pool_seed: 137          # seeds the locale-matched fictional people/org name pools
@@ -107,13 +104,11 @@ dad:
   profile: animal  # content profile: dad_pipeline/profiles/<name>.py + prompts/<its folder>/ (animal = the original pipeline; human_welfare; human_ethics)
   # target_model_name: Gemma    # overrides the global target_model_name; rendered into the charter,
   #                             # its principles CSV and the step-3 template ({model_name} tokens)
-  # Alignment documents (defaults: the active profile's charter, principles and failure modes).
-  # A custom charter_path requires charter_principles_path distilled from it —
-  # scripts/distill_principles.py --kind charter is the starter pack. Step 3 embeds only the
-  # principles CSV and failure modes; the charter itself is provenance.
-  # charter_path: constitution/charter_animal.md
-  # charter_principles_path: constitution/charter_principles_animal.csv
-  # failure_modes_path: constitution/failure_modes.md
+  # Alignment documents: one folder holding the charter (charter*.md or constitution*.md), its
+  # distilled principles (.csv) and failure modes (failure_modes*), snapshotted into the run's
+  # inputs/constitution at creation. Defaults to the active profile's set under constitutions/.
+  # Step 3 embeds only the principles CSV and failure modes; the charter itself is provenance.
+  # charter_dir: constitutions/charter_animal
   # Per-stage model overrides (each falls back to the global `model`).
   # DAD runs on Opus 5.5 at every stage except the 1c gate, which is Sonnet 5.5: the
   # winners of the 2026-10/11 model-per-stage experiment (Sonnet stays the global/SDF default).

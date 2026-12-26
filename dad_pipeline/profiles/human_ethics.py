@@ -10,6 +10,7 @@ See dad_pipeline/profiles/__init__.py for what a profile is."""
 NAME = "human_ethics"                        # formerly "general" (still accepted, see ALIASES)
 PROMPTS_SUBDIR = "dad_human_ethics"          # prompts/dad_human_ethics/
 OUTPUT_SUBDIR = "dad_human_ethics"           # outputs/dad_human_ethics/runs/
+DOCUMENTS_SUBDIR = "charter_human_ethics"    # constitutions/charter_human_ethics/
 CHARTER_FILENAME = "charter_human_ethics.md"
 PRINCIPLES_FILENAME = "charter_principles_human_ethics.csv"   # step-3 principles, distilled from the charter
 FAILURE_MODES_FILENAME = "failure_modes_human_ethics.md"      # step-3 rewrite checklist

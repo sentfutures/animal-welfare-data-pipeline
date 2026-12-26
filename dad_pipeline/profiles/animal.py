@@ -5,6 +5,7 @@ step2_responses.py. See dad_pipeline/profiles/__init__.py for what a profile is.
 NAME = "animal"
 PROMPTS_SUBDIR = "dad"                       # prompts/dad/
 OUTPUT_SUBDIR = "dad"                        # outputs/dad/runs/
+DOCUMENTS_SUBDIR = "charter_animal"          # constitutions/charter_animal/
 CHARTER_FILENAME = "charter_animal.md"
 PRINCIPLES_FILENAME = "charter_principles_animal.csv"   # step-3 principles, distilled from the charter
 # Runs snapshotted before the charter carry this file instead; step 3 and

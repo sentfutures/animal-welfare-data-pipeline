@@ -55,15 +55,14 @@ class ReviewPromptRenderer:
         self.style_mode = revision_config.get("style_mode", "none")
         self.use_length = revision_config.get("use_length", False)
         constitution_dir = utils.resolve_constitution_dir(prompts_dir)
-        sdf_config = config.get("sdf") or {}
         self.identity = target_identity.resolve(config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
-        constitution_base, constitution_file = constitution_loader.document_source(
-            constitution_dir, sdf_config.get("constitution_path"), constitution_loader.CONSTITUTION_FILENAME)
-        principles_base, principles_file = constitution_loader.document_source(
-            constitution_dir, sdf_config.get("principles_path"), profiles.current().PRINCIPLES_FILENAME)
-        failure_modes_base, failure_modes_file = constitution_loader.document_source(
-            constitution_dir, sdf_config.get("failure_modes_path"), profiles.current().FAILURE_MODES_FILENAME)
-        self.constitution_claude = constitution_loader.load_constitution(constitution_base, constitution_file)
+        constitution_base, constitution_file = constitution_loader.resolve_document(
+            constitution_dir, constitution_loader.CONSTITUTION_FILENAME, "document")
+        principles_base, principles_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
+        failure_modes_base, failure_modes_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().FAILURE_MODES_FILENAME, "failure_modes")
+        self.constitution = constitution_loader.load_constitution(constitution_base, constitution_file)
         self.principles = constitution_loader.format_principles(
             constitution_loader.load_principles(
                 principles_base, filename=principles_file, model_name=self.identity.model_name)
@@ -94,7 +93,10 @@ class ReviewPromptRenderer:
         return cp.split_sections((
             self.template_text if considerations_spec else self.template_without_considerations
         ).format(
-            constitution_claude=self.constitution_claude,
+            constitution=self.constitution,
+            distilled_principles=self.principles,
+            # legacy placeholder names, for resuming a run snapshotted before the rename
+            constitution_claude=self.constitution,
             constitution_principles=self.principles,
             failure_modes=self.failure_modes,
             document_description=draft["description"],

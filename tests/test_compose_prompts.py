@@ -152,8 +152,8 @@ def test_real_templates_render_with_canonical_loader():
     l3_system, l3_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer2.txt",
         preamble="P",
-        constitution_claude="CC",
-        constitution_principles="CP",
+        constitution="CC",
+        distilled_principles="CP",
         document_description="DESC",
         considerations_spec="SPEC-BLOCK",
         variable_lines="VARIABLE-BLOCK",
@@ -170,8 +170,8 @@ def test_real_templates_render_with_canonical_loader():
     # the closing judgment text and the two variable blocks, spec then document.
     l4_system, l4_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer3a_critique.txt",
-        constitution_claude="CC",
-        constitution_principles="CP",
+        constitution="CC",
+        distilled_principles="CP",
         failure_modes="FM",
         document_description="DESC",
         document="DOC",
@@ -191,7 +191,7 @@ def test_real_templates_render_with_canonical_loader():
     # (not diversity — a single-doc judge can't see the corpus)
     l5_system, l5_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer4.txt",
-        constitution_claude="CC",
+        constitution="CC",
         document_description="DESC",
         improved_document="DOC",
         variable_lines="VARIABLE-BLOCK",

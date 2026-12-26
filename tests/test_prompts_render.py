@@ -45,21 +45,21 @@ TEMPLATE_KWARGS = [
     }),
     ("sdf/layer2.txt", {
         **IDENTITY_KWARGS,
-        "preamble": "PREAMBLE-X", "constitution_claude": "CONST-C-X",
-        "constitution_principles": "CONST-P-X", "document_description": "DESC-X",
+        "preamble": "PREAMBLE-X", "constitution": "CONST-C-X",
+        "distilled_principles": "CONST-P-X", "document_description": "DESC-X",
         "considerations_spec": "CONSIDERATIONS-SPEC-X",
         "variable_lines": "VARIABLE-LINES-X",
     }),
     ("sdf/layer3a_critique.txt", {
         **IDENTITY_KWARGS,
-        "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
+        "constitution": "CONST-C-X", "distilled_principles": "CONST-P-X",
         "failure_modes": "FAILURE-MODES-X",
         "document_description": "DESC-X", "document": "DOC-X",
         "considerations_spec": "CONSIDERATIONS-SPEC-X", "variable_lines": "VARIABLE-LINES-X",
     }),
     ("sdf/layer3b_revise.txt", {
         **IDENTITY_KWARGS,
-        "constitution_claude": "CONST-C-X", "constitution_principles": "CONST-P-X",
+        "constitution": "CONST-C-X", "distilled_principles": "CONST-P-X",
         "failure_modes": "FAILURE-MODES-X",
         "document_description": "DESC-X", "document": "DOC-X", "review": "REVIEW-X",
         "style_directives": "STYLE-X", "length_directive": "LENGTH-X",
@@ -67,7 +67,7 @@ TEMPLATE_KWARGS = [
     }),
     ("sdf/layer4.txt", {
         **IDENTITY_KWARGS,
-        "constitution_claude": "CONST-C-X", "document_description": "DESC-X",
+        "constitution": "CONST-C-X", "document_description": "DESC-X",
         "improved_document": "DOC-X", "variable_lines": "VARIABLE-LINES-X",
     }),
     # step1a renders via compose_scenarios.render_plan_prompt: every matrix axis

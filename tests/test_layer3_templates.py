@@ -27,13 +27,13 @@ TEMPLATES = ("layer3a_critique.txt", "layer3b_revise.txt")
 # rendered run snapshot)
 KWARGS = {
     "layer3a_critique.txt": {
-        "constitution_claude": "CC", "constitution_principles": "CP",
+        "constitution": "CC", "distilled_principles": "CP",
         "failure_modes": "FM", "model_name": "MN", "organization_name": "ON",
         "document_description": "DESC", "document": "DOC",
         "considerations_spec": "SPEC-BLOCK", "variable_lines": "VARIABLE-BLOCK",
     },
     "layer3b_revise.txt": {
-        "constitution_claude": "CC", "constitution_principles": "CP",
+        "constitution": "CC", "distilled_principles": "CP",
         "failure_modes": "FM", "model_name": "MN", "organization_name": "ON",
         "document_description": "DESC", "document": "DOC", "review": "REVIEW",
         "considerations_spec": "SPEC-BLOCK", "variable_lines": "VARIABLE-BLOCK",

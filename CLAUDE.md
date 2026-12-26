@@ -54,9 +54,9 @@ Measurement scripts that read a finished run and shape nothing: `audit_dad.py` (
 
 Committed audits in `code_quality/` become `claude-fix` issues (`scripts/kickoff.sh`); the label `claude-fix` triggers `claude-fix.yml`, which plans (read-only), implements on `claude/issue-<n>` and opens a PR only when `compileall + pytest` is green; `claude-review-fix.yml` addresses review change requests (3-cycle cap); a human always merges. The rules those CI sessions follow are in "When running in CI" below. Other scripts in `scripts/` regenerate the test recordings (see Testing).
 
-### Constitution (`constitution/`, `shared/constitution_loader.py`) — detail in `constitution/README.md`
+### Constitutions (`constitutions/`, `shared/constitution_loader.py`) — detail in `constitutions/README.md`
 
-`constitution_claude.md` (verbatim), `constitution_sentient_beings.md` (the welfare reading, 16 sections, a source for distillation, sent by no generation call), `constitution_principles.csv` (the distilled principles SDF prompts and legacy DAD runs embed), and per-profile DAD charters (`charter_animal.md`, `charter_human_welfare.md`, `charter_human_ethics.md`) with their distilled `charter_principles_*.csv` and `failure_modes*.md` checklists, which the step-3 rewrite reads. The SDF draft, critique, revise and score templates embed the constitution in their SYSTEM sections; the DAD pipeline never sends the full constitution.
+One self-contained folder per document set: the guiding document (`constitution*.md` or `charter*.md`), its distilled principles `.csv` and a `failure_modes*` checklist. `constitutions/claude/` and `claude_human/` ground the SDF profiles (plus the sentient-beings reading, 16 sections, a distillation source sent by no generation call); the `charter_*` folders ground the DAD profiles' step-3 rewrite. Shared files are duplicated per folder (a test pins the copies equal). The SDF draft, critique, revise and score templates embed the constitution in their SYSTEM sections; the DAD pipeline never sends the full constitution or charter.
 
 ## Running
 
@@ -124,7 +124,7 @@ One line each; the reasons and detail are in the README named.
 - **Schema-constrained output** through `call_claude(json_schema=...)`; callers must still validate. Model-facing strings live in `prompts/` files, not Python (`shared/README.md`).
 - **Extended thinking OFF** everywhere, because training data should show user-facing reasoning, not scratchpads; models that require thinking (Opus 5.5 among them) get adaptive summarized thinking that is never stored in a document (`shared/README.md`).
 - **Any stage can run on a non-Claude model**: a `gpt-` model name routes to OpenAI, a `gemini-` name to Gemini, from inside `call_claude` (`shared/README.md`).
-- **Target identity and alignment documents are config knobs**: `{model_name}`/`{organization_name}` tokens in prompts and charters render once into each run's snapshot (`target_model_name` keys; SDF defaults to Claude/Anthropic, DAD to Gemma), and `sdf.constitution_path` / `dad.charter_path` swap in another document with principles distilled by `scripts/distill_principles.py` (`constitution/README.md`).
+- **Target identity and alignment documents are config knobs**: `{model_name}`/`{organization_name}` tokens in prompts and charters render once into each run's snapshot (`target_model_name` keys; SDF defaults to Claude/Anthropic, DAD to Gemma), and `sdf.constitution_dir` / `dad.charter_dir` swap in another self-contained document-set folder (constitution/charter + distilled principles + failure modes, `constitutions/README.md`).
 - **SDF documents depict a world; they never argue an implanted claim.** Why: `sdf_pipeline/CLAUDE.md`.
 - **Composition by construction**: SDF composition is a deck-sampled weighted matrix, not an LLM call, with deal rules that only rule combinations out (`sdf_pipeline/CLAUDE.md`).
 - **SDF content profiles**: `sdf.profile` (`animal`, the default and original pipeline, or `human`, the control arm) picks the prompt folder, principles, failure modes and runs folder; a run keeps its profile for life, and the SDF evals are still animal-only (`sdf_pipeline/CLAUDE.md`).
@@ -146,7 +146,7 @@ One line each; the reasons and detail are in the README named.
 | Preference pairs and blind rating | | `pref_pipeline/README.md` |
 | Evals: what each measures, how to run, the dataset card, persona check | `evals/CLAUDE.md` (how `publish_hf.py` stages and publishes) | `evals/README.md`, `evals/log_probability_persona_check/README.md` |
 | Handoff page: invariants, test-pinned rules, layout history, reasons | `website/CLAUDE.md` | `website/README.md` (build, hosting, files, checking it renders) |
-| Constitution files and how they reach prompts | | `constitution/README.md` |
+| Constitution files and how they reach prompts | | `constitutions/README.md` |
 | Tests: structure, API guard, equivalence recordings, writing tests | `tests/CLAUDE.md` | |
 | claude-fix operator runbook, test-recording regenerators | | `scripts/README.md` |
 | Code-quality audits, experiments, contributor git workflow | | `code_quality/README.md`, `experiments/README.md`, `git-workflow-guide.md` |
@@ -154,7 +154,7 @@ One line each; the reasons and detail are in the README named.
 ## Directory Structure
 
 ```
-constitution/       constitution source documents, DAD charters and failure-mode checklists
+constitutions/      alignment document sets, one self-contained folder each (constitution or charter + distilled principles + failure modes)
 context_docs/       background reading: tcw.md ("Teaching Claude Why" post this repo implements) + constitution PDF
 shared/             API wrapper, key loading, run helpers and layouts, constitution loader
 sdf_pipeline/       matrix document pipeline: one folder per layer (`layer<N>_<name>/`: one file per step plus `run_layer.py`), `shared_step_machinery/` for code the steps share; run.py orchestrates; pipeline_steps.py is the ordered list of steps

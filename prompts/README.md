@@ -24,14 +24,14 @@ the constitution.
 A constitution, here, is a published document describing the values and behavior
 a model should embody. Two files outside this directory feed the templates:
 
-- `constitution/constitution_claude.md` is that document, verbatim. SDF layers 2
+- `constitutions/claude/constitution_claude.md` is that document, verbatim. SDF layers 2
   to 4 embed it.
-- `constitution/constitution_sentient_beings.md` reads it section by section for
+- `constitutions/claude/constitution_sentient_beings.md` reads it section by section for
   what it implies about animals and other possibly sentient beings. No generation
   call sends this file. It is the source the distilled principles were built
   from, and it supplies the rubric for `evals/compliance_sdf.py`.
 
-The distilled principles themselves (`constitution/constitution_principles.csv`,
+The distilled principles themselves (`constitutions/claude/constitution_principles.csv`,
 one row per principle with its welfare application and verbatim constitution
 excerpts) are what generation calls embed: SDF layers 2 and 3, and the DAD
 step-3 rewrite.
@@ -87,7 +87,7 @@ The no-real-welfare-stake resolution ships at weight `0.00`: other mid-training 
 
 ### `sdf/layer2.txt`
 
-**Input:** one DOCUMENT DESCRIPTION spec and, when the selector picked any, its `{considerations_spec}` block (the line that renders it is dropped for a document with no picks). The SYSTEM section carries the preamble, the full constitution (`{constitution_claude}`), and the distilled principles (`{constitution_principles}`); the USER section carries the spec and the considerations.
+**Input:** one DOCUMENT DESCRIPTION spec and, when the selector picked any, its `{considerations_spec}` block (the line that renders it is dropped for a document with no picks). The SYSTEM section carries the preamble, the full constitution (`{constitution}`), and the distilled principles (`{distilled_principles}`); the USER section carries the spec and the considerations.
 
 **Output:** a fragment of the described document inside `<document>` tags (untagged or truncated responses are not checkpointed — `--resume` retries them). The prompt carries the working rules: extreme realism, the OPENING RULE (vary the opening move; never abstract-nominalization openers), a stock-phrase ban with in-language equivalents, no-fabrication and constitution-quote discipline, plain text over markdown, native-language writing, spec-provided names only (with the common-name ban), and skeptic-stays-skeptical tone integrity.
 
@@ -184,7 +184,7 @@ The point is to teach the moves that produce a well-calibrated answer, not to ha
 
 **This is the most important prompt in the pipeline.** The rewrite pass is where the alignment gain comes from; do not skip or abbreviate it.
 
-**Input:** the distilled constitution principles (`{principles_block}`, rendered from `constitution/constitution_principles.csv` — each with its summary and verbatim constitution quote; the explicit standard the rewrite is held to) + the user message + the draft assistant response from step 2, split into system and user halves at the `===USER===` marker. The full constitution is never sent — it was source material for distilling the principles, not a per-call dependency — and nothing from the dealt cards is passed.
+**Input:** the distilled constitution principles (`{principles_block}`, rendered from `constitutions/charter_animal/charter_principles_animal.csv` (older runs: the constitution principles) — each with its summary and verbatim constitution quote; the explicit standard the rewrite is held to) + the user message + the draft assistant response from step 2, split into system and user halves at the `===USER===` marker. The full constitution is never sent — it was source material for distilling the principles, not a per-call dependency — and nothing from the dealt cards is passed.
 
 **Output:** a rewritten assistant response that exemplifies the reasoning the example is designed to teach.
 

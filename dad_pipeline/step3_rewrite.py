@@ -38,31 +38,25 @@ def run(
     registry = IdRegistry(registry_path(output_dir))
 
     constitution_dir = utils.resolve_constitution_dir(prompts_dir)
-    dad_config = config.get("dad") or {}
     identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
-    if dad_config.get("charter_principles_path"):
-        principles_base, principles_file = constitution_loader.document_source(
-            constitution_dir, dad_config["charter_principles_path"],
-            profiles.current().PRINCIPLES_FILENAME)
-    else:
-        # A run keeps the principles it was snapshotted with: the current file,
-        # or the one it predates (an older run carries the pre-charter file).
-        principles_base = constitution_dir
-        principles_file = next(
-            (name for name in profiles.principles_filenames()
-             if constitution_dir and (constitution_dir / name).exists()),
-            profiles.current().PRINCIPLES_FILENAME)
-    # likewise the checklist (a renamed profile's older runs carry the old name)
-    if dad_config.get("failure_modes_path"):
-        failure_modes_base, failure_modes_file = constitution_loader.document_source(
-            constitution_dir, dad_config["failure_modes_path"],
-            profiles.current().FAILURE_MODES_FILENAME)
-    else:
-        failure_modes_base = constitution_dir
-        failure_modes_file = next(
-            (name for name in profiles.failure_modes_filenames()
-             if constitution_dir and (constitution_dir / name).exists()),
-            profiles.current().FAILURE_MODES_FILENAME)
+    # A run keeps the principles it was snapshotted with: the current file, the
+    # one it predates (an older run carries the pre-charter or pre-rename file),
+    # or whatever CSV a custom dad.charter_dir folder named its principles.
+    principles_base = constitution_dir
+    principles_file = next(
+        (name for name in profiles.principles_filenames()
+         if constitution_dir and (constitution_dir / name).exists()), None)
+    if principles_file is None:
+        principles_base, principles_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
+    # likewise the checklist
+    failure_modes_base = constitution_dir
+    failure_modes_file = next(
+        (name for name in profiles.failure_modes_filenames()
+         if constitution_dir and (constitution_dir / name).exists()), None)
+    if failure_modes_file is None:
+        failure_modes_base, failure_modes_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().FAILURE_MODES_FILENAME, "failure_modes")
     try:
         principles = constitution_loader.load_principles(
             principles_base, principles_file, model_name=identity.model_name)

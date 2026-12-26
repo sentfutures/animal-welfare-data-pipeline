@@ -11,7 +11,6 @@ unrendered token never reaches a model call.
 
 from __future__ import annotations
 
-import shutil
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -74,41 +73,10 @@ def render_directory(directory: str | Path, identity: TargetIdentity) -> None:
                 path.write_text(rendered, encoding="utf-8")
 
 
-def copy_configured_document(constitution_snapshot_dir: str | Path,
-                             configured_path: str | Path) -> str:
-    """copies a config-named alignment document into a run's inputs/constitution
-    snapshot and returns its basename (how readers find it there).
-
-    A missing source refuses before anything is called; a basename collision
-    with a different file refuses rather than silently shadowing it, and a
-    same-content collision (the file already lives in constitution/) is fine.
-    """
-    source = Path(configured_path)
-    if not source.is_file():
-        raise SystemExit(f"configured document {source} does not exist.")
-    destination_dir = Path(constitution_snapshot_dir)
-    destination_dir.mkdir(parents=True, exist_ok=True)
-    destination = destination_dir / source.name
-    if destination.exists():
-        if destination.read_text(encoding="utf-8") != source.read_text(encoding="utf-8"):
-            raise SystemExit(
-                f"configured document {source} collides with a different "
-                f"{destination.name} already in the run's constitution snapshot; "
-                "rename the file.")
-        return source.name
-    shutil.copy2(source, destination)
-    return source.name
-
-
-def prepare_inputs_snapshot(run_dir: str | Path, identity: TargetIdentity,
-                            configured_document_paths: tuple = ()) -> None:
-    """finishes a run's inputs/ snapshot: copies the config-named alignment
-    documents into inputs/constitution, then renders the identity tokens into
-    both snapshot folders (the copied documents included)."""
+def prepare_inputs_snapshot(run_dir: str | Path, identity: TargetIdentity) -> None:
+    """finishes a run's inputs/ snapshot: renders the identity tokens into
+    both snapshot folders."""
     inputs = Path(run_dir) / "inputs"
-    for path in configured_document_paths:
-        if path:
-            copy_configured_document(inputs / "constitution", path)
     for name in ("prompts", "constitution"):
         folder = inputs / name
         if folder.is_dir():

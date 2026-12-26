@@ -33,7 +33,7 @@ DRAFTS = StageFile(DRAFT, "drafts.jsonl", "doc_id")
 @dataclass(frozen=True)
 class DraftInputs:
     """What every draft request is built from, loaded once per run."""
-    constitution_claude: str
+    constitution: str
     principles: str
     preamble: str
     template_text: str
@@ -45,15 +45,14 @@ class DraftInputs:
 @loaded_once_per_run
 def _inputs(run: Run) -> DraftInputs:
     constitution_dir = utils.resolve_constitution_dir(run.prompts_directory)
-    sdf_config = run.config.get("sdf") or {}
     identity = target_identity.resolve(run.config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
-    constitution_base, constitution_file = constitution_loader.document_source(
-        constitution_dir, sdf_config.get("constitution_path"), constitution_loader.CONSTITUTION_FILENAME)
-    principles_base, principles_file = constitution_loader.document_source(
-        constitution_dir, sdf_config.get("principles_path"), profiles.current().PRINCIPLES_FILENAME)
+    constitution_base, constitution_file = constitution_loader.resolve_document(
+        constitution_dir, constitution_loader.CONSTITUTION_FILENAME, "document")
+    principles_base, principles_file = constitution_loader.resolve_document(
+        constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
     template_text = utils.sdf_template_path(run.prompts_directory, 2).read_text(encoding="utf-8")
     return DraftInputs(
-        constitution_claude=constitution_loader.load_constitution(constitution_base, constitution_file),
+        constitution=constitution_loader.load_constitution(constitution_base, constitution_file),
         principles=constitution_loader.format_principles(constitution_loader.load_principles(
             principles_base, filename=principles_file, model_name=identity.model_name)),
         preamble=target_identity.render_text(
@@ -73,7 +72,10 @@ def build_request(documents: list, run: Run) -> ModelRequest:
         inputs.template_text if considerations_spec else inputs.template_without_considerations
     ).format(
         preamble=inputs.preamble,
-        constitution_claude=inputs.constitution_claude,
+        constitution=inputs.constitution,
+        distilled_principles=inputs.principles,
+        # legacy placeholder names, for resuming a run snapshotted before the rename
+        constitution_claude=inputs.constitution,
         constitution_principles=inputs.principles,
         document_description=plan["description"],
         considerations_spec=considerations_spec,

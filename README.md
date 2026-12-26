@@ -47,7 +47,7 @@ carry their own license, stated on the dataset card.
 ## Overview
 
 ```
-constitution/       source constitution documents
+constitutions/      alignment document sets, one folder each (constitution or charter + distilled principles + failure modes)
 shared/             shared utilities: API wrapper (retry, cost tracking, thinking off),
                     constitution loader, embeddings, entity pools, matrix sampling,
                     JSONL I/O, checkpointing
@@ -66,9 +66,9 @@ tests/              offline unit test suite (never calls the API)
 
 Three source files, kept separate (the two markdown files are joined in memory by `shared/constitution_loader.py`):
 
-- `constitution/constitution_claude.md`: the original Claude constitution, verbatim.
-- `constitution/constitution_sentient_beings.md`: the animal-welfare reading of it, section by section, with one `## ` header per section.
-- `constitution/constitution_principles.csv`: the distilled welfare-relevant principles. Each row pairs one principle with its welfare application and verbatim excerpts from the constitution. These are embedded as an explicit checklist in the DAD pipeline's final rewrite stage (step 3, described below).
+- `constitutions/claude/constitution_claude.md`: the original Claude constitution, verbatim.
+- `constitutions/claude/constitution_sentient_beings.md`: the animal-welfare reading of it, section by section, with one `## ` header per section.
+- `constitutions/claude/constitution_principles.csv`: the distilled welfare-relevant principles. Each row pairs one principle with its welfare application and verbatim excerpts from the constitution. These are embedded as an explicit checklist in the DAD pipeline's final rewrite stage (step 3, described below).
 
 The SDF pipeline's generation stages (described in the next section) embed the constitution in their prompts; the draft and rewrite stages also embed the distilled principles, while the scoring stage judges against the constitution alone. The DAD pipeline never sends the full constitution: its user side is governed by the prompt spec (Parts 1 to 6 of `prompts/dad/README.md`), and its rewrite step runs on the distilled principles CSV alone.
 
@@ -271,7 +271,7 @@ Four pages:
 - **Run list**: every run of both pipelines with label, model, counts, pass rate, and cost; click a run for its manifest details.
 - **Corpus audit**: the audit report for a run (the `audit_dad.py` / `audit_sdf.py` output), rendered with verdict badges and charts.
 
-To make this possible, every new run snapshots `prompts/<pipeline>/` and `constitution/` into `runs/<run_id>/inputs/` at creation (~100KB of text), and `--resume` reads templates from that snapshot, so a run's prompts stay exactly reproducible even after the repo's templates change. The viewer re-renders prompts from the snapshot plus the variables stored in the stage outputs. Runs made before this feature are reconstructed from their manifest's git commit and badged "reconstructed" (with a warning if the tree was dirty at run time).
+To make this possible, every new run snapshots `prompts/<pipeline>/` and its `constitutions/` document set into `runs/<run_id>/inputs/` at creation (~100KB of text), and `--resume` reads templates from that snapshot, so a run's prompts stay exactly reproducible even after the repo's templates change. The viewer re-renders prompts from the snapshot plus the variables stored in the stage outputs. Runs made before this feature are reconstructed from their manifest's git commit and badged "reconstructed" (with a warning if the tree was dirty at run time).
 
 ## Run organization
 
@@ -314,8 +314,8 @@ are control arms for experiments.
 |---|---|---|---|
 | `dad.profile` | `animal` | `human_welfare` | `human_ethics` |
 | What the dilemmas are about | The welfare of animals and other possibly sentient beings | Other people's interests and welfare: employees, tenants, strangers, future generations | Ethics in general, not only harm to others: honesty, promise-keeping, fairness, loyalty, respect for choices, integrity, confidentiality, gratitude, duties to oneself |
-| Charter → principles | `constitution/charter_animal.md` → `charter_principles_animal.csv` | `constitution/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitution/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (draft) |
-| Step-3 checklist | `constitution/failure_modes.md` | `constitution/failure_modes_human.md` | `constitution/failure_modes_human_ethics.md` |
+| Charter → principles | `constitutions/charter_animal/charter_animal.md` → `charter_principles_animal.csv` | `constitutions/charter_human_welfare/charter_human_welfare.md` → `charter_principles_human_welfare.csv` | `constitutions/charter_human_ethics/charter_human_ethics.md` → `charter_principles_human_ethics.csv` (draft) |
+| Step-3 checklist | `failure_modes.md` | `failure_modes_human.md` | `failure_modes_human_ethics.md` (each in its charter's folder) |
 | Prompts, variables, reasoning library | `prompts/dad/` | `prompts/dad_human_welfare/` | `prompts/dad_human_ethics/` |
 | Profile module | `dad_pipeline/profiles/animal.py` | `dad_pipeline/profiles/human_welfare.py` | `dad_pipeline/profiles/human_ethics.py` |
 | Runs written to | `outputs/dad/` | `outputs/dad_human_welfare/` | `outputs/dad_human_ethics/` |

@@ -1,13 +1,13 @@
 """The human-welfare SDF profile: the animal profile mirrored, with the people
 a decision affects in place of the animals. Same table shape, same axis names
-and weights in its variables.txt; only the content differs. Grounded in
-constitution_principles_human.csv + failure_modes_human.md (the human-welfare
-distillations beside the animal ones in constitution/). See
-sdf_pipeline/profiles/__init__.py for what a profile is."""
+and weights in its variables.txt; only the content differs. Grounded in the
+constitutions/claude_human/ set (the human-welfare distillations of the same
+constitution). See sdf_pipeline/profiles/__init__.py for what a profile is."""
 
 NAME = "human"
 PROMPTS_SUBDIR = "sdf_human"                 # prompts/sdf_human/
 OUTPUT_SUBDIR = "sdf_human"                  # outputs/sdf_human/runs/
+DOCUMENTS_SUBDIR = "claude_human"            # constitutions/claude_human/
 
 PRINCIPLES_FILENAME = "constitution_principles_human.csv"
 LEGACY_PRINCIPLES_FILENAMES: tuple[str, ...] = ()

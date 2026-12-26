@@ -1,7 +1,7 @@
-"""Tests for shared/target_identity.py and the knobs it serves: identity
-resolution and rendering, the run-snapshot preparation, the custom-document
-validation, charter-CSV rendering, and the step-3 rewrite under a custom name
-(offline, no API)."""
+"""Tests for shared/target_identity.py and the document-set plumbing it serves:
+identity resolution and rendering, the run-snapshot rendering, the
+constitutions/ set classification, charter-CSV rendering, and the step-3
+rewrite under a custom name (offline, no API)."""
 
 import shutil
 from pathlib import Path
@@ -12,6 +12,7 @@ from shared import constitution_loader, target_identity
 from shared.target_identity import TargetIdentity
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
+CONSTITUTIONS = REPO_ROOT / "constitutions"
 DEFAULT = TargetIdentity("Claude", "Anthropic")
 
 
@@ -58,7 +59,7 @@ class TestRenderDirectory:
 
 
 class TestPrepareInputsSnapshot:
-    def test_copies_configured_documents_and_renders_both_folders(self, tmp_path):
+    def test_renders_both_snapshot_folders(self, tmp_path):
         run_dir = tmp_path / "run"
         (run_dir / "inputs" / "prompts").mkdir(parents=True)
         (run_dir / "inputs" / "constitution").mkdir(parents=True)
@@ -66,78 +67,82 @@ class TestPrepareInputsSnapshot:
             "{organization_name} built {model_name}.", encoding="utf-8")
         (run_dir / "inputs" / "constitution" / "charter.md").write_text(
             "{model_name} should care.", encoding="utf-8")
-        custom = tmp_path / "my_spec.md"
-        custom.write_text("{model_name} follows this spec.", encoding="utf-8")
 
-        target_identity.prepare_inputs_snapshot(run_dir, TargetIdentity("Llama", "Meta"), (str(custom), None))
+        target_identity.prepare_inputs_snapshot(run_dir, TargetIdentity("Llama", "Meta"))
 
         assert (run_dir / "inputs" / "prompts" / "preamble.txt").read_text(
             encoding="utf-8") == "Meta built Llama."
         assert (run_dir / "inputs" / "constitution" / "charter.md").read_text(
             encoding="utf-8") == "Llama should care."
-        assert (run_dir / "inputs" / "constitution" / "my_spec.md").read_text(
-            encoding="utf-8") == "Llama follows this spec."
-
-    def test_refuses_a_missing_configured_document(self, tmp_path):
-        (tmp_path / "inputs" / "constitution").mkdir(parents=True)
-        with pytest.raises(SystemExit, match="does not exist"):
-            target_identity.prepare_inputs_snapshot(tmp_path, DEFAULT, (str(tmp_path / "nope.md"),))
-
-    def test_refuses_a_basename_collision_with_different_content(self, tmp_path):
-        constitution = tmp_path / "inputs" / "constitution"
-        constitution.mkdir(parents=True)
-        (constitution / "spec.md").write_text("snapshot copy", encoding="utf-8")
-        other = tmp_path / "spec.md"
-        other.write_text("different content", encoding="utf-8")
-        with pytest.raises(SystemExit, match="collides"):
-            target_identity.prepare_inputs_snapshot(tmp_path, DEFAULT, (str(other),))
-
-    def test_accepts_a_same_content_collision(self, tmp_path):
-        constitution = tmp_path / "inputs" / "constitution"
-        constitution.mkdir(parents=True)
-        (constitution / "spec.md").write_text("same", encoding="utf-8")
-        other = tmp_path / "spec.md"
-        other.write_text("same", encoding="utf-8")
-        target_identity.prepare_inputs_snapshot(tmp_path, DEFAULT, (str(other),))
 
 
-class TestRefuseCustomDocumentWithoutPrinciples:
-    DEFAULT_PATH = REPO_ROOT / "constitution" / "constitution_claude.md"
+class TestDocumentsIn:
+    def test_classifies_every_shipped_set(self):
+        for set_dir in sorted(d for d in CONSTITUTIONS.iterdir() if d.is_dir()):
+            found = constitution_loader.documents_in(set_dir)
+            assert found["principles"].endswith(".csv")
+            assert found["failure_modes"].startswith("failure_modes")
+            assert found["document"].startswith(("constitution", "charter")), set_dir
 
-    def test_nothing_configured_passes(self):
-        constitution_loader.refuse_custom_document_without_principles(
-            None, None, self.DEFAULT_PATH, "sdf.constitution_path", "sdf.principles_path")
+    def test_a_custom_folder_classifies_by_prefix(self, tmp_path):
+        (tmp_path / "constitution_acme.md").write_text("doc", encoding="utf-8")
+        (tmp_path / "my_principles.csv").write_text("number,principle\n", encoding="utf-8")
+        (tmp_path / "failure_modes_acme.md").write_text("modes", encoding="utf-8")
+        assert constitution_loader.documents_in(tmp_path) == {
+            "document": "constitution_acme.md",
+            "principles": "my_principles.csv",
+            "failure_modes": "failure_modes_acme.md",
+        }
 
-    def test_the_default_document_passes_without_principles(self):
-        constitution_loader.refuse_custom_document_without_principles(
-            str(self.DEFAULT_PATH), None, self.DEFAULT_PATH,
-            "sdf.constitution_path", "sdf.principles_path")
+    def test_a_folder_missing_a_kind_is_refused_naming_it(self, tmp_path):
+        (tmp_path / "charter_acme.md").write_text("doc", encoding="utf-8")
+        (tmp_path / "failure_modes.md").write_text("modes", encoding="utf-8")
+        with pytest.raises(SystemExit, match="exactly one .csv"):
+            constitution_loader.documents_in(tmp_path)
 
-    def test_a_custom_document_with_principles_passes(self, tmp_path):
-        constitution_loader.refuse_custom_document_without_principles(
-            str(tmp_path / "spec.md"), "constitution/my_principles.csv", self.DEFAULT_PATH,
-            "sdf.constitution_path", "sdf.principles_path")
-
-    def test_a_custom_document_without_principles_refuses_naming_the_distiller(self, tmp_path):
-        with pytest.raises(SystemExit, match="distill_principles"):
-            constitution_loader.refuse_custom_document_without_principles(
-                str(tmp_path / "spec.md"), None, self.DEFAULT_PATH,
-                "sdf.constitution_path", "sdf.principles_path")
+    def test_two_documents_are_refused(self, tmp_path):
+        for name in ("charter_a.md", "charter_b.md", "p.csv", "failure_modes.md"):
+            (tmp_path / name).write_text("x", encoding="utf-8")
+        with pytest.raises(SystemExit, match="exactly one"):
+            constitution_loader.documents_in(tmp_path)
 
 
-class TestDocumentSource:
-    def test_unset_keeps_the_default_filename(self, tmp_path):
-        assert constitution_loader.document_source(tmp_path, None, "x.md") == (tmp_path, "x.md")
-        assert constitution_loader.document_source(None, None, "x.md") == (None, "x.md")
+class TestResolveDocument:
+    def test_no_snapshot_keeps_the_default_filename(self):
+        assert constitution_loader.resolve_document(None, "x.md", "document") == (None, "x.md")
 
-    def test_a_snapshot_copy_wins_over_the_configured_path(self, tmp_path):
-        (tmp_path / "spec.md").write_text("snapshot", encoding="utf-8")
-        base, name = constitution_loader.document_source(tmp_path, "/elsewhere/spec.md", "x.md")
-        assert (base, name) == (tmp_path, "spec.md")
+    def test_the_expected_filename_in_the_snapshot_wins(self, tmp_path):
+        (tmp_path / "constitution_claude.md").write_text("snap", encoding="utf-8")
+        (tmp_path / "other.csv").write_text("x", encoding="utf-8")
+        assert constitution_loader.resolve_document(
+            tmp_path, "constitution_claude.md", "document") == (tmp_path, "constitution_claude.md")
 
-    def test_outside_a_snapshot_the_configured_path_is_used(self):
-        base, name = constitution_loader.document_source(None, "/elsewhere/spec.md", "x.md")
-        assert (Path(base), name) == (Path("/elsewhere"), "spec.md")
+    def test_a_custom_set_snapshot_resolves_by_kind(self, tmp_path):
+        (tmp_path / "constitution_acme.md").write_text("doc", encoding="utf-8")
+        (tmp_path / "acme_principles.csv").write_text("number\n", encoding="utf-8")
+        (tmp_path / "failure_modes_acme.md").write_text("modes", encoding="utf-8")
+        base, name = constitution_loader.resolve_document(
+            tmp_path, "constitution_claude.md", "document")
+        assert (base, name) == (tmp_path, "constitution_acme.md")
+
+    def test_an_unclassifiable_snapshot_falls_back_to_the_default_name(self, tmp_path):
+        (tmp_path / "notes.txt").write_text("x", encoding="utf-8")
+        assert constitution_loader.resolve_document(
+            tmp_path, "constitution_claude.md", "document") == (tmp_path, "constitution_claude.md")
+
+
+class TestSharedCopiesStayInSync:
+    def test_same_named_files_across_sets_are_identical(self):
+        """A file two sets share is duplicated (self-contained folders); the
+        copies must not drift."""
+        by_name = {}
+        for path in sorted(CONSTITUTIONS.glob("*/*")):
+            by_name.setdefault(path.name, []).append(path)
+        shared = {name: paths for name, paths in by_name.items() if len(paths) > 1}
+        assert shared, "expected at least one duplicated shared file"
+        for name, paths in shared.items():
+            contents = {p.read_bytes() for p in paths}
+            assert len(contents) == 1, f"{name} differs between {[str(p) for p in paths]}"
 
 
 class TestCharterRendering:
@@ -189,6 +194,31 @@ class TestStep3UsesTheConfiguredIdentity:
         assert "The charter calls the assistant Gemma" in system
         assert "{model_name}" not in system
 
+    def test_a_custom_charter_set_snapshot_feeds_the_rewrite(
+            self, tiny_config, prompts_dad, tmp_path, stub_claude):
+        """A run snapshotted from a dad.charter_dir folder carries freely-named
+        files; step 3 finds them by kind."""
+        from dad_pipeline import step3_rewrite
+        inputs = tmp_path / "run" / "inputs"
+        shutil.copytree(prompts_dad, inputs / "prompts")
+        (inputs / "constitution").mkdir(parents=True)
+        (inputs / "constitution" / "charter_acme.md").write_text("ACME charter.", encoding="utf-8")
+        (inputs / "constitution" / "acme_principles.csv").write_text(
+            "number,principle,application,charter_excerpts\n"
+            "1,ACME-PRINCIPLE,apply it,ACME quote\n", encoding="utf-8")
+        (inputs / "constitution" / "failure_modes_acme.md").write_text(
+            "ACME failure modes.", encoding="utf-8")
+        calls = stub_claude(["Rewritten careful answer."])
+        step3_rewrite.run(tiny_config, inputs / "prompts", tmp_path / "step3",
+                          tmp_path / "final", [{
+            "response_id": "resp-1", "response_gid": "R-0001", "prompt_id": "AW-0001",
+            "sample_index": 0, "user_message": "User dilemma.", "assistant_response": "Draft.",
+            "annotation": {},
+        }])
+        system = calls[0]["system_prompt"]
+        assert "ACME-PRINCIPLE" in system
+        assert "ACME failure modes." in system
+
 
 class TestSdfRepoPromptsCarryNoUnrenderedTokens:
     def test_variable_values_render_with_the_default_identity(self, prompts_sdf):
@@ -202,5 +232,5 @@ class TestSdfRepoPromptsCarryNoUnrenderedTokens:
     def test_the_charters_and_their_csvs_carry_the_token_verbatim_in_both(self):
         """The CSV excerpts must stay verbatim quotes of the charter, token and
         all, so rendering both with one name keeps them verbatim."""
-        charter = (REPO_ROOT / "constitution" / "charter_animal.md").read_text(encoding="utf-8")
+        charter = (CONSTITUTIONS / "charter_animal" / "charter_animal.md").read_text(encoding="utf-8")
         assert "{model_name}" in charter and "Gemma" not in charter

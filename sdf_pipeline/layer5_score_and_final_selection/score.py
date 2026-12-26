@@ -30,7 +30,7 @@ SCORES = StageFile(SCORE, "scores.jsonl", "doc_id")
 @dataclass(frozen=True)
 class ScoreInputs:
     """What every score request is built from, loaded once per run."""
-    constitution_claude: str
+    constitution: str
     template_path: Path
     render_variable_lines: Callable
     identity: target_identity.TargetIdentity
@@ -40,12 +40,11 @@ class ScoreInputs:
 def _inputs(run: Run) -> ScoreInputs:
     template_path = utils.sdf_template_path(run.prompts_directory, 4)
     identity = target_identity.resolve(run.config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
-    constitution_base, constitution_file = constitution_loader.document_source(
+    constitution_base, constitution_file = constitution_loader.resolve_document(
         utils.resolve_constitution_dir(run.prompts_directory),
-        (run.config.get("sdf") or {}).get("constitution_path"),
-        constitution_loader.CONSTITUTION_FILENAME)
+        constitution_loader.CONSTITUTION_FILENAME, "document")
     return ScoreInputs(
-        constitution_claude=constitution_loader.load_constitution(constitution_base, constitution_file),
+        constitution=constitution_loader.load_constitution(constitution_base, constitution_file),
         template_path=template_path,
         render_variable_lines=cp.render_variable_lines_for_template(
             template_path.read_text(encoding="utf-8"), run.prompts_directory, run.config),
@@ -57,7 +56,9 @@ def build_request(documents: list, run: Run) -> ModelRequest:
     inputs = _inputs(run)
     system, user = cp.split_sections(utils.load_prompt(
         inputs.template_path,
-        constitution_claude=inputs.constitution_claude,
+        constitution=inputs.constitution,
+        # legacy placeholder name, for resuming a run snapshotted before the rename
+        constitution_claude=inputs.constitution,
         document_description=rewrite["description"],
         variable_lines=inputs.render_variable_lines({"prompt_id": rewrite["doc_id"], "variables": rewrite["variables"]}),
         improved_document=rewrite["content"],

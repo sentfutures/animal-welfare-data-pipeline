@@ -178,7 +178,7 @@ class TestHumanProfile:
     def test_every_charter_excerpt_is_quoted_verbatim(self, profile):
         """The principles quote their charter; a quote that drifts from the
         charter's own words would put words in its mouth."""
-        charter = " ".join((constitution_loader._CONSTITUTION_DIR / profile.CHARTER_FILENAME)
+        charter = " ".join(constitution_loader._live_path(profile.CHARTER_FILENAME)
                            .read_text(encoding="utf-8").split())
         rows = constitution_loader.load_principles(filename=profile.PRINCIPLES_FILENAME)
         assert rows
@@ -279,7 +279,7 @@ class TestGeneralProfile:
         rows = constitution_loader.load_principles(filename=general.PRINCIPLES_FILENAME)
         block = constitution_loader.format_principles(rows)
         assert rows and all(r["principle"] in block and r["application"] in block for r in rows)
-        assert (constitution_loader._CONSTITUTION_DIR / general.FAILURE_MODES_FILENAME).exists()
+        assert constitution_loader._live_path(general.FAILURE_MODES_FILENAME).exists()
 
     def test_step_templates_take_the_animal_placeholders(self):
         import re

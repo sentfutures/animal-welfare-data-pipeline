@@ -129,7 +129,8 @@ def seed_run_from_chosen_step(
 
     # The snapshot the new run will run with.
     if use_current_prompts:
-        snapshot_sources = {"prompts": repository_root / "prompts" / profiles.current().PROMPTS_SUBDIR, "constitution": repository_root / "constitution"}
+        snapshot_sources = {"prompts": repository_root / "prompts" / profiles.current().PROMPTS_SUBDIR,
+                            "constitution": repository_root / "constitutions" / profiles.current().DOCUMENTS_SUBDIR}
     else:
         snapshot_sources = {"prompts": source_run / "inputs" / "prompts", "constitution": source_run / "inputs" / "constitution"}
         for name, folder in snapshot_sources.items():

@@ -4,7 +4,7 @@ You are scoring a synthetic pretraining document for inclusion in a training cor
 
 <constitution>
 
-{constitution_claude}
+{constitution}
 
 </constitution>
 

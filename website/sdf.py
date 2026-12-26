@@ -156,14 +156,14 @@ def load_inputs(run_dir):
 def read_principles():
     """The distilled constitution principles, from the repo this page is built in.
 
-    ``[(number, principle)]`` from ``constitution/constitution_principles.csv`` — the
+    ``[(number, principle)]`` from ``constitutions/claude/constitution_principles.csv`` — the
     same file the pipeline's prompts render, so the list is exactly what the pinned
     run's audit judged against as of build time. Missing file → None, and the page
     just links to the repo instead of listing them.
     """
     import csv
     from pathlib import Path
-    path = Path(__file__).resolve().parent.parent / "constitution" / "constitution_principles.csv"
+    path = Path(__file__).resolve().parent.parent / "constitutions" / "claude" / "constitution_principles.csv"
     try:
         with open(path, newline="", encoding="utf-8") as fh:
             rows = [(r.get("number", "?"), r.get("principle", "")) for r in csv.DictReader(fh)]
@@ -1064,8 +1064,8 @@ def _principle_figure(audit, principles=None, repo_href=""):
     starved = pc.get("starved") or []
     src = ((" Hover a bar for the principle." if gloss else "")
            + f" The principles are maintained in the repository: "
-           f"[constitution/constitution_principles.csv]({repo_href}/blob/main/"
-           "constitution/constitution_principles.csv)." if repo_href else "")
+           f"[constitutions/claude/constitution_principles.csv]({repo_href}/blob/main/"
+           "constitutions/claude/constitution_principles.csv)." if repo_href else "")
     out = R.figure(
         title="Which constitution principles the dataset exercises",
         note_=f"A judge read a sample of documents and named the distilled principles each "

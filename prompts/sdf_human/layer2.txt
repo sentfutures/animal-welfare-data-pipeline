@@ -8,7 +8,7 @@ Now, you are going to generate one of these documents matching the spec shared b
 
 <constitution_claude>
 
-{constitution_claude}
+{constitution}
 
 </constitution_claude>
 
@@ -16,7 +16,7 @@ Here is a selection of key excerpts from the constitution that are particularly 
 
 <constitution_principles>
 
-{constitution_principles}
+{distilled_principles}
 
 </constitution_principles>
 
