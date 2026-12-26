@@ -117,6 +117,7 @@ def run(
             if run_records_value_ids(output_dir):
                 dealt_hands = [{**hand, "variable_value_ids": ids_by_hand[hand["prompt_id"]]} for hand in dealt_hands]
             hands = dealt_hands
+        document_subtypes, _ = cp.document_subtypes_from_config(prompts_dir, config, value_ids)
         prompts = list(cp.compose_records(
             template, values, weights, preamble,
             n_prompts=sdf["n_prompts"],
@@ -125,6 +126,7 @@ def run(
             deal_rules=deal_rules,
             hands=hands,
             value_ids=value_ids,
+            document_subtypes=document_subtypes,
         ))
         if hands is None and run_records_value_ids(output_dir):   # full matrix: no deal, but each hand's ids
             ids_by_hand, notes_by_hand = value_ids_of_hands(prompts, value_ids)

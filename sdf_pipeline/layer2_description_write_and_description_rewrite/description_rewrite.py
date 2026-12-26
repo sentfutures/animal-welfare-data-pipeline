@@ -232,7 +232,8 @@ def _prompts(run: Run) -> RewritePrompts:
 @loaded_once_per_run
 def _render_variable_lines(run: Run):
     return cp.make_variable_line_renderer(
-        run.prompts_directory, run.config["sdf"].get("entity_pool_seed", cp.DEFAULT_ENTITY_SEED))
+        run.prompts_directory, run.config["sdf"].get("entity_pool_seed", cp.DEFAULT_ENTITY_SEED),
+        config=run.config)
 
 
 def build_request(documents: list, run: Run) -> ModelRequest:

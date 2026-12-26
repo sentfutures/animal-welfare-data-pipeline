@@ -194,6 +194,65 @@ def species_example_for(
     return picks[0] if picks else profile.CATEGORY_EXAMPLE_FALLBACK
 
 
+SUBTYPE_HEADER_RE = re.compile(r"\[([^\[\]\s]+)\]")
+
+
+def load_document_subtypes(path: Path, value_ids: dict[str, dict[str, str]]) -> dict[str, list[str]]:
+    """{document_type value id: subtype phrases} from a pool file of ``[id]`` headers,
+    one subtype phrase per line under each; blank lines and ``#`` comments ignored.
+    A parent type without an entry simply gets no subtype."""
+    known = set(value_ids.get("document_type", {}))
+    pool: dict[str, list[str]] = {}
+    current: str | None = None
+    for number, raw in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+        line = raw.strip()
+        if not line or line.startswith("#"):
+            continue
+        header = SUBTYPE_HEADER_RE.fullmatch(line)
+        if header:
+            current = header.group(1)
+            assert current in known, (
+                f"{path.name} line {number}: [{current}] is not a document_type value id in variables.txt")
+            pool.setdefault(current, [])
+        else:
+            assert current is not None, (
+                f"{path.name} line {number}: subtype phrase before any [document_type_id] header")
+            pool[current].append(line)
+    return pool
+
+
+def document_type_ids_by_text(value_ids: dict[str, dict[str, str]]) -> dict[str, str]:
+    """{value text: value ID} for the document_type variable."""
+    return {text: value_id for value_id, text in value_ids.get("document_type", {}).items()}
+
+
+def document_type_with_subtype(
+    assignment: dict[str, str], prompt_id: str,
+    subtypes: dict[str, list[str]] | None, type_ids: dict[str, str], seed: int,
+) -> dict[str, str]:
+    """a ``{"document_type": "<text>, specifically <subtype>"}`` format override for a hand
+    whose dealt type has pool entries, else ``{}``. Deterministic per (seed, prompt id), so
+    every stage and --resume re-render the same subtype."""
+    if not subtypes:
+        return {}
+    text = assignment.get("document_type", "")
+    picks = entity_pools.sample_for(
+        subtypes.get(type_ids.get(text, ""), []), 1, f"subtype:{prompt_id}", seed)
+    return {"document_type": f"{text}, specifically {picks[0]}"} if picks else {}
+
+
+def document_subtypes_from_config(
+    prompts_dir: Path, config: dict | None, value_ids: dict[str, dict[str, str]],
+) -> tuple[dict[str, list[str]] | None, int]:
+    """the (subtype pool, draw seed) named by the optional ``sdf.document_subtypes_file``
+    key (resolved against the prompts dir, like variables.txt), or ``(None, 0)``."""
+    sdf = (config or {}).get("sdf") or {}
+    file_name = sdf.get("document_subtypes_file")
+    if not file_name:
+        return None, 0
+    return load_document_subtypes(Path(prompts_dir) / file_name, value_ids), sdf.get("seed", 0)
+
+
 def hand_axes(template: str, values: dict[str, list[str]]) -> list[str]:
     """The matrix axes in dealing order: the plan template's, then downstream-only ones. Raises on a placeholder with no values."""
     plan_axes = matrix_axes(template)
@@ -246,6 +305,10 @@ def render_variable_lines(
     deal_rules: list[deal_constraints.DealRule] | None = None,
     entity_seed: int = DEFAULT_ENTITY_SEED,
     category_ids: dict[str, str] | None = None,
+    *,
+    document_subtypes: dict[str, list[str]] | None = None,
+    document_type_ids: dict[str, str] | None = None,
+    subtype_seed: int = 0,
 ) -> str:
     """The planning prompt's variable lines for one hand, as the planner sees them, with the deal rules' rendering rules applied.
     ``template`` defaults to the repo's layer1.txt (pass a run's snapshot to match that run)."""
@@ -258,21 +321,28 @@ def render_variable_lines(
     # From the first variable line to the last, blank lines between them included,
     # so the span is a verbatim stretch of the planner's prompt.
     return "\n".join(lines[holding[0]:holding[-1] + 1]).format(
-        **assignment,
+        **{**assignment, **document_type_with_subtype(
+            assignment, record["prompt_id"], document_subtypes, document_type_ids or {}, subtype_seed)},
         sentient_example=species_example_for(
             assignment, record["prompt_id"], entity_seed, category_ids),
     )
 
 
-def make_variable_line_renderer(prompts_dir: Path, entity_seed: int = DEFAULT_ENTITY_SEED):
+def make_variable_line_renderer(
+    prompts_dir: Path, entity_seed: int = DEFAULT_ENTITY_SEED, *, config: dict | None = None
+):
     """A one-argument ``record -> variable lines`` function bound to a prompts
-    directory (a run's snapshot): its layer1.txt and deal_constraints.txt."""
+    directory (a run's snapshot): its layer1.txt and deal_constraints.txt.
+    ``config`` turns on the optional ``sdf.document_subtypes_file`` pool."""
     template = (Path(prompts_dir) / DEFAULT_TEMPLATE.name).read_text(encoding="utf-8")
     _, _, value_ids = load_variables(Path(prompts_dir) / DEFAULT_VARIABLES.name)
     deal_rules = load_deal_rules(Path(prompts_dir) / DEAL_CONSTRAINTS_FILENAME, value_ids)
     category_ids = sentient_category_ids_by_text(value_ids)
+    subtypes, subtype_seed = document_subtypes_from_config(Path(prompts_dir), config, value_ids)
+    type_ids = document_type_ids_by_text(value_ids)
     return lambda record: render_variable_lines(
-        record, template, deal_rules, entity_seed, category_ids)
+        record, template, deal_rules, entity_seed, category_ids,
+        document_subtypes=subtypes, document_type_ids=type_ids, subtype_seed=subtype_seed)
 
 
 def render_variable_lines_for_template(template_text: str, prompts_dir: Path, config: dict):
@@ -280,7 +350,7 @@ def render_variable_lines_for_template(template_text: str, prompts_dir: Path, co
     if "{variable_lines}" not in template_text:
         return lambda record: ""
     return make_variable_line_renderer(
-        prompts_dir, config["sdf"].get("entity_pool_seed", DEFAULT_ENTITY_SEED))
+        prompts_dir, config["sdf"].get("entity_pool_seed", DEFAULT_ENTITY_SEED), config=config)
 
 
 def compose_records(
@@ -294,10 +364,16 @@ def compose_records(
     deal_rules: list[deal_constraints.DealRule] | None = None,
     hands: list[dict] | None = None,
     value_ids: dict[str, dict[str, str]] | None = None,
+    *,
+    document_subtypes: dict[str, list[str]] | None = None,
 ):
     """Yield ``{"prompt_id", "variables", "system", "prompt"}`` for the whole matrix or a deck sample of ``n_prompts``.
-    ``hands`` renders exactly those hands under their ids instead of dealing; ``deal_rules``: ``shared/deal_constraints.py``."""
+    ``hands`` renders exactly those hands under their ids instead of dealing; ``deal_rules``: ``shared/deal_constraints.py``.
+    ``document_subtypes`` (a ``load_document_subtypes`` pool) renders each hand's document_type with one subtype drawn on ``seed``."""
     deal_rules = deal_rules or []
+    if document_subtypes:
+        assert value_ids is not None, "document_subtypes requires value_ids"
+    subtype_type_ids = document_type_ids_by_text(value_ids) if value_ids is not None else {}
     placeholders = template_placeholders(template)
     # variables.txt is authoritative: the plan template's axes come first (template order), then any downstream-only axis (still dealt and recorded in ``variables``, ignored by str.format here).
     # A variable no stage consumes is caught by the template/variables contract test, not here.
@@ -383,7 +459,9 @@ def compose_records(
     for hand in hand_list:
         prompt_id, assignment = hand["prompt_id"], hand["variables"]
         rendered = template_for(assignment).format(
-            **assignment, **injected,
+            **{**assignment, **document_type_with_subtype(
+                assignment, prompt_id, document_subtypes, subtype_type_ids, seed)},
+            **injected,
             **entity_slots(assignment, prompt_id),
             **species_slot(assignment, prompt_id),
         )
