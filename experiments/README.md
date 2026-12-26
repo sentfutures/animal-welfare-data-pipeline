@@ -31,6 +31,7 @@ directory is the schema reference for every knob an arm can set.
 | voices _(report not yet written)_ | Does intervening on author voice at the revision stage raise corpus diversity? | No Vendi gain either way, but the comparative axes raise structural spread +8.4% where sampled dispositions move it −1.1% | Axes shipped; dispositions parked |
 | [`dispositions/`](dispositions/README.md) | Can the rewriter reason from an author's temperament to prose itself? | Lands hard on some documents, does nothing at all on others; flat in aggregate | Not shipped; kept for reference |
 | [`split/`](split/report.md) | Does running layer 3's critique and rewrite as two calls change the corpus? | Outputs flat on every measure; the critique doubles (495 → 1,124 words) and the rewriter changes 21.6% of the document against 12.6% | Shipped on, for the critique quality; see report |
+| [`subtypes/`](subtypes/report.md) | Do 1,000 dealt document subtypes (50 per fixed type) raise corpus diversity? | Content Vendi flat (+2.1%, inside noise) but descriptions +7.5% and structural spread +16.5%; pass rate up | Not shipped yet; replicate at n≥100 on the api backend (ran on claude_code — key was down); see report |
 
 The voices run is `outputs/sdf/experiments/exp1`. It predates the
 structural-spread column, so the figures quoted for it were computed from its

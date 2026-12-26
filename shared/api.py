@@ -55,6 +55,8 @@ _PRICING = {
     "claude-fable-5": (10.00, 50.00),
     "claude-haiku-4-5": (1.00, 5.00),
     "claude-haiku-4-5-20251001": (1.00, 5.00),
+    # haiku 5.5 prices rise to (0.50, 2.50) past 100K input tokens per request
+    "claude-haiku-5-5": (0.10, 0.50),
 }
 # Cache-read price as a fraction of the input price. Default 0.10; models that
 # differ are listed here (Opus 5.5 bills cache reads at $0.20/M = 0.05x of $4).
@@ -388,7 +390,7 @@ def _hidden_thinking_effort(model: str) -> str | None:
 _NO_SAMPLING_PREFIXES = (
     "claude-fable", "claude-mythos",
     "claude-opus-4-8", "claude-opus-4-7", "claude-opus-5",
-    "claude-sonnet-5",
+    "claude-sonnet-5", "claude-haiku-5",
 )
 
 

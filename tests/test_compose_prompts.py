@@ -627,3 +627,110 @@ def test_render_variable_lines_apply_the_reword_rules_so_later_stages_see_the_pl
     renderer = cp.make_variable_line_renderer(REPO_ROOT / "prompts" / "sdf")
     no_scenario = {**base, "resolution": value_ids["resolution"]["general_discussion_no_scenario"]}
     assert "The AI the discussion is about is" in renderer({"prompt_id": "matrix_000000", "variables": no_scenario})
+
+
+# --- document subtypes (optional sdf.document_subtypes_file) ---
+
+SUBTYPES_TEMPLATE = (
+    "Write a document.\n"
+    "Type: the document is {document_type}.\n"
+    "Culture: the document is set in {culture}.\n"
+)
+SUBTYPES_VARIABLES = (
+    "{document_type}\n"
+    "    0.5 :: [blog_post] a blog post\n"
+    "    0.5 :: [news_article] a news article\n"
+    "{culture}\n"
+    "    1.0 :: [culture_us] the United States, written in English\n"
+)
+BLOG_SUBTYPES = [
+    "a cooking blog post", "a travel blog post", "a personal finance blog post",
+]
+
+
+def _subtypes_prompts_dir(tmp_path, pool_text=None):
+    write(tmp_path / "variables.txt", SUBTYPES_VARIABLES)
+    write(tmp_path / "layer1.txt", SUBTYPES_TEMPLATE)
+    if pool_text is not None:
+        write(tmp_path / "document_subtypes.txt", pool_text)
+    return tmp_path
+
+
+def test_document_subtypes_parser_ignores_comments_and_blank_lines(tmp_path):
+    _, _, value_ids = cp.load_variables(write(tmp_path / "variables.txt", SUBTYPES_VARIABLES))
+    pool_file = write(tmp_path / "document_subtypes.txt", (
+        "# header comment\n\n"
+        "[blog_post]\n"
+        "  a cooking blog post\n"
+        "# inner comment\n"
+        "a travel blog post\n\n"
+    ))
+    pool = cp.load_document_subtypes(pool_file, value_ids)
+    assert pool == {"blog_post": ["a cooking blog post", "a travel blog post"]}
+
+
+def test_document_subtypes_parser_rejects_unknown_parent_id(tmp_path):
+    _, _, value_ids = cp.load_variables(write(tmp_path / "variables.txt", SUBTYPES_VARIABLES))
+    pool_file = write(tmp_path / "document_subtypes.txt", "[not_a_type]\na subtype\n")
+    with pytest.raises(AssertionError, match="not_a_type"):
+        cp.load_document_subtypes(pool_file, value_ids)
+
+
+def test_rendering_is_unchanged_without_the_document_subtypes_key(tmp_path):
+    """default-off: no sdf.document_subtypes_file key means byte-identical output,
+    even when a pool file happens to exist beside variables.txt."""
+    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    record = {"prompt_id": "matrix_000000",
+              "variables": {"document_type": "a blog post",
+                            "culture": "the United States, written in English"}}
+    plain = cp.render_variable_lines(record, SUBTYPES_TEMPLATE)
+    assert cp.make_variable_line_renderer(prompts_dir, config={"sdf": {}})(record) == plain
+    assert cp.make_variable_line_renderer(prompts_dir)(record) == plain
+    values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
+    recs = list(cp.compose_records(
+        SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids))
+    again = list(cp.compose_records(
+        SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids,
+        document_subtypes=None))
+    assert [r["prompt"] for r in recs] == [r["prompt"] for r in again]
+    assert all(", specifically " not in r["prompt"] for r in recs)
+
+
+def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
+    """on: the dealt document_type renders as '<text>, specifically <subtype>' in the
+    composed description-write prompt and the variable lines, with the same pool draw
+    per (seed, prompt id) at every stage; variables keeps the plain dealt value."""
+    pool_text = "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n"
+    prompts_dir = _subtypes_prompts_dir(tmp_path, pool_text)
+    config = {"sdf": {"document_subtypes_file": "document_subtypes.txt", "seed": 3}}
+    values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
+    pool = cp.load_document_subtypes(prompts_dir / "document_subtypes.txt", value_ids)
+    recs = list(cp.compose_records(
+        SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids,
+        document_subtypes=pool))
+    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
+    blog_recs = [r for r in recs if r["variables"]["document_type"] == "a blog post"]
+    assert blog_recs
+    for r in blog_recs:
+        expected = entity_pools.sample_for(BLOG_SUBTYPES, 1, f"subtype:{r['prompt_id']}", 3)[0]
+        assert f"a blog post, specifically {expected}." in r["prompt"]
+        assert r["variables"]["document_type"] == "a blog post"  # subtype never stored
+        lines = renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]})
+        assert f"a blog post, specifically {expected}." in lines
+        assert renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]}) == lines
+    again = list(cp.compose_records(
+        SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids,
+        document_subtypes=pool))
+    assert [r["prompt"] for r in recs] == [r["prompt"] for r in again]
+
+
+def test_parent_type_without_pool_entries_renders_unchanged(tmp_path):
+    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    config = {"sdf": {"document_subtypes_file": "document_subtypes.txt", "seed": 3}}
+    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
+    record = {"prompt_id": "matrix_000001",
+              "variables": {"document_type": "a news article",
+                            "culture": "the United States, written in English"}}
+    lines = renderer(record)
+    assert "Type: the document is a news article." in lines
+    assert ", specifically " not in lines
