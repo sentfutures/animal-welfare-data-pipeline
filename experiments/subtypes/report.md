@@ -68,6 +68,43 @@ published SDF pipelines, tested here against this pipeline's matrix design:
   in "On the Diversity of Synthetic Data" (arXiv 2410.15226), where
   attribute-diversified prompts beat topic-only prompts downstream.
 
+## Benchmark against the published corpus (added 2026-12-26)
+
+Not a controlled comparison (different draft model, scale, prompt era,
+backend), but a descriptive benchmark against
+`2026-07-25_15-57_fullscale-500-opus5` (477 final docs, the corpus published
+to Hugging Face), re-embedded with `gemini-embedding-001`:
+
+| Corpus | Structural spread | Pooled Vendi ratio (n=34) | Language-centered (n=34) |
+|---|---|---|---|
+| Published 477-doc Opus corpus | 0.285 (n=393 measured) | 0.145 ± 0.006 (14 disjoint strides; max 0.162) | 0.595 ± 0.031 |
+| Control arm (Haiku) | 0.264 | 0.161 | 0.543 |
+| Subtypes arm (Haiku) | **0.308** | **0.164** | 0.536 |
+
+The subtypes arm beats the published corpus on structural spread and sits
+above every stride subsample on pooled Vendi; the control sitting below the
+published spread is a sanity check that the dev-scale setup is not inflating
+the metric. The language-centered column favours the published corpus, but
+per-language mean-centering is noisy at one-to-three docs per language and
+should not be over-read. Script: the comparison embeds the published corpus
+once (cents) and is otherwise offline.
+
+## Pool lint (added 2026-12-26)
+
+`lint_pool.py` flags subtypes likely to collide with other dealt axes or with
+the judged audits (classes mapped to the plausibility audit's venue,
+provenance, technology, setting-coherence and disclosure axes, and to the
+shoehorning audit's "staged" label). First run: 36 flags over 1,000 subtypes,
+zero in the staged-setup, disclosure-trap and real-entity classes. Six were
+real collisions and were reworded in `document_subtypes.txt` (three
+too-short marketing formats vs the length axis; an activist pamphlet under a
+Claude identity parent that stacked advocacy posture on an unexplained
+private-conversation quote; two microfilm-era formats whose period framing
+contradicts the corpus premise of present-day AI assistants). The remaining
+29 flags were reviewed and kept: long documents of short entries, first-person
+diaries (provenance-exempt), leaks that carry their own provenance route, and
+culture-bound-but-screenable formats such as zines.
+
 ## Design as run (deviations from hypotheses.md: none)
 
 - Arms: `config_control.yaml` vs `config_subtypes.yaml` — identical (seed 0,

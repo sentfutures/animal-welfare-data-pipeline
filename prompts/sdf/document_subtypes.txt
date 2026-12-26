@@ -42,7 +42,7 @@ a multilingual parallel-text encyclopedia entry presented side by side in two la
 a government-agency public-information leaflet formatted as an encyclopedia extract
 an encyclopedia entry embedded as a footnote-heavy appendix in a doctoral thesis
 a print encyclopedia yearbook update slip inserted loose into an existing volume
-a digitized microfilm scan of an out-of-print encyclopedia entry
+an encyclopedia entry from a regional-language reference work translated into the national language
 a community college library handout summarizing an encyclopedia entry for students
 an encyclopedia entry adapted into flashcards for exam preparation
 a prestige coffee-table illustrated encyclopedia entry with full-page photography
@@ -98,7 +98,7 @@ a weather-service public advisory written in news-bulletin format
 a prison or institutional internal newsletter's news-style update
 a children's news publication written for a young readership
 a podcast transcript of a spoken news-roundup segment
-a archived microfilm-era news clipping with period typesetting conventions
+a regional wire-service dispatch reprinted with light edits across several local outlets
 a diaspora community paper's news coverage aimed at expatriates
 a co-op or union newsletter's news-style report on member activities
 a mobile-first news app's condensed bullet-point story format
@@ -695,7 +695,7 @@ an email newsletter blast announcing a limited sale
 a cart-abandonment follow-up email with a discount nudge
 a influencer-style sponsored social media post with a brand mention
 a scripted unboxing video description posted under a video
-a pop-up banner ad script for a website sidebar
+a sponsored advertorial styled to read like an independent product review
 a loyalty-program rewards page describing member perks
 a wholesale distributor's product spec sheet for retail buyers
 a translated multinational product page localized for a regional market
@@ -716,8 +716,8 @@ a referral-program page explaining how customers earn rewards
 a startup's pitch-deck slide copy aimed at potential retail partners
 a packaging insert leaflet found inside a shipped box
 a warranty-registration page that also upsells accessories
-a loyalty-app push notification promoting a flash sale
-a marketplace storefront banner for a small independent seller
+a loyalty-program promotional email for a flash sale with full terms and conditions
+a marketplace storefront about-page where a small independent seller tells their story
 a trade-show giveaway flyer promising a free sample
 a reseller's dropshipping product listing copied across platforms
 a telemarketing call script read by a sales representative
@@ -977,7 +977,7 @@ a prison education program's newsletter interview excerpt
 a tabloid-style gossip column mimicking an exclusive interview
 a technical conference's recorded panel discussion transcript
 a hospital patient-education pamphlet styled as a dialogue
-a grassroots activist group's pamphlet quoting a conversation
+a trade magazine's practitioner interview feature with sidebar pull quotes
 a corporate recruiting brochure's featured employee-style q-and-a
 a late-night internet forum thread transcribing a live chat
 a translated foreign-press interview reprinted in a local outlet
