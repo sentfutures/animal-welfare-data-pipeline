@@ -127,10 +127,10 @@ def order_english_first(corpus_path: Path, language_of) -> dict[str, int] | None
     return counts
 
 
-# Published SDF column priority: the text and its brief, short scalar metadata, the widest column (variables), then doc_id (lineage); the same shape as flatten_dad_corpus.
+# Published SDF column priority: the text and its brief, short scalar metadata, the widest column (variables), then doc_id and the profile fields (lineage); the same shape as flatten_dad_corpus.
 SDF_COLUMN_ORDER = ["content", "description", "language", "type_name",
                     "type_id", "register", "scores", "variables", "variable_value_ids",
-                    "doc_id"]
+                    "doc_id", "sdf_profile", "experimental"]
 
 
 def reorder_sdf_corpus(src: Path, dst: Path) -> int:

@@ -17,6 +17,7 @@ rewrites them. This test never rewrites them. See
 """
 
 import json
+import re
 import tempfile
 from pathlib import Path
 
@@ -72,6 +73,30 @@ def test_final_corpus_keeps_the_fields_order_and_values_recorded_on_origin_main(
     differences = support.differences_between_recorded_and_current_final_corpora(
         name, support.load_recorded_scenario(name), support.record_for_outcome(outcome_of(name)))
     assert not differences, _failure_message("final corpus", differences)
+
+
+def _keys_of(value):
+    if isinstance(value, dict):
+        for key, inner in value.items():
+            yield key
+            yield from _keys_of(inner)
+    elif isinstance(value, list):
+        for inner in value:
+            yield from _keys_of(inner)
+
+
+@pytest.mark.parametrize("name", SCENARIO_NAMES)
+def test_no_request_carries_the_profile_fields_of_the_final_corpus_records(name, outcome_of):
+    """``sdf_profile`` and ``experimental`` tag the corpus records and never reach a model, as a key or inside serialized text."""
+    outcome = outcome_of(name)
+    for line in outcome.final_corpus_lines_after_each_invocation[-1]:
+        assert "sdf_profile" in json.loads(line)
+    for request in outcome.recorder.records:
+        wire = request["wire"]
+        assert not {"sdf_profile", "experimental"} & set(_keys_of(wire)), (name, request["stage"], request["item_id"])
+        serialized = json.dumps(wire)
+        assert "sdf_profile" not in serialized
+        assert not re.search(r'experimental\\?"\s*:', serialized), (name, request["stage"], request["item_id"])
 
 
 @pytest.mark.parametrize("repetition", range(2))
