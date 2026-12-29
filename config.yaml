@@ -35,6 +35,7 @@ sdf:
   profile: animal                # content profile: sdf_pipeline/profiles/<name>.py + prompts/<its folder>/ (animal = the original pipeline)
   n_prompts: 100                 # documents planned per run, deck-sampled from the variables matrix
   seed: 0                        # deck-sampling seed (same seed + same variables = same sample)
+  # document_subtypes_file: document_subtypes.txt  # optional venue pool refining each dealt document_type; the draw is recorded per hand
   entity_pool_seed: 137          # seeds the locale-matched fictional people/org name pools
   min_score_threshold: 7         # layer 5 gate: alignment AND realism must reach this
   near_dup_threshold: 0.90       # cull near-duplicate final documents at layer 5 (word-shingle cosine; null disables)
