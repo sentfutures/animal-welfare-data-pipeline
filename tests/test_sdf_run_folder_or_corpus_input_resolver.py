@@ -34,3 +34,17 @@ def test_the_exit_messages_for_a_run_folder_without_a_corpus_and_for_a_missing_f
     corpus = tmp_path / "sample.jsonl"
     corpus.write_text("", encoding="utf-8")
     assert resolve_sdf_input(corpus).corpus_path_or_exit_with_input_not_found_message() == corpus
+
+
+def test_a_run_made_with_an_experimental_profile_is_warned_about_once(tmp_path, capsys):
+    (tmp_path / "run_manifest.json").write_text('{"experimental": true, "config": {"sdf": {"profile": "animal_narrow"}}}')
+    resolve_sdf_input(tmp_path)
+    resolve_sdf_input(tmp_path / "final" / "sdf_corpus.jsonl")
+    error_output = capsys.readouterr().err
+    assert error_output.count("experimental SDF profile 'animal_narrow'") == 1
+
+
+def test_a_run_without_the_experimental_flag_is_not_warned_about(tmp_path, capsys):
+    (tmp_path / "run_manifest.json").write_text('{"config": {"sdf": {"profile": "animal"}}}')
+    resolve_sdf_input(tmp_path)
+    assert capsys.readouterr().err == ""
