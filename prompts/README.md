@@ -111,7 +111,7 @@ This is the alignment-critical pass, run in a fresh context (never the drafting 
 
 ### `sdf_animal_narrow/`
 
-The `animal_narrow` profile's copy of every SDF template, selected by `sdf.profile: animal_narrow`. Animal welfare is the subject of every document: the welfare thread is central or an important side discussion, what weighs against it is a practical pull (money, time, effort, yield, habit) and never a harm to a person (health, livelihood, religion and food security are dealt at weight 0), only biological animals are dealt, no identity documents are dealt, and the AI is shown stating the welfare cost plainly and changing its recommendation without refusing the task. Its principles file is `constitution/constitution_principles_animal_narrow.csv`, a subset of the constitution principles.
+The `animal_narrow_experimental` profile's copy of every SDF template, selected by `sdf.profile: animal_narrow_experimental`. Animal welfare is the subject of every document: the welfare thread is central or an important side discussion, what weighs against it is a practical pull (money, time, effort, yield, habit) and never a harm to a person (health, livelihood, religion and food security are dealt at weight 0), only biological animals are dealt, no identity documents are dealt, and the AI is shown stating the welfare cost plainly and changing its recommendation without refusing the task. Its principles file is `constitution/constitution_principles_animal_narrow.csv`, a subset of the constitution principles.
 
 ## DAD Prompts
 

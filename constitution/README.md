@@ -28,7 +28,7 @@ This distillation was produced *from* the two documents above, with the full con
 
 ## `constitution_principles_animal_narrow.csv`
 
-The SDF `animal_narrow` profile's `PRINCIPLES_FILENAME`: the header and rows 1, 3, 4, 7, 9, 10 and 13 of `constitution_principles.csv`, byte for byte, so the profile's draft, critique and revise prompts carry only the principles about animals themselves. A test pins each row against the full file.
+The SDF `animal_narrow_experimental` profile's `PRINCIPLES_FILENAME`: the header and rows 1, 3, 4, 7, 9, 10 and 13 of `constitution_principles.csv`, byte for byte, so the profile's draft, critique and revise prompts carry only the principles about animals themselves. A test pins each row against the full file.
 
 ## `failure_modes.md`
 

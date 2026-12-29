@@ -164,7 +164,7 @@ def test_cot_templates_are_mirrored_byte_identically_across_profiles(name):
             f"prompts/{subdir}/cot/{name} has drifted from prompts/dad/cot/{name}")
 
 
-# The human-welfare and animal_narrow SDF profiles (prompts/sdf_human/,
+# The human-welfare and animal_narrow_experimental SDF profiles (prompts/sdf_human/,
 # prompts/sdf_animal_narrow/) carry every SDF template with the same
 # placeholders — so each renders with the same kwargs.
 TEMPLATE_KWARGS += [

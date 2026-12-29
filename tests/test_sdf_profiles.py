@@ -239,7 +239,7 @@ class TestHumanSdfProfile:
 
 
 class TestAnimalNarrowSdfProfile:
-    """The animal_narrow profile deals only animal subjects against practical
+    """The animal_narrow_experimental profile deals only animal subjects against practical
     pulls; these pin the weights and the principles subset."""
 
     PRINCIPLE_NUMBERS = ("1", "3", "4", "7", "9", "10", "13")
@@ -266,7 +266,7 @@ class TestAnimalNarrowSdfProfile:
         return cp.load_variables(profiles.prompts_dir(animal_narrow) / "variables.txt")
 
     def test_registered_and_points_at_its_own_locations(self):
-        assert profiles.get("animal_narrow") is animal_narrow
+        assert profiles.get("animal_narrow_experimental") is animal_narrow
         assert profiles.prompts_dir(animal_narrow).name == "sdf_animal_narrow"
         assert animal_narrow.OUTPUT_SUBDIR == "sdf_animal_narrow"
         assert animal_narrow.PRINCIPLES_FILENAME == "constitution_principles_animal_narrow.csv"
@@ -319,11 +319,11 @@ class TestAnimalNarrowSdfProfile:
 
 
 class TestExperimentalProfileGuard:
-    CONFIRMED_LINE = "experimental_profile_confirmed: animal_narrow"
+    CONFIRMED_LINE = "experimental_profile_confirmed: animal_narrow_experimental"
 
-    @pytest.mark.parametrize("confirmation", [None, True, "animal", "human", "Animal_Narrow"])
+    @pytest.mark.parametrize("confirmation", [None, True, "animal", "human", "animal_narrow", "Animal_Narrow_Experimental"])
     def test_animal_narrow_without_its_name_as_confirmation_is_refused(self, confirmation):
-        sdf_section = {"profile": "animal_narrow"}
+        sdf_section = {"profile": "animal_narrow_experimental"}
         if confirmation is not None:
             sdf_section["experimental_profile_confirmed"] = confirmation
         with pytest.raises(SystemExit, match=self.CONFIRMED_LINE):
@@ -331,12 +331,12 @@ class TestExperimentalProfileGuard:
 
     def test_animal_narrow_with_its_name_proceeds(self):
         profiles.refuse_unconfirmed_experimental_profile(
-            animal_narrow, {"sdf": {"experimental_profile_confirmed": "animal_narrow"}})
+            animal_narrow, {"sdf": {"experimental_profile_confirmed": "animal_narrow_experimental"}})
 
     def test_a_resumed_runs_manifest_confirmation_is_enough(self):
         profiles.refuse_unconfirmed_experimental_profile(
-            animal_narrow, {"sdf": {"profile": "animal_narrow"}},
-            {"sdf": {"experimental_profile_confirmed": "animal_narrow"}})
+            animal_narrow, {"sdf": {"profile": "animal_narrow_experimental"}},
+            {"sdf": {"experimental_profile_confirmed": "animal_narrow_experimental"}})
 
     def test_animal_and_human_never_need_confirmation(self):
         for profile in (animal, human):
@@ -345,7 +345,7 @@ class TestExperimentalProfileGuard:
 
     def test_the_run_stops_before_creating_anything_when_unconfirmed(self, tmp_path, monkeypatch):
         config_path = tmp_path / "config.yaml"
-        config_path.write_text("sdf:\n  profile: animal_narrow\n  experimental_profile_confirmed: true\n")
+        config_path.write_text("sdf:\n  profile: animal_narrow_experimental\n  experimental_profile_confirmed: true\n")
         monkeypatch.setattr("sys.argv", ["run.py", "--config", str(config_path)])
         monkeypatch.setenv("PIPELINE_OUTPUT_ROOT", str(tmp_path / "outputs"))
         monkeypatch.setattr(profiles, "_current", None)
