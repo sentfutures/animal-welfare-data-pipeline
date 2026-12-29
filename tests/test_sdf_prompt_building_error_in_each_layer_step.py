@@ -94,8 +94,9 @@ def test_the_final_corpus_record_has_one_definition_with_its_field_order_and_the
     from sdf_pipeline.layer5_score_and_final_selection.run_layer import final_corpus_record
     variables = {"document_type": "memo", "culture": "French", "tone": "dry"}
     record = final_corpus_record("matrix_000000", variables, "Spec.", "Consider.", "Text.", {"alignment": 5})
-    assert list(record) == ["doc_id", "type_id", "type_name", "language", "register", "variables", "description",
+    assert list(record) == ["doc_id", "sdf_profile", "type_id", "type_name", "language", "register", "variables", "description",
                             "considerations_spec", "content", "scores"]
     assert (record["type_id"], record["type_name"], record["register"], record["considerations_spec"]) == (
         "memo", "memo", "dry", "Consider.")
+    assert record["sdf_profile"] == "animal" and "experimental" not in record
     assert "considerations_spec" not in final_corpus_record("m", variables, "Spec.", None, "Text.", {})

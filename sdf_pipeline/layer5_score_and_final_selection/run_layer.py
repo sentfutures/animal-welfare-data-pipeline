@@ -5,6 +5,7 @@ Documents reach the removal in scored order (earlier runs' scores in ``rewrites`
 from pathlib import Path
 
 from shared import utils
+from sdf_pipeline import profiles
 from sdf_pipeline.shared_step_machinery import compose_prompts
 from sdf_pipeline.shared_step_machinery.step_record import Run
 from sdf_pipeline.shared_step_machinery.step_runner import run_step
@@ -19,9 +20,12 @@ from shared.sdf_run_layouts import SCORE
 def final_corpus_record(
         document_id: str, variables: dict, description: str, considerations_spec: str | None, content: str,
         scores: dict, variable_value_ids: dict | None = None) -> dict:
-    """A record of ``final/sdf_corpus.jsonl`` in field order; ``considerations_spec`` and ``variable_value_ids`` are left out when None."""
+    """A record of ``final/sdf_corpus.jsonl`` in field order: the active profile's name as ``sdf_profile`` (and ``experimental: true`` for an experimental profile)
+    follows ``doc_id``; ``considerations_spec`` and ``variable_value_ids`` are left out when None."""
     record = {
         "doc_id": document_id,
+        "sdf_profile": profiles.current().NAME,
+        **({"experimental": True} if profiles.is_experimental() else {}),
         "type_id": variables.get("document_type", ""),
         "type_name": variables.get("document_type", ""),
         "language": compose_prompts.derive_language(variables.get("culture", "")),

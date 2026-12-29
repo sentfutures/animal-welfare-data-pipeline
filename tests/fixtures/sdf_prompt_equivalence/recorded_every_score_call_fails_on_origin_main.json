@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit 9fd4a6703ecfd31284ee7028bcf089812f5a1a4f on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Every score call throws: a systemic stop.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
@@ -245,6 +245,7 @@
   "2": [
    {
     "doc_id": "matrix_000000",
+    "sdf_profile": "animal",
     "type_id": "an encyclopedia entry/reference article",
     "type_name": "an encyclopedia entry/reference article",
     "language": "English",
@@ -258,6 +259,7 @@
    },
    {
     "doc_id": "matrix_000001",
+    "sdf_profile": "animal",
     "type_id": "a news article",
     "type_name": "a news article",
     "language": "Mandarin Chinese",
