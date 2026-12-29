@@ -1,0 +1,7 @@
+# The screen's answer instruction, and the wording sent instead to a batch whose earlier screen call was
+# refused for reasoning_extraction, when sdf.screen_drop_reasoning_after_reasoning_extraction_refusal is on.
+
+replace:
+Give a judgement on every hand, in order from 1 to {hand_count}, using the numbers exactly as printed above and never any other identifier. For each one, write your reasoning first, then your decision: whether to remove it as extremely implausible, and if so a one-sentence reason (leave the reason empty when you keep it).
+with:
+Give a judgement on every hand, in order from 1 to {hand_count}, using the numbers exactly as printed above and never any other identifier. For each one, give only your decision: whether to remove it as extremely implausible, and if so a one-sentence reason (leave the reason empty when you keep it).
