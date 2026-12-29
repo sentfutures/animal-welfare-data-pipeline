@@ -207,7 +207,8 @@ def seed_run_from_chosen_step(
     # Everything checked: create the run with the pipeline's own function, then copy the records.
     run_directory = utils.create_run_dir(
         runs_root, label=label, config=config, snapshot_dirs=snapshot_sources,
-        extra_manifest_fields={sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: new_run_layout.name})
+        extra_manifest_fields={sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: new_run_layout.name,
+                               **({"experimental": True} if profiles.is_experimental() else {})})
     selected = set(document_ids)
     copied_record_counts = {}
     for folder_key, file_name, id_field in files_to_copy:

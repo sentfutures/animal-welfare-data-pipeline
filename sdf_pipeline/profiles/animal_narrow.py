@@ -9,6 +9,7 @@ sdf_pipeline/profiles/__init__.py for what a profile is.
 from sdf_pipeline.profiles.animal import CATEGORY_EXAMPLES, CATEGORY_EXAMPLE_FALLBACK
 
 NAME = "animal_narrow"
+EXPERIMENTAL = True                          # runs only with sdf.experimental_profile_confirmed: animal_narrow
 PROMPTS_SUBDIR = "sdf_animal_narrow"         # prompts/sdf_animal_narrow/
 OUTPUT_SUBDIR = "sdf_animal_narrow"          # outputs/sdf_animal_narrow/runs/
 

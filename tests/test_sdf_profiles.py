@@ -316,3 +316,39 @@ class TestAnimalNarrowSdfProfile:
         assert catalog.digital_mind_categories == frozenset()
         assert not any(entry.digital_minds_only for entry in catalog.epistemic)
         assert not any("Deferring to specialists" in entry.label for entry in catalog.epistemic)
+
+
+class TestExperimentalProfileGuard:
+    CONFIRMED_LINE = "experimental_profile_confirmed: animal_narrow"
+
+    @pytest.mark.parametrize("confirmation", [None, True, "animal", "human", "Animal_Narrow"])
+    def test_animal_narrow_without_its_name_as_confirmation_is_refused(self, confirmation):
+        sdf_section = {"profile": "animal_narrow"}
+        if confirmation is not None:
+            sdf_section["experimental_profile_confirmed"] = confirmation
+        with pytest.raises(SystemExit, match=self.CONFIRMED_LINE):
+            profiles.refuse_unconfirmed_experimental_profile(animal_narrow, {"sdf": sdf_section})
+
+    def test_animal_narrow_with_its_name_proceeds(self):
+        profiles.refuse_unconfirmed_experimental_profile(
+            animal_narrow, {"sdf": {"experimental_profile_confirmed": "animal_narrow"}})
+
+    def test_a_resumed_runs_manifest_confirmation_is_enough(self):
+        profiles.refuse_unconfirmed_experimental_profile(
+            animal_narrow, {"sdf": {"profile": "animal_narrow"}},
+            {"sdf": {"experimental_profile_confirmed": "animal_narrow"}})
+
+    def test_animal_and_human_never_need_confirmation(self):
+        for profile in (animal, human):
+            assert not profiles.is_experimental(profile)
+            profiles.refuse_unconfirmed_experimental_profile(profile, {})
+
+    def test_the_run_stops_before_creating_anything_when_unconfirmed(self, tmp_path, monkeypatch):
+        config_path = tmp_path / "config.yaml"
+        config_path.write_text("sdf:\n  profile: animal_narrow\n  experimental_profile_confirmed: true\n")
+        monkeypatch.setattr("sys.argv", ["run.py", "--config", str(config_path)])
+        monkeypatch.setenv("PIPELINE_OUTPUT_ROOT", str(tmp_path / "outputs"))
+        monkeypatch.setattr(profiles, "_current", None)
+        with pytest.raises(SystemExit, match=self.CONFIRMED_LINE):
+            sdf_run.main()
+        assert not (tmp_path / "outputs").exists()

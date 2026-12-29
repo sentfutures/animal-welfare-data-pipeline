@@ -38,7 +38,7 @@ Stage mechanics are in `sdf_pipeline/CLAUDE.md`; this section covers only what e
 
 | Key | Default | Description |
 |---|---|---|
-| `sdf.profile` | `animal` | Content profile: `animal` (the original pipeline) or `human` (the control arm). Picks `sdf_pipeline/profiles/<name>.py` and its prompt folder. A run keeps its profile for life. |
+| `sdf.profile` | `animal` | Content profile: `animal` (the original pipeline) `human` (the control arm) or `animal_narrow` (experimental: the run stops unless `sdf.experimental_profile_confirmed: animal_narrow` is also set). Picks `sdf_pipeline/profiles/<name>.py` and its prompt folder. A run keeps its profile for life. |
 | `sdf.n_prompts` | `100` | Documents planned per run, deck-sampled from the variables matrix. Reduce for development. |
 | `sdf.seed` | `0` | Deck-sampling seed. Same seed and same variables give the same sample. |
 | `sdf.entity_pool_seed` | `137` | Seeds the locale-matched fictional person and organisation name pools. |
