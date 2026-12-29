@@ -436,7 +436,7 @@ class TestReorderSdfCorpus:
     """Direct tests of reorder_sdf_corpus, the SDF column-order step (doc_id trails per SDF_COLUMN_ORDER); records are built directly."""
 
     FULL_RECORD = {
-        "doc_id": "matrix_000042", "sdf_profile": "animal_narrow", "experimental": True, "type_id": "policy_memo",
+        "doc_id": "matrix_000042", "sdf_profile": "animal_narrow_experimental", "experimental": True, "type_id": "policy_memo",
         "type_name": "policy_memo", "language": "English",
         "register": "clinical, dispassionate",
         "variables": {"document_type": "policy_memo",
