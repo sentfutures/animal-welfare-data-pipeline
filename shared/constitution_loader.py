@@ -18,6 +18,7 @@ that eval and the viewer.
 
 import csv
 import io
+import re
 from pathlib import Path
 
 _CONSTITUTION_DIR = Path(__file__).parent.parent / "constitution"
@@ -166,6 +167,53 @@ def format_principles(principles: list[dict]) -> str:
         charter = (p.get("charter_excerpts") or "").strip()
         if charter:
             lines.append(f'   Charter: "{charter}"')
+        lines.append("")
+    return "\n".join(lines).strip()
+
+
+_GEMMA_POSSESSIVE = re.compile(r"\bGemma's\b")
+_GEMMA_SUBJECT = re.compile(r"\bGemma\b")
+_SENTENCE_START_PRONOUN = re.compile(r"(^|[.!?]\s+)(it\b|its\b)")
+
+
+def _degemma(text: str) -> str:
+    """Rewrite the charter's third-person 'Gemma' into the third-person
+    pronoun format_principles_as_values' caller already uses for the advisor
+    ('it'/'its') — same verb agreement as 'Gemma' takes, so no conjugation
+    breaks, and no character name left to leak."""
+    text = _GEMMA_POSSESSIVE.sub("its", text)
+    text = _GEMMA_SUBJECT.sub("it", text)
+    return _SENTENCE_START_PRONOUN.sub(
+        lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], text)
+
+
+def format_principles_as_values(principles: list[dict]) -> str:
+    """Render principles for a context that must read as the advisor's own
+    held values, not an external, citable document — the post-hoc
+    deliberation teacher call (dad_pipeline/cot/posthoc.py), which found a
+    teacher model echoing format_principles' own provenance markers back as
+    citations ("principle 11", "the charter tells me"). Companion to
+    format_principles, not a mode flag on it: the two callers want opposite
+    shapes from the same rows — one explicitly numbered and labeled (step 3,
+    the viewer), one with every number, "Charter:"/"Constitution:" label, and
+    quote mark stripped, and the charter's "Gemma should..." excerpts
+    rewritten into the third person this prompt already uses for the
+    advisor, never the charter's own name for it."""
+    lines = []
+    for p in principles:
+        title = p.get("principle", "").strip()
+        if title:
+            lines.append(title)
+        application = (p.get("welfare_application") or p.get("application")
+                       or p.get("constitution_summary") or "").strip()
+        if application:
+            lines.append(f"   {application}")
+        excerpt = (p.get("charter_excerpts") or p.get("constitution_excerpts")
+                  or p.get("raw_text_from_constitution") or "").strip()
+        if excerpt:
+            # a quote mark renders the excerpt as cited document text
+            excerpt = excerpt.translate(str.maketrans("", "", '"“”'))
+            lines.append(f"   {_degemma(excerpt)}")
         lines.append("")
     return "\n".join(lines).strip()
 

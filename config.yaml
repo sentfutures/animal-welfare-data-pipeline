@@ -70,6 +70,10 @@ dad:
   baseline:
     enabled: true
     model: claude-opus-5-5
+  cot:  # standalone, run on a finished corpus
+    posthoc_model: claude-sonnet-5   # trace-writing: keep on a teacher that serves the request
+    critique_model: claude-opus-5-5  # read-only critique
+    revise_model: claude-sonnet-5    # trace-writing, same constraint as posthoc_model
   evals:
     auto: true  # paid: runs the judges and diversity evals after every full run
   dilemmas:

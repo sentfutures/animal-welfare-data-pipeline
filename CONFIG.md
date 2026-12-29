@@ -136,6 +136,16 @@ Committed defaults run Opus 5.5 at every stage except the 1c gate (Sonnet 5.5), 
 | `dad.baseline.model` | `claude-opus-5-5` | Model for the baseline: no system prompt, the shipped user message verbatim. |
 | `dad.evals.auto` | `true` | After every full run, start `evals/audit_dad.py --judges` and `evals/diversity.py` on the run folder. **Paid** (two judges plus embeddings, logged to the global cost log); diversity needs `GEMINI_API_KEY` or `OPENAI_API_KEY`. `false` leaves the evals to be run by hand. |
 
+### Reasoning traces (`dad.cot`)
+
+Standalone scripts under `dad_pipeline/cot/`, run on a finished corpus; a normal DAD run makes none of these calls. See [trace teacher models](#trace-teacher-models).
+
+| Key | Default | Description |
+|---|---|---|
+| `dad.cot.posthoc_model` | `claude-sonnet-5` | Teacher for `dad_pipeline/cot/posthoc.py`, which writes a reasoning trace for each finished example. |
+| `dad.cot.critique_model` | `claude-opus-5-5` | `dad_pipeline/cot/critique_revise.py` call 1: read-only critique of a trace. |
+| `dad.cot.revise_model` | `claude-sonnet-5` | `dad_pipeline/cot/critique_revise.py` call 2: rewrites the trace from the critique. |
+
 ### Dilemmas and responses
 
 | Key | Default | Description |
@@ -184,6 +194,10 @@ A stage model key that is unset falls back along the chain in its table row and 
 ### Refusal fallbacks
 
 `dad.scenario_refusal_fallback_model` and `dad.scope_refusal_fallback_model` work the same way. When the stage model's refusal classifier stops a call (`stop_reason: "refusal"`), the stage retries on the same model first, because a stochastic refusal usually clears. Only the final attempt switches to the fallback model. Dropping the item instead would bias the corpus away from the refused content (seen on insect-welfare scenario plans and a biosecurity-framed scope). `null` keeps the final attempt on the stage model. Scenarios written by the fallback are stamped `scenario_model_fallback`.
+
+### Trace teacher models
+
+`dad.cot.posthoc_model` and `dad.cot.revise_model` write reasoning traces, and Sonnet 5 is the one probed model that serves that request; the evidence is in `prompts/dad/cot/README.md` ("Teacher-model constraint"). Do not switch either without re-probing. `dad.cot.critique_model` only reads a trace and never writes one, so the constraint does not apply to it (probed clean on Opus 5.5, 2026-12-11).
 
 ### Considerations assignment
 
