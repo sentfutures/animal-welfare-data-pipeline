@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit b37d77605e9502afaeb884c7a3bddb19137b3ae0 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "The only screen batch throws: a systemic stop.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
@@ -343,8 +343,18 @@
     ]
    },
    "layer1_deal_variables_and_screen/screened_hands.jsonl": [
-    {"prompt_id": "matrix_000000", "variables": "dealt_hand:ccbc1fb3c6ad13f7", "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids"},
-    {"prompt_id": "matrix_000001", "variables": "dealt_hand:c2591c88997ceca5", "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids"}
+    {
+     "prompt_id": "matrix_000000",
+     "variables": "dealt_hand:ccbc1fb3c6ad13f7",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households"
+    },
+    {
+     "prompt_id": "matrix_000001",
+     "variables": "dealt_hand:c2591c88997ceca5",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled"
+    }
    ],
    "layer2_description_write_and_description_rewrite/description_rewrites.jsonl": [
     {

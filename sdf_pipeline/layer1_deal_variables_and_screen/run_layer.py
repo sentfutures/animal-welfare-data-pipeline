@@ -113,7 +113,7 @@ def _finish(output_dir: Path, sdf: dict, hands: list[dict], rounds: list[dict], 
     leftover_ids = sorted(pid for pid in rejected if pid in last_ids)
     dealt_ids = {pid for r in rounds for pid in r["prompt_ids"]}
     accepted = [
-        {"prompt_id": h["prompt_id"], "variables": h["variables"], **value_ids_field_of(h)}
+        {"prompt_id": h["prompt_id"], "variables": h["variables"], **value_ids_field_of(h), **cp.subtype_field_of(h)}
         for h in hands if h["prompt_id"] in dealt_ids and h["prompt_id"] not in rejected
     ]
     utils.save_jsonl(accepted, output_dir / SCREENED_HANDS_FILENAME)

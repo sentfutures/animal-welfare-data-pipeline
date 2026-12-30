@@ -244,6 +244,97 @@ regenerated in this PR because every request's Type line now carries a subtype;
 the resume-from-main recordings pass unregenerated, since those runs' snapshots
 hold no pool file and therefore still render plain.
 
+## Paired reading test and contradiction pass (added 2026-12-29)
+
+A small qualitative check, separate from the n=40 experiment above: five
+dealt hands (seed 0) generated twice, once with the pool and once without,
+every stage on `claude-sonnet-5` (description rewrite included), on the
+`claude_code` backend. An agent compared each pair blind (documents shown as
+X and Y in shuffled order), then unblinded. Five pairs is a reading sample,
+not a measurement.
+
+Acceptance rule used from here on: a subtype exists to add variety in how
+documents are built. It does not need to be fully realised in the document.
+It is a problem only if it contradicts another dealt card. Document length
+is not a criterion.
+
+First run (pool at 866). The reviewer told the arms apart in all five pairs
+and preferred subtypes twice, control twice, one tie. One subtype overrode a
+card: the textbook appendix entry under the encyclopedia parent turned a
+dealt passing mention into the whole document. The prompt had not replaced
+the parent (it read "an encyclopedia entry/reference article, specifically a
+reference-article appendix entry in a secondary-school textbook"); the model
+followed the subtype where the two pulled apart.
+
+Contradiction pass over the whole pool. A first read flagged 91 lines on
+four grounds: the venue's genre displacing the parent, the venue pinning the
+subject, the venue pre-committing an outcome or stance, and the venue
+contradicting the culture card. The 100 documents from the critique gate
+above were then used as evidence. They covered 22 of the flagged lines, and
+every one kept its dealt centrality and domain, because the description step
+invents a premise that fits the venue (the news obituary kept welfare as a
+side discussion, the photography-book introduction kept it central, the
+home-server configuration kept the research domain). Subject-pinning venues
+were therefore kept, as were stance and outcome framings, which shape a
+document without contradicting a card.
+
+Removed (866 -> 858), eight lines. Seven are cross-border or cross-language
+by definition, which contradicts the culture card (one country, written
+natively) in every deal with no premise that routes around it: the travel
+diary posted from abroad, the expatriate blog, the expatriates' forum, the
+international pen-pal letter, the product page localized for an export
+market, the language-learning magazine interview with vocabulary notes, and
+the interview reprinted by a regional-language portal. The eighth is the
+textbook appendix entry, removed on the single observed override; the gate's
+own example for that line had held its centrality, so it is the weakest of
+the eight. Kept as borderline: letters with one correspondent abroad, the
+two diaspora outlets, the host-family exchange, and the national-language
+journal with an English abstract, since both parties can be natives of the
+dealt country.
+
+Second run (pool at 858, same seed and config). Two of the five hands drew
+new subtypes because of the removals; three drew the same as before. The
+reviewer found no clear card contradiction attributable to a subtype and
+preferred subtypes in four pairs, control in one. Two borderline notes: an
+internal company blog subtype moved a neutral-tone hand toward a narrator
+who approves of the AI, and the encyclopedia hand over-weighted a passing
+mention in both arms, so not a subtype effect.
+
+One code fix came out of this. The file of hands that passed the screen
+copied each hand's cards but not its subtype, so later steps recomputed the
+pick instead of reading the saved one. The result was identical in practice,
+but the "recorded draw wins" behaviour described in the section above was
+not enforced at that step. The subtype is now copied through
+(`sdf_pipeline/layer1_deal_variables_and_screen/run_layer.py`).
+
+Observations to check before a larger run:
+
+- The plausibility screen rejected the same hand (Hindi news article, farmed
+  invertebrates, aquaculture, with the longform investigative subtype) in
+  the subtypes arm in both runs, and accepted it in the control in both. The
+  stated reason both times was the rendered example animal (silkworms),
+  which the prompt invites the model to swap. Twice out of two suggests the
+  subtype wording can tip the screen on a marginal hand. Both rejections
+  were overridden by generating the document in a one-document supplementary
+  run.
+- On the `claude_code` backend, calls that must return structured output
+  failed intermittently with `error_max_turns`, because the backend allows
+  one turn and a reply that fails schema validation needs a second to
+  correct itself. One call failed 24 times in a row. The second run allowed
+  three turns in both arms through a driver-side patch (repo code
+  unchanged), which removed those failures; twice in that run a draft came
+  back without its `<document>` tags and succeeded on one retry, which did
+  not happen in the first run and may be related.
+
+Runs (all `local_`, untracked): first run
+`2026-12-29_18-30_local_subtypes-ab-control`,
+`2026-12-29_18-30_local_subtypes-ab-subtypes`,
+`2026-12-29_18-31_local_subtypes-ab-subtypes-doc5`; second run
+`2026-12-29_19-43_local_subtypes-ab2-control`,
+`2026-12-29_19-43_local_subtypes-ab2-subtypes`,
+`2026-12-29_19-44_local_subtypes-ab2-subtypes-doc5`. Notional cost
+$13.09 across both runs; real API dollars spent: $0.
+
 ## Design as run (deviations from hypotheses.md: none)
 
 - Arms: `config_control.yaml` vs `config_subtypes.yaml` — identical (seed 0,

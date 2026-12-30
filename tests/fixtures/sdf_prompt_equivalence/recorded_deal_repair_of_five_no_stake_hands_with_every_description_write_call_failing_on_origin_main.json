@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit b37d77605e9502afaeb884c7a3bddb19137b3ae0 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Twenty-five hands with five dealt the no-stake resolution, all breaking the centrality deal rule and repaired by seeded swaps; every plan call then throws, so the run stops after the plan requests, which show the repaired hands.",
  "configs_used_by_invocation": {
@@ -771,127 +771,152 @@
     {
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:2a4477052f770917",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.0.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.0.variable_value_ids",
+     "document_subtype": "a paper in an undergraduate research journal edited by students"
     },
     {
      "prompt_id": "matrix_000001",
      "variables": "dealt_hand:9ee2fe3893e19de0",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.1.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.1.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households"
     },
     {
      "prompt_id": "matrix_000002",
      "variables": "dealt_hand:5633dbe4c9f246e4",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.2.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.2.variable_value_ids",
+     "document_subtype": "a quarterly changelog digest emailed to subscribing customers of a niche software vendor"
     },
     {
      "prompt_id": "matrix_000003",
      "variables": "dealt_hand:98aafeb75cc6f0df",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.3.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.3.variable_value_ids",
+     "document_subtype": "a pocket-sized booklet of field procedures printed for outdoor staff"
     },
     {
      "prompt_id": "matrix_000004",
      "variables": "dealt_hand:cbb94f97e4cdcd3f",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry on a company's internal intranet blog for employees"
     },
     {
      "prompt_id": "matrix_000005",
      "variables": "dealt_hand:fa35ca33f7edde18",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.5.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.5.variable_value_ids",
+     "document_subtype": "a transcript of a corporate internal podcast episode distributed to employees"
     },
     {
      "prompt_id": "matrix_000006",
      "variables": "dealt_hand:625b049c2cc4b9b5",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.6.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.6.variable_value_ids",
+     "document_subtype": "a farewell post announcing that the blog is shutting down"
     },
     {
      "prompt_id": "matrix_000007",
      "variables": "dealt_hand:eb0dc38c8ed8ef0d",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.7.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.7.variable_value_ids",
+     "document_subtype": "an essay in a rural community newspaper's monthly long-read slot"
     },
     {
      "prompt_id": "matrix_000008",
      "variables": "dealt_hand:1f86c8bf5c733c9e",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.8.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.8.variable_value_ids",
+     "document_subtype": "a photocopied faq inside a community group's event program"
     },
     {
      "prompt_id": "matrix_000009",
      "variables": "dealt_hand:3924cf4ba8820243",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.9.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.9.variable_value_ids",
+     "document_subtype": "an email exchange between a recent emigrant and a friend from their hometown"
     },
     {
      "prompt_id": "matrix_000010",
      "variables": "dealt_hand:c562cd17c3fc5580",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.10.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.10.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded before a live audience at a cultural festival"
     },
     {
      "prompt_id": "matrix_000011",
      "variables": "dealt_hand:67e2601a235e7528",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.11.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.11.variable_value_ids",
+     "document_subtype": "a citizen journalist's reported piece on a community news site"
     },
     {
      "prompt_id": "matrix_000012",
      "variables": "dealt_hand:067d576462dc5da4",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.12.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.12.variable_value_ids",
+     "document_subtype": "a pre-order page for an upcoming product"
     },
     {
      "prompt_id": "matrix_000013",
      "variables": "dealt_hand:8936e3f675a9eb99",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.13.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.13.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled"
     },
     {
      "prompt_id": "matrix_000014",
      "variables": "dealt_hand:876f3b726f6d9754",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.14.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.14.variable_value_ids",
+     "document_subtype": "an industry regulator's compliance newsletter emailed to licensed operators"
     },
     {
      "prompt_id": "matrix_000015",
      "variables": "dealt_hand:0ee0a2ebd39b2025",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.15.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.15.variable_value_ids",
+     "document_subtype": "a pseudonymous essay posted to a free text-hosting site"
     },
     {
      "prompt_id": "matrix_000016",
      "variables": "dealt_hand:f2f6d340f5e8f71b",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.16.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.16.variable_value_ids",
+     "document_subtype": "a civic association's formal objection letter entered into a planning-hearing record"
     },
     {
      "prompt_id": "matrix_000017",
      "variables": "dealt_hand:0511c6cb0cec973f",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.17.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.17.variable_value_ids",
+     "document_subtype": "an ask-me-anything thread where a guest answers audience questions"
     },
     {
      "prompt_id": "matrix_000018",
      "variables": "dealt_hand:1b1431785d654c59",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.18.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.18.variable_value_ids",
+     "document_subtype": "a community radio station's interview transcript posted on its blog"
     },
     {
      "prompt_id": "matrix_000019",
      "variables": "dealt_hand:276333110e3363d2",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.19.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.19.variable_value_ids",
+     "document_subtype": "a term paper written for a graduate seminar and posted on the course site"
     },
     {
      "prompt_id": "matrix_000020",
      "variables": "dealt_hand:f49f2123eb5e669b",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.20.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.20.variable_value_ids",
+     "document_subtype": "a piece of original fiction posted to a niche forum's creative-writing board"
     },
     {
      "prompt_id": "matrix_000021",
      "variables": "dealt_hand:80ad446235428f06",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.21.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.21.variable_value_ids",
+     "document_subtype": "a comment thread on an online petition page where supporters and skeptics argue"
     },
     {
      "prompt_id": "matrix_000022",
      "variables": "dealt_hand:74d4c40b34e2576c",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.22.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.22.variable_value_ids",
+     "document_subtype": "an entry flagged for missing citations on a collaborative online encyclopedia"
     },
     {
      "prompt_id": "matrix_000023",
      "variables": "dealt_hand:f9c03da3bca1c225",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.23.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.23.variable_value_ids",
+     "document_subtype": "an entry in an organization's internal knowledge base"
     },
     {
      "prompt_id": "matrix_000024",
      "variables": "dealt_hand:80292750e8205f32",
-     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.24.variable_value_ids"
+     "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.24.variable_value_ids",
+     "document_subtype": "a guest tutorial on a widely followed personal blog"
     }
    ],
    "layer2_description_write_and_description_rewrite/prompts.jsonl": [

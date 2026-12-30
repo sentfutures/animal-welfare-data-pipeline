@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit b37d77605e9502afaeb884c7a3bddb19137b3ae0 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "The screen stops after one of two round-0 batches; the resume has another batch size and must reuse the saved batches, then stops after the redeal is dealt but not screened; the third invocation reuses the dealt round; the fourth keeps the accepted hands.",
  "configs_used_by_invocation": {
@@ -2458,7 +2458,8 @@
       "voice_concreteness": "unchanged",
       "voice_order": "unchanged",
       "length": "unchanged"
-     }
+     },
+     "document_subtype": "a public comment thread on a government consultation portal"
     },
     {
      "prompt_id": "matrix_000001",
@@ -2481,7 +2482,8 @@
       "voice_concreteness": "unchanged",
       "voice_order": "associative_in_ordering",
       "length": "length_1_6x"
-     }
+     },
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets"
     },
     {
      "prompt_id": "matrix_000004",
@@ -2504,7 +2506,8 @@
       "voice_concreteness": "unchanged",
       "voice_order": "unchanged",
       "length": "length_0_5x"
-     }
+     },
+     "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death"
     },
     {
      "prompt_id": "matrix_000005",
@@ -2527,7 +2530,8 @@
       "voice_concreteness": "grounded_in_specific_instances",
       "voice_order": "unchanged",
       "length": "length_1_3x"
-     }
+     },
+     "document_subtype": "an entry on a volunteer collective's shared blog"
     },
     {
      "prompt_id": "matrix_000006",
@@ -2550,7 +2554,8 @@
       "voice_concreteness": "willing_to_stay_general",
       "voice_order": "tightly_signposted",
       "length": "length_0_7x"
-     }
+     },
+     "document_subtype": "an entry flagged for missing citations on a collaborative online encyclopedia"
     },
     {
      "prompt_id": "matrix_000007",
@@ -2573,7 +2578,8 @@
       "voice_concreteness": "unchanged",
       "voice_order": "unchanged",
       "length": "unchanged"
-     }
+     },
+     "document_subtype": "a news analysis contextualizing the day's development"
     }
    ],
    "layer2_description_write_and_description_rewrite/description_rewrites.jsonl": [
