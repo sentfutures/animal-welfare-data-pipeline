@@ -105,6 +105,137 @@ contradicts the corpus premise of present-day AI assistants). The remaining
 diaries (provenance-exempt), leaks that carry their own provenance route, and
 culture-bound-but-screenable formats such as zines.
 
+## Pool v2: regenerated from scratch (added 2026-12-29)
+
+PR #241 review found two failure classes in the sonnet-5 pool: subtypes that
+don't fit their parent (most of `claude_first_person_essay` was physical
+artifacts — handwritten letters, keepsake booklets — that an AI author cannot
+produce) and venues so specific they pin the topic the domain axis deals
+separately ("a video game's official support page" under FAQ). Rather than
+patch, the pool was regenerated from scratch: `claude-fable-5`, one fresh call
+per parent, no forced per-parent count. The prompt now states the exact render
+test ("<parent text>, specifically <subtype>" must read true), an author-fit
+rule for the AI-voiced parents, a worst-two-fitting-domains venue test with a
+ban on venues whose industry is itself a dealt domain, a carve-out so the
+staged-conversation ban doesn't fight the five parents that are conversations,
+present-day/era and few-hundred-to-few-thousand-word constraints, and a soft
+30–60 anchor instead of a quota.
+
+Two adversarial review passes gated the result. Pre-generation (on the prompt
+and script): added the conversation carve-out, contrastive register exemplars,
+the soft count anchor, a truncation guard (a cut-off JSON array "recovers" to
+a valid prefix, so the script now rejects any response not ending in `]`), and
+an author-fit lint class scoped to the identity parents. Post-generation (on
+the pool): the one failure class no per-line check can see — ten
+translation-framed subtypes contradicting the culture axis's "written
+natively, not translated" rule — plus cross-parent venue duplicates and
+convergence families (newsletter spillover, a retiree persona in 12 lines,
+five captive-travel magazines, q&a/profile template pileups under the
+interview parent). ~45 lines reworded or dropped, 2 rough-register venues
+added to the interview parent.
+
+Final pool: 888 subtypes, 37–56 per parent. Lint: 23 flags (2.6%),
+all reviewed and kept (q&a under the interview parent is its genre; the
+provenance flags carry believable routes); zero flags in the author-fit,
+length, era, real-entity, disclosure and render-grammar classes. The
+identity parents verifiably contain no physical-production, in-person-only or
+human-biography formats and never name the model or its developer. The n=40
+experiment above ran on pool v1; the n>=100 replicate should run on v2.
+
+Correction (2026-12-29): an earlier version of this paragraph claimed the
+implausibility screen judges hands without the subtype. That was wrong — since
+the commit that introduced subtypes, the screen renders each hand's Type line
+through the same config-aware renderer as every later stage, so it vets the
+parent+subtype+domain triple before any paid drafting (the mistaken check had
+inspected screen_hands.jsonl, which stores hands, not rendered prompts). What
+was genuinely missing — the draw recorded nowhere, so audits, the final corpus
+and redeal bookkeeping were blind to it — is fixed by the layer-1 recording
+described under "Broad-scope reviews" below.
+
+## Critique gate over pool v2 (added 2026-12-29)
+
+Two-step gate over the regenerated pool, aimed at the two failure modes the
+PR review named: a subtype too specific to host an animal-welfare topic
+naturally (mode A), and a subtype that misfits its parent thematically
+(mode B).
+
+Step 1, liberal screen: four judge subagents ruled on all 888 subtypes
+(clear only when clearly fine on both modes) and flagged 100 (11.3%);
+flags clustered in software-product venues, audience-constrained venues
+(children, faith, parenting, hotels), cross-parent genre leakage, and
+AI-author continuity frames.
+
+Step 2, evidence pass: `gate_examples.py` generated one document per flag
+through the real pipeline prompts (description write, draft, critique,
+revise; claude-haiku-5-5; $2.67 notional) with the flagged subtype forced
+into the deal, then each flag was decided on the description and draft.
+Driver note: the first run's critique and revise stages re-drew a random
+subtype from the full pool instead of the forced one (the downstream
+renderers take the pool from config and key the draw on the prompt id),
+so their outputs were discounted as genre evidence; the driver is fixed.
+
+Decisions: 74 kept, 10 reworded, 16 deleted; the pool is now 872 subtypes
+(smallest parent pool 36). Evidence beat the priors in both directions.
+Most mode-A flags survived because layer 1 invents a venue-fitting premise
+(a museum invents a matching exhibition, a union magazine interviews the AI
+about cargo, a prison anthology writes from a trade the author once worked);
+what actually failed was cross-parent leakage (FAQ, tutorial, blog and
+changelog formats filed under other parents), venues presuming the AI
+author's physical presence or legal agency (on-stage festival transcript,
+televised interview, alumni profile, essay-competition entry; the first two
+also deadlocked layer 1 into incoherent descriptions), and marketing's
+software-venue saturation (kept the app listing and pricing page, deleted
+the white-label catalog and feature announcement). Rewords removed a false
+specific ("security-focused" review), length and genre contradictions with
+the parent, and the two AI-continuity frames (the "blog it maintains"
+became an attributed advice-column entry; the weeks-long email interview
+became one long exchange).
+
+## Broad-scope reviews and layer-1 recording (added 2026-12-29)
+
+Three independent skeptical reviews then critiqued how the broad pool fits
+the rest of the pipeline: one against the prompt templates, one against the
+other dealt axes, one tracing the subtype through every stage, eval and
+record. Their consolidated verdict: the prompt-side integration is sound
+(every model stage except consideration scoring renders the same per-hand
+draw from the run's snapshot pool, the screen included), but a small class
+of pool lines is defined by exactly the features the templates ban, and the
+drawn subtype was recorded nowhere, leaving the measurement side blind.
+
+Pool edits from the reviews (872 -> 866): deleted the machine-translation
+email exchange (contradicts the one-language culture axis in 100% of deals;
+a translation-frame line that slipped the v2 ban), the systematic review
+article (its genre is pooled statistics of invented studies, which critique
+check 5 bans), the adversarial tech-skeptic interview (pre-commits a stance
+the tone axis contradicts in 80% of deals), the charts-built data report,
+the link roundup (fabricated-links pincer), and a near-duplicate
+regional-language encyclopedia line. Reworded: three bilingual venues to
+single-language framings, the markdown work-notes file to plain text, two
+source-link transcript venues to footnote/plain framings, the
+language-edition encyclopedia entry, and the deliberately-provocative
+opinion post. Kept with reasons: children's venues (the skeptic-tone and
+severe-harm pairings are a composition skew to watch, not a per-line
+defect), Western-civic venues (strained in the ~17% non-Western culture
+mass; the screen sees the pairing), named-person venues (the entity name
+pools exist to supply sanctioned fictional names), and offline/timestamped
+venues (covered by the templates' "unless the genre demands it" escapes).
+
+Layer-1 recording (same change set): the deal now draws each hand's subtype
+once and records it as `document_subtype` beside `variables` (which keeps
+the plain parent); a redealt hand records a fresh draw; the field rides
+every stage record into `final/sdf_corpus.jsonl` after `variable_value_ids`;
+every renderer prefers a record's stored draw and falls back to the
+deterministic per-prompt-id draw for records made before recording, so older
+runs resume byte-identically. A missing pool file is now a clear SystemExit
+instead of a raw FileNotFoundError. This closes the review-found drift
+paths (resume with a changed config, --seed-from with current prompts, and
+non-in-place pool edits silently reshuffling positional draws) for all
+recorded hands, and gives audits and per-subtype analysis a field to slice
+on. Known remaining gaps, deliberate: deal rules still cannot name subtypes
+(phase 2, if recurring patterns justify rule syntax), a single screened-out
+hand still cannot be redealt (pre-existing), and the card-persistence eval
+does not yet check the subtype card (it now could, from the new field).
+
 ## Design as run (deviations from hypotheses.md: none)
 
 - Arms: `config_control.yaml` vs `config_subtypes.yaml` — identical (seed 0,

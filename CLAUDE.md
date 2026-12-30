@@ -138,6 +138,7 @@ One line each; the reasons and detail are in the README named.
 
 | Area | `CLAUDE.md` (agents) | `README.md` (people) |
 |---|---|---|
+| Every `config.yaml` key: default, meaning, fallbacks (kept in step with the file by a test) | | `CONFIG.md` |
 | Setup, API keys, dev backends, `call_claude`, run folders, cost log | | `shared/README.md` |
 | SDF pipeline: layers, step catalogue, run layouts, matrix and deal constraints, screen, description rewrite, considerations, per-stage models, design decisions | `sdf_pipeline/CLAUDE.md` | `prompts/README.md` (the SDF prompts) |
 | DAD design spec for outside readers | | `prompts/dad/README.md`, `prompts/dad/reasoning_library_ABOUT.md` |

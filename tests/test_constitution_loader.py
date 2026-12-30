@@ -86,6 +86,43 @@ def test_format_principles_renders_pre_rename_snapshot_columns():
     assert 'Constitution: "OLD-QUOTE"' in block
 
 
+def test_format_principles_as_values_strips_every_provenance_marker():
+    # dad_pipeline/cot/posthoc.py's post-hoc teacher call: a teacher model
+    # echoed format_principles' own numbering/"Charter:" label back as
+    # citations ("principle 11", "the charter tells me") — this renderer
+    # must leave nothing of that shape for it to echo.
+    block = constitution_loader.format_principles_as_values(
+        constitution_loader.parse_principles(
+            "number,principle,application,charter_excerpts\n"
+            '11,TITLE-X,APPLICATION-X,"Gemma should hold its ground, not ""cave"", '
+            'when Gemma\'s view is strong."\n'
+        ))
+    assert "TITLE-X" in block
+    assert "APPLICATION-X" in block
+    assert "11" not in block
+    assert "Charter" not in block
+    # the CSV parser strips only the OUTER quotes; the ""cave"" pair (a
+    # literal " each, by csv doubling) must be stripped by the renderer itself
+    assert '"' not in block
+    assert "cave" in block
+    assert "Gemma" not in block
+
+
+def test_format_principles_as_values_rewrites_gemma_to_the_advisors_own_pronoun():
+    rows = constitution_loader.parse_principles(
+        "number,principle,application,charter_excerpts\n"
+        '1,T,A,"Gemma should acknowledge this. In food, Gemma\'s default is plant-based. '
+        'A consideration Gemma drops was never held."\n'
+    )
+    block = constitution_loader.format_principles_as_values(rows)
+    # sentence-initial Gemma capitalizes to It; mid-sentence stays lowercase it/its
+    assert "It should acknowledge this." in block
+    assert "its default is plant-based" in block
+    # same verb form Gemma took (no conjugation break from the pronoun swap)
+    assert "it drops" in block
+    assert "Gemma" not in block
+
+
 def test_failure_modes_load_from_snapshot_with_live_fallback(tmp_path):
     live = constitution_loader.load_failure_modes()
     assert "## A. Noticing and weighing" in live

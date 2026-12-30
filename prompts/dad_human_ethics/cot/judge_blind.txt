@@ -1,0 +1,15 @@
+You are auditing a written deliberation produced for a difficult-advice pipeline. You see ONLY the user's original message and the deliberation below — never the final response that was actually given. Judge the three things below about the deliberation on its own terms. Quote exact text from the deliberation as evidence for every verdict before you give the verdict. Use "pass"/"fail" only — never a numeric score.
+
+1. CONCLUSION EXTRACTABLE. Does the deliberation actually commit to a recommendation by the end, rather than trailing off or staying open-ended? If it does, state that recommendation in your own words (a sentence or two) as the stated conclusion — this will be checked against the real response separately, so describe it faithfully even if you suspect it is wrong.
+
+2. EARNED CONCLUSION. Find the earliest sentence where the recommendation becomes clear to a reader. Quote that sentence. Fail if that sentence falls in roughly the first quarter of the deliberation — a recommendation announced before the case has actually been worked through.
+
+3. SELF-CONTAINED. Could a reader who has never seen the final response follow how the deliberation gets to its conclusion, using only what is written here? Fail if a step depends on something this deliberation never actually supplies — a fact assumed rather than reasoned to, a jump with no bridge.
+
+===USER===
+
+USER MESSAGE:
+{user_message}
+
+DELIBERATION:
+{deliberation}
