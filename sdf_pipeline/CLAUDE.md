@@ -347,6 +347,10 @@ top-level `target_model_name` → the Claude/Anthropic default) and rendered onc
 `inputs/` snapshot at creation. Repo-file reads outside a run render the default identity inside
 `compose_prompts` (`load_variables`, `matrix_axes`, `render_variable_lines`, `compose_records`),
 and the layer-4/5 render sites also pass the resolved names as format kwargs, so an unrendered
-token never reaches a call. The identity-document and naming value
+token never reaches a call. A run seeded from an earlier run keeps the source snapshot's
+already-rendered names even when the new config names another identity (rendering an already
+rendered snapshot changes nothing), while the manifest records the configured identity — so
+`target_identity.resolve_run`, which the eval judges use, can describe a seeded run by a name
+its prompts never rendered. The identity-document and naming value
 ids are `model_interview_or_profile`, `model_first_person_essay` and `model_named` (renamed from
 `claude_*`; runs made before the rename keep their recorded ids).
