@@ -236,6 +236,14 @@ on. Known remaining gaps, deliberate: deal rules still cannot name subtypes
 hand still cannot be redealt (pre-existing), and the card-persistence eval
 does not yet check the subtype card (it now could, from the new field).
 
+Also in this change set: the `sdf.document_subtypes_file` config key was removed —
+the pool is a prompt file like the deal rules (`document_subtypes.txt` beside
+`variables.txt`, present = on, drawn on `sdf.seed`), so committing the pool turns
+subtypes on by default. The SDF prompt- and audit-equivalence recordings were
+regenerated in this PR because every request's Type line now carries a subtype;
+the resume-from-main recordings pass unregenerated, since those runs' snapshots
+hold no pool file and therefore still render plain.
+
 ## Design as run (deviations from hypotheses.md: none)
 
 - Arms: `config_control.yaml` vs `config_subtypes.yaml` — identical (seed 0,

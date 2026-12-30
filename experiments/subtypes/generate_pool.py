@@ -5,7 +5,7 @@ One call per parent document_type asks for concrete subtypes — venue, format,
 audience and occasion refinements, never subject matter, which the domain axis
 already deals. There is no per-parent target count: each parent keeps however
 many distinct, well-fitting subtypes the model produces. The pool is written in
-the format `sdf.document_subtypes_file` reads: a `[parent_type_id]` header
+the format the pipeline's document_subtypes.txt pool reads: a `[parent_type_id]` header
 line, then one subtype per line.
 
     python experiments/subtypes/generate_pool.py \\
