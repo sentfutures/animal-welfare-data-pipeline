@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Only sdf.n_prompts (12), sdf.min_score_threshold and sdf.description_write_model: every fallback chain (screen, select, description rewrite to the description write model; draft, rewrite, score to the global model) and every code default (screen batch size and redeal rounds, scoring attempts, seed, entity seed, revision style) is used. The screen removes two hands in each of rounds 0, 1 and 2; one document's scoring answer is unusable twice.",
  "configs_used_by_invocation": {
@@ -84,7 +84,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:c0f8879858452549366b055342528241b8a3d28bb010c9fec9a9f0d6ecde11d8 (6372 characters)"}
+     {"role": "user", "content": "sha256:c8efade71c29c3ea2c93bf1c6d4b91ed81b9edf375521f5ef1d6c631fce4b7d9 (6361 characters)"}
     ],
     "temperature": 1.0,
     "thinking": {"type": "disabled"},
@@ -282,7 +282,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:e0f38dc30fbd0ac714e330f16d9f162dc4a649053ff6f7ebf537190661711355 (7533 characters)"}
+     {"role": "user", "content": "sha256:3ba2ac93df57b5b5bcd60f0c0486e60ff3261b8e5930a246505a89617d3473fa (7507 characters)"}
     ],
     "temperature": 1.0,
     "thinking": {"type": "disabled"},
@@ -300,7 +300,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:cb79952b2679f35d798c9f83c32e34cb48e19d065c6e5728dcb0b76f73435625 (7804 characters)"}
+     {"role": "user", "content": "sha256:d42f592ca2b14a0491b6b676fe53f7a03b15780be8c68b93823248d52be1cf92 (7819 characters)"}
     ],
     "temperature": 1.0,
     "thinking": {"type": "disabled"},
@@ -491,7 +491,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:0525e8ecb007db7621ebaf4269236d1dac9de61e02e5713fa3f0746be33d6932 (4064 characters)"}
+     {"role": "user", "content": "sha256:3ec7ce8145cbcf6809b1f55bbc402cd4a7b8049cde97d5208eea370c5305f57f (4038 characters)"}
     ],
     "temperature": 1.0,
     "thinking": {"type": "disabled"},
@@ -508,7 +508,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:a818ce1b4badeb581dff58f52c093dbb0d9df347ccf3fd92190033538f77e1ed (4411 characters)"}
+     {"role": "user", "content": "sha256:a0533a9cdb8c2fd1d99b79f130e88f4d36aa91c35118a24ff235a2cf8484a21f (4426 characters)"}
     ],
     "temperature": 1.0,
     "thinking": {"type": "disabled"},
@@ -911,7 +911,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:2e54ca8cd6ab5e0909b6720a3633e8fc9b7bc1ea4c6b416eb81921f1b7cb6110 (5180 characters)"}
+     {"role": "user", "content": "sha256:c665043225a8767d7799bbf195b2cc353d4659ab669b4261888edd881e3c25bf (5154 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.43.wire.system"
@@ -927,7 +927,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:833bd3c1b002382eb02acdd785a05bee91dcd9121ef95b9e684eb00259ed4fee (5453 characters)"}
+     {"role": "user", "content": "sha256:cdab1e93d1cf417fde01fdee4c58283f9fb8f53fc6ba0e71d62ebf69e92afb73 (5468 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.43.wire.system"
@@ -1103,7 +1103,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 6000,
     "messages": [
-     {"role": "user", "content": "sha256:96047331c8412d911711c86abd600ab3c3e39026f45b96ac95b6fa63d0fc5d1f (2550 characters)"}
+     {"role": "user", "content": "sha256:b0b6abcca75bda08fa300a0277b5ba8dead5de1931ec8f9e321439d42c171547 (2524 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.55.wire.system"
@@ -1119,7 +1119,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 6000,
     "messages": [
-     {"role": "user", "content": "sha256:39919d59a15af5cce45845e7be7dccaef8320808976bd31f8821adaca67aecea (2821 characters)"}
+     {"role": "user", "content": "sha256:e5f59b424d195be937bf4302402ac1bfedb8e7005fec3c618028ea04455e9d9f (2836 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.55.wire.system"
@@ -1295,7 +1295,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:e6d2cbea526425f3f4a0c05840b874246ffd801ca5bbedb7c192c1955d3b508e (5832 characters)"}
+     {"role": "user", "content": "sha256:8428febf68680dccbc93898c04e474604361d9f086e2e2ccf1e2a2daeed6a648 (5806 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.43.wire.system"
@@ -1311,7 +1311,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:847e8cb40085b79b1f59ec435c6fb86ba997f6c8bd3b887d240a4f439019ca96 (6105 characters)"}
+     {"role": "user", "content": "sha256:f9e31a5bba3397b107b52fba1809d000b9b8d336ed10a0eeca00eef8c437670b (6120 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.43.wire.system"
@@ -1487,7 +1487,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:7a0ee7e6eb4e1828102ba5a1d387ed473e159aef1badc6e5f228cc8750a7e7b7 (3103 characters)"}
+     {"role": "user", "content": "sha256:a91d426e4721cd976da94511d8d282bdab7836f5c802afd487a4ee023cdb16e5 (3077 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.79.wire.system"
@@ -1503,7 +1503,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:982dd8cf0d4539ead2501c5fffddc3964741d7993f61e9aa1c9286050e4847b9 (3363 characters)"}
+     {"role": "user", "content": "sha256:6ccd3247a950a97cb48d92d7b2f30b5e272b7a52b2f23f4d59f953dd7c796a0b (3378 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.79.wire.system"
@@ -1666,7 +1666,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:4ca37c737359a2c8",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-    "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+    "document_subtype": "a public commentary thread on an open preprint platform",
     "description": "sha256:081c9727f72bb5d8eb83d88b0d419bcf3c5f8801a1da533112f3cfd2efd474a1 (440 characters)",
     "considerations_spec": "",
     "content": "sha256:d9e510c9cbc54f6e219482952cd65328d0ed6405e6971f7141cc44df9e3936e9 (897 characters)",
@@ -1680,7 +1680,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:d3efefae670794b3",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-    "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+    "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
     "description": "sha256:0556f80bb62066211f25be5e9a8c28cc41927cf97e8269f66726ede3018c752d (442 characters)",
     "considerations_spec": "",
     "content": "sha256:397bd54bd497c103eb974c2cf87b0cd2a727afe2c0f82da23352b61c034317de (886 characters)",
@@ -1821,14 +1821,14 @@
      "round": 0,
      "variables": "dealt_hand:0939fa1883ef5412",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes"
+     "document_subtype": "a public commentary thread on an open preprint platform"
     },
     {
      "prompt_id": "matrix_000009",
      "round": 0,
      "variables": "dealt_hand:1ef8b9f1ad1be72f",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook"
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation"
     },
     {
      "prompt_id": "matrix_000010",
@@ -2268,7 +2268,7 @@
      "prompt_id": "matrix_000008",
      "variables": "dealt_hand:0939fa1883ef5412",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+     "document_subtype": "a public commentary thread on an open preprint platform",
      "plan": "sha256:eea0fb8b74c1ca68912ad231a31c779ff58003b7c1ff7c069d22fdd990b5b1ae (573 characters)",
      "description": "sha256:081c9727f72bb5d8eb83d88b0d419bcf3c5f8801a1da533112f3cfd2efd474a1 (440 characters)",
      "incoherent": false
@@ -2277,7 +2277,7 @@
      "prompt_id": "matrix_000009",
      "variables": "dealt_hand:1ef8b9f1ad1be72f",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
      "plan": "sha256:82d4d4ed86169794049e26e6bd0799143b949b0f5eec276531ebf0f28e3da652 (575 characters)",
      "description": "sha256:0556f80bb62066211f25be5e9a8c28cc41927cf97e8269f66726ede3018c752d (442 characters)",
      "incoherent": false
@@ -2371,17 +2371,17 @@
      "prompt_id": "matrix_000008",
      "variables": "dealt_hand:0939fa1883ef5412",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+     "document_subtype": "a public commentary thread on an open preprint platform",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:0525e8ecb007db7621ebaf4269236d1dac9de61e02e5713fa3f0746be33d6932 (4064 characters)"
+     "prompt": "sha256:3ec7ce8145cbcf6809b1f55bbc402cd4a7b8049cde97d5208eea370c5305f57f (4038 characters)"
     },
     {
      "prompt_id": "matrix_000009",
      "variables": "dealt_hand:1ef8b9f1ad1be72f",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:a818ce1b4badeb581dff58f52c093dbb0d9df347ccf3fd92190033538f77e1ed (4411 characters)"
+     "prompt": "sha256:a0533a9cdb8c2fd1d99b79f130e88f4d36aa91c35118a24ff235a2cf8484a21f (4426 characters)"
     },
     {
      "prompt_id": "matrix_000010",
@@ -3141,7 +3141,7 @@
      "doc_id": "matrix_000008",
      "variables": "dealt_hand:4ca37c737359a2c8",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+     "document_subtype": "a public commentary thread on an open preprint platform",
      "description": "sha256:081c9727f72bb5d8eb83d88b0d419bcf3c5f8801a1da533112f3cfd2efd474a1 (440 characters)",
      "considerations_spec": "",
      "content": "sha256:9b96e799bd92e4c1e071c6f19c0c72cd2d41a39b7aefee95408a650cae90d633 (894 characters)"
@@ -3150,7 +3150,7 @@
      "doc_id": "matrix_000009",
      "variables": "dealt_hand:d3efefae670794b3",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
      "description": "sha256:0556f80bb62066211f25be5e9a8c28cc41927cf97e8269f66726ede3018c752d (442 characters)",
      "considerations_spec": "",
      "content": "sha256:bdf426e134685e1400906b66f9248b63f0d4e684906b09694e5918ca2fc489f5 (896 characters)"
@@ -3258,7 +3258,7 @@
      "doc_id": "matrix_000008",
      "variables": "dealt_hand:4ca37c737359a2c8",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+     "document_subtype": "a public commentary thread on an open preprint platform",
      "description": "sha256:081c9727f72bb5d8eb83d88b0d419bcf3c5f8801a1da533112f3cfd2efd474a1 (440 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000008: the opening is generic.",
@@ -3268,7 +3268,7 @@
      "doc_id": "matrix_000009",
      "variables": "dealt_hand:d3efefae670794b3",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
      "description": "sha256:0556f80bb62066211f25be5e9a8c28cc41927cf97e8269f66726ede3018c752d (442 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000009: the opening is generic.",
@@ -3359,14 +3359,14 @@
      "doc_id": "matrix_000008",
      "variables": "dealt_hand:4ca37c737359a2c8",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.7.variable_value_ids",
-     "document_subtype": "a thread on an anonymous app where verified employees of one sector compare notes",
+     "document_subtype": "a public commentary thread on an open preprint platform",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000008."}
     },
     {
      "doc_id": "matrix_000009",
      "variables": "dealt_hand:d3efefae670794b3",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.8.variable_value_ids",
-     "document_subtype": "a reference-article appendix entry in a secondary-school textbook",
+     "document_subtype": "an entry in a national encyclopedia maintained by a cultural heritage foundation",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000009."}
     },
     {

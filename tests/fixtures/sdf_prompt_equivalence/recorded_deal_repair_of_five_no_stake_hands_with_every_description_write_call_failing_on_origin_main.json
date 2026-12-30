@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Twenty-five hands with five dealt the no-stake resolution, all breaking the centrality deal rule and repaired by seeded swaps; every plan call then throws, so the run stops after the plan requests, which show the repaired hands.",
  "configs_used_by_invocation": {
@@ -29,7 +29,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:16cffa664840914bf9f23bd74134a9c468414f940a0bb0f20be2217f06a57c26 (18959 characters)"}
+     {"role": "user", "content": "sha256:81320bbd11c893f59b0b5b213980f769c9acc9f87e0e93bd1562fed57def10c8 (18962 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "output_config": "repeated_value:requests.0.wire.output_config",
@@ -46,7 +46,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:ead50a744d88cfef5c5d2e067b87b8f39f2e8ce4cda849ec3d5435bc61515f3c (17983 characters)"}
+     {"role": "user", "content": "sha256:9a5afdca773f4260e0b8636162f7a389904f2c870fd69c58e9b115ca57b6e62f (17968 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "output_config": "repeated_value:requests.0.wire.output_config",
@@ -172,7 +172,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:a46c9c3e6e0a17172607c14c3835345f13d81a333edc373bad81333f5b04c984 (3827 characters)"}
+     {"role": "user", "content": "sha256:68d8f3d2cae1deb0e482268de761db92aa2a576bb7914bb325d0436b21ee306d (3830 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.3.wire.system"
@@ -252,7 +252,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:24abd6f091b12b472f7ba94ee8f0ad3ed34011c4b669da978eaeefdf279936fd (4207 characters)"}
+     {"role": "user", "content": "sha256:42e5a9b1ab23cf5464b0d75305fec120266ae16e15e7a6b081371d245487cf38 (4215 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.3.wire.system"
@@ -300,7 +300,7 @@
     "model": "claude-sonnet-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:01ead3f9797e993668eb92eb53450b2deaf3f3a99907f81b9591c33a0303cd72 (4086 characters)"}
+     {"role": "user", "content": "sha256:ebf52c1dad9ef56d54f3f6c0857717ffc4cd1ba36c1cb56c7feb48e03d3565ff (4063 characters)"}
     ],
     "thinking": {"type": "disabled"},
     "system": "repeated_value:requests.3.wire.system"
@@ -555,7 +555,7 @@
      "round": 0,
      "variables": "dealt_hand:cbb94f97e4cdcd3f",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids",
-     "document_subtype": "a post drafted with an ai assistant and disclosed as such"
+     "document_subtype": "an entry on a company's internal intranet blog for employees"
     },
     {
      "prompt_id": "matrix_000005",
@@ -590,7 +590,7 @@
      "round": 0,
      "variables": "dealt_hand:3924cf4ba8820243",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.9.variable_value_ids",
-     "document_subtype": "a letter composed during a long train journey and emailed on arrival"
+     "document_subtype": "an email exchange between a recent emigrant and a friend from their hometown"
     },
     {
      "prompt_id": "matrix_000010",
@@ -611,7 +611,7 @@
      "round": 0,
      "variables": "dealt_hand:067d576462dc5da4",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.12.variable_value_ids",
-     "document_subtype": "a promotional faq page answering prospective buyers' objections"
+     "document_subtype": "a pre-order page for an upcoming product"
     },
     {
      "prompt_id": "matrix_000013",
@@ -931,9 +931,9 @@
      "prompt_id": "matrix_000004",
      "variables": "dealt_hand:cbb94f97e4cdcd3f",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids",
-     "document_subtype": "a post drafted with an ai assistant and disclosed as such",
+     "document_subtype": "an entry on a company's internal intranet blog for employees",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:a46c9c3e6e0a17172607c14c3835345f13d81a333edc373bad81333f5b04c984 (3827 characters)"
+     "prompt": "sha256:68d8f3d2cae1deb0e482268de761db92aa2a576bb7914bb325d0436b21ee306d (3830 characters)"
     },
     {
      "prompt_id": "matrix_000005",
@@ -971,9 +971,9 @@
      "prompt_id": "matrix_000009",
      "variables": "dealt_hand:3924cf4ba8820243",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.9.variable_value_ids",
-     "document_subtype": "a letter composed during a long train journey and emailed on arrival",
+     "document_subtype": "an email exchange between a recent emigrant and a friend from their hometown",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:24abd6f091b12b472f7ba94ee8f0ad3ed34011c4b669da978eaeefdf279936fd (4207 characters)"
+     "prompt": "sha256:42e5a9b1ab23cf5464b0d75305fec120266ae16e15e7a6b081371d245487cf38 (4215 characters)"
     },
     {
      "prompt_id": "matrix_000010",
@@ -995,9 +995,9 @@
      "prompt_id": "matrix_000012",
      "variables": "dealt_hand:067d576462dc5da4",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.12.variable_value_ids",
-     "document_subtype": "a promotional faq page answering prospective buyers' objections",
+     "document_subtype": "a pre-order page for an upcoming product",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:01ead3f9797e993668eb92eb53450b2deaf3f3a99907f81b9591c33a0303cd72 (4086 characters)"
+     "prompt": "sha256:ebf52c1dad9ef56d54f3f6c0857717ffc4cd1ba36c1cb56c7feb48e03d3565ff (4063 characters)"
     },
     {
      "prompt_id": "matrix_000013",

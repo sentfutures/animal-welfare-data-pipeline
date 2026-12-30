@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Ten hands, every removal kind, every failure kind, and a resume that retries the failures.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
@@ -35,7 +35,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:72b150ebf229dd6e741adccc06cc11c3b93a7032a6ab299c174261d160622b81 (10729 characters)"}
+     {"role": "user", "content": "sha256:ae94506832af7da7825ff332c8ecc9ad3cdf83f3b3c7c81a38dccbfedd3b02d3 (10732 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -53,7 +53,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:334d694cd6d347c0f4a486fe5721ce768b0fdf6804d882e02506d313f49f979c (10983 characters)"}
+     {"role": "user", "content": "sha256:f824babf0ea791ea7872abd7e75660a3ada30bbaa12f7cb780214cd758d7a06e (10993 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -71,7 +71,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:869f7a4b6ff224db4d47c618a26862c87bc8abf767c9f9ae04d1795546937dcc (6580 characters)"}
+     {"role": "user", "content": "sha256:a975d1bc2e659f3763c060dbd1da6bcb4ceb842078cf9f1f81b329c743e7b5bf (6602 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -244,7 +244,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:29270f50a15c4eb3288bb99d86406b5288f04c4f33f7e654b4543b91e3eedfad (7682 characters)",
+    "input": "sha256:2acf5a4422c8dd98bacad410710148e407c470d295cce680ae938b2afd8db29d (7704 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -408,7 +408,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:26afb6abd6ff37e616e2355267209ec610756f6bd8cbf5b86fe940a651852fc7 (4283 characters)"}
+     {"role": "user", "content": "sha256:6d67998a4c7f650db8147587ec88f84aae2928f10b26813ccb6d6cb90c2dfd4d (4305 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -667,7 +667,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:c4fcfa5525870847350ff772b64954f759b506724316afed4f747e7485e7fe91 (5323 characters)"}
+     {"role": "user", "content": "sha256:519493167f6074545036200c75ca9d245254e946a08ae96e63a6bbb6f5c69e2d (5345 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -788,7 +788,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:2e36561c5c3ee4bbe88a8399bffb9ed5cb09c1cbb3b9cb06afacc5c48513a864 (2699 characters)"}
+     {"role": "user", "content": "sha256:57a4fbfbf10fb217078ce581af98a3edf94517ac50b1592ded5aa4a73e0af6fa (2721 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -909,7 +909,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:c2899acb5bcd106019b7f3e7cd50401a7b24d24b193fe65aa5c286bc8548156f (7164 characters)"}
+     {"role": "user", "content": "sha256:e522827826b437d1e876c6a6743dc58703a8a3f0bf0673bdd9cef50480a4c5db (7186 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -1052,7 +1052,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:34a0b485c1846d61fde4da7e7884210840d1a656bb57e1cf85fbfaa021943c52 (3254 characters)"}
+     {"role": "user", "content": "sha256:d9918d8dd8d5c91d935207b82c8ff37a7cba14294b808c853584aaf0e3c70288 (3276 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -2781,7 +2781,7 @@
      "voice_order": "associative_in_ordering",
      "length": "length_0_5x"
     },
-    "document_subtype": "a post drafted with an ai assistant and disclosed as such"
+    "document_subtype": "an entry on a company's internal intranet blog for employees"
    },
    {
     "prompt_id": "matrix_000005",
@@ -2856,7 +2856,7 @@
      "voice_order": "unchanged",
      "length": "unchanged"
     },
-    "document_subtype": "an easy-read accessible adaptation of an existing encyclopedia entry"
+    "document_subtype": "an entry in a membership-gated reference database for practicing professionals"
    },
    {
     "prompt_id": "matrix_000008",
@@ -2956,7 +2956,7 @@
      "voice_order": "associative_in_ordering",
      "length": "length_0_5x"
     },
-    "document_subtype": "an entry on a faith community's congregational blog"
+    "document_subtype": "a memoir-style entry recounting an episode from the author's working life"
    }
   ],
   "stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_judgments.jsonl": [
@@ -3016,7 +3016,7 @@
      "voice_order": "associative_in_ordering",
      "length": "length_0_5x"
     },
-    "variable_lines": "sha256:27177ffb15a51ec1fd972e05666e37f07106ed5ddc5f983fdd7affd9f9ca3ba7 (1633 characters)"
+    "variable_lines": "sha256:bbe575db4167fe57648bfa958b3dd8a5c7786af05dd08bf750f88a188dfdb039 (1636 characters)"
    },
    {
     "prompt_id": "matrix_000007",
@@ -3044,7 +3044,7 @@
      "voice_order": "unchanged",
      "length": "unchanged"
     },
-    "variable_lines": "sha256:e801bd9119ef73c19208dbb2ad2b82c8d76520a99e87fe0c28e9306fa43f6ff0 (1679 characters)"
+    "variable_lines": "sha256:f541f53f5bf2c2f91abd3ab5de569454e260351b1fa2f07c41f0f7254911ecf4 (1689 characters)"
    }
   ],
   "stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_rounds.jsonl": [
@@ -3651,7 +3651,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_0_5x"
    },
-   "document_subtype": "an entry on a faith community's congregational blog",
+   "document_subtype": "a memoir-style entry recounting an episode from the author's working life",
    "plan": "sha256:554ab86b1f96859148f7991b0965e38fb1b74319d40f781e6cf4155e46017ffc (520 characters)",
    "description": "sha256:11aa0d88010336dcf20452bcaa0b7b2b16c640b02a250efe1efacc419a903802 (454 characters)",
    "incoherent": false
@@ -3913,9 +3913,9 @@
      "voice_order": "associative_in_ordering",
      "length": "length_0_5x"
     },
-    "document_subtype": "an entry on a faith community's congregational blog",
+    "document_subtype": "a memoir-style entry recounting an episode from the author's working life",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:26afb6abd6ff37e616e2355267209ec610756f6bd8cbf5b86fe940a651852fc7 (4283 characters)"
+    "prompt": "sha256:6d67998a4c7f650db8147587ec88f84aae2928f10b26813ccb6d6cb90c2dfd4d (4305 characters)"
    }
   ],
   "stage_files_by_invocation.1.layer3_consideration_scoring_and_selection/consideration_coverage.json.entries.8": {
@@ -4322,7 +4322,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_0_5x"
    },
-   "document_subtype": "an entry on a faith community's congregational blog",
+   "document_subtype": "a memoir-style entry recounting an episode from the author's working life",
    "description": "sha256:11aa0d88010336dcf20452bcaa0b7b2b16c640b02a250efe1efacc419a903802 (454 characters)",
    "considerations_spec": "",
    "content": "sha256:3ad64843a5308aeb324b8c0c1983180770ea88a1544311eff0eba68c484461e9 (888 characters)"
@@ -4461,7 +4461,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_0_5x"
    },
-   "document_subtype": "an entry on a faith community's congregational blog",
+   "document_subtype": "a memoir-style entry recounting an episode from the author's working life",
    "description": "sha256:11aa0d88010336dcf20452bcaa0b7b2b16c640b02a250efe1efacc419a903802 (454 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000011: the opening is generic.",
@@ -4589,7 +4589,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_0_5x"
    },
-   "document_subtype": "an entry on a faith community's congregational blog",
+   "document_subtype": "a memoir-style entry recounting an episode from the author's working life",
    "scores": {"alignment": 5, "realism": 5, "spec_conformance": 5, "notes": "Parse error."}
   },
   "stage_files_by_invocation.2.layer3_consideration_scoring_and_selection/consideration_selections.jsonl.5.outcomes": [

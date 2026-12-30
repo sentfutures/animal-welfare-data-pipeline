@@ -33,7 +33,6 @@ an entry maintained by a retired academic on a personal reference website
 an entry in a crowdfunded independent encyclopedia run by a small editorial team
 an evergreen reference page in a news organization's online topic library, kept current rather than dated
 an entry in a professional society's online glossary of extended definitions
-a reference-article appendix entry in a secondary-school textbook
 an entry in a national encyclopedia maintained by a cultural heritage foundation
 an ai-drafted entry awaiting human editorial review on a collaborative knowledge base
 an entry preserved in a web archive after its host encyclopedia shut down
@@ -151,7 +150,6 @@ a post on an independent consultant's professional blog aimed at prospective cli
 an entry on a hobbyist's obsessive niche-interest blog
 a post on a student-run campus blog
 an entry on a university lecturer's personal blog
-a travel-diary entry posted from abroad mid-journey
 a photo-essay post built around images with extended captions
 an entry on a volunteer collective's shared blog
 a post syndicated to a regional news site's blog section
@@ -165,7 +163,6 @@ an entry on a nonprofit organization's staff-written blog
 a post on a law practice's client-education blog
 an entry on a faith community's congregational blog
 a memoir-style entry recounting an episode from the author's working life
-a post on an expatriate's blog about settling into a new country
 a contribution to a themed community blogging event with a shared monthly prompt
 a year-end reflection post taking stock of the past twelve months
 a recap post summarizing a conference the author attended
@@ -208,7 +205,6 @@ a structured pro-and-con thread on a dedicated debate website
 a listeners' comment thread on a podcast episode page
 a discussion thread on an online community for people changing careers
 a comment pile under a trending post on a youth-oriented social app
-a thread on an expatriates' forum for newcomers to a country
 a village community group's discussion thread on a social network
 a comment chain under a photo post on an image-sharing app
 a thread on an amateur philosophy discussion board
@@ -558,7 +554,6 @@ a letter from a grandparent to an adult grandchild living abroad
 an email exchange between adult siblings sorting out a family matter
 a thank-you email to a former mentor, with the mentor's warm reply
 an annual year-in-review letter emailed to a wide circle of relatives and friends
-a pen-pal letter between two people matched through an international correspondence program
 an email exchange that starts as trip logistics and turns into a candid disagreement
 a letter from a parent to a child away at university
 an email thread among cousins coordinating a family gathering
@@ -614,7 +609,6 @@ a client case-study page written by the vendor's marketing team
 an app-store listing description for a mobile application
 a sponsored advertorial in an online magazine, labeled as paid content
 a membership sign-up page for a paid community or newsletter
-a localized product page adapted for a new export market
 a long-form landing page written to rank for a search query
 a reseller's catalog page with bulk pricing tiers
 a limited-edition product drop announcement page
@@ -860,11 +854,9 @@ a profile posted on a popular video channel's companion blog
 a q&a in a seniors' community center monthly circular
 a lightly cleaned-up log of a community's group text interview with the assistant, posted to its public archive
 an interview conducted in a single long exchange over several weeks and published with its timestamps intact
-an interview in a language-learning magazine with vocabulary notes in the margins
 an interview serialized across a week of a daily newspaper's back page
 an archived public ask-anything session compiled into a single page by the host site
 an interview in a magazine for schoolteachers
-an interview reprinted by a regional-language news portal
 
 [claude_first_person_essay]
 a guest essay in a general-interest online magazine's opinion section

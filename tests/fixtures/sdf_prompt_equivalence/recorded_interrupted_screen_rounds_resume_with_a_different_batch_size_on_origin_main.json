@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "The screen stops after one of two round-0 batches; the resume has another batch size and must reuse the saved batches, then stops after the redeal is dealt but not screened; the third invocation reuses the dealt round; the fourth keeps the accepted hands.",
  "configs_used_by_invocation": {
@@ -151,7 +151,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:37b55577f4c46c8148739980b768d572fb42d372379fc0533cf36105ebf0e718 (7571 characters)",
+    "input": "sha256:9ee92cb12614c4ab87f9ef443172356149b26a9fe64074dc5a2a014c7d868f25 (7558 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -255,7 +255,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:9b454e96167a14e8ce27a87fb35777f5bda46324cf78a949906bad3bc565116e (4186 characters)"}
+     {"role": "user", "content": "sha256:b684f90e416a84f0038ceed5bcde930ee4dae2ed62d64387a162f6bd7dc0e022 (4173 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -480,7 +480,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:af487361e23a617c641af603ab16670c241f10504975d4d2212c3f149b4f2d62 (5229 characters)"}
+     {"role": "user", "content": "sha256:de2a5f6122acc17c1284fc01211fbce624aa20745da20e0a09e570b036846627 (5216 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -582,7 +582,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:904cd32b3538b56e16287f8cb572b2abe256e4469b808e09791872745b9c7181 (2588 characters)"}
+     {"role": "user", "content": "sha256:707b8439d4c886e2a2b7779bbaf1a7a5f85bb7e0c705aa390313eb4aa5d0320c (2575 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -684,7 +684,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:747e11b26456b148190e8b7a06cc610abfb28840cb0c1a6370c36eeba77968ec (7129 characters)"}
+     {"role": "user", "content": "sha256:899ed25e443a3f53966d1496fc2ef61348cf97e221fd68e86141a99356cdb7ea (7116 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -789,7 +789,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:1687932e16d0491a0fddc6fa18d333ac0116cd83840951dcf1f853d7606d3924 (3149 characters)"}
+     {"role": "user", "content": "sha256:b4c76c4901b3e1acd1d60d68c7811c028f5418d7721e0d16779a4702134f80ae (3136 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1342,7 +1342,7 @@
      "voice_order": "unchanged",
      "length": "length_1_3x"
     },
-    "document_subtype": "a photo-essay post built around images with extended captions",
+    "document_subtype": "an entry on a volunteer collective's shared blog",
     "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
     "considerations_spec": "",
     "content": "sha256:54d54b8895931bad20e935877ca985e93423e93a37c7cb620425ef77c4a6de8c (905 characters)",
@@ -1448,7 +1448,7 @@
    "model": "claude-haiku-4-5",
    "max_tokens": 8000,
    "messages": [
-    {"role": "user", "content": "sha256:1a8c6baa5da3b2e25a5c3099c28185fb85682d23a16f4aecc2ef5933e6127541 (7847 characters)"}
+    {"role": "user", "content": "sha256:92cacc8ed2be5462e86531059ef8af8117499034d1721115c032e30b9dd74360 (7834 characters)"}
    ],
    "temperature": 0.7,
    "thinking": {"type": "disabled"},
@@ -1764,7 +1764,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
-   "document_subtype": "a photo-essay post built around images with extended captions"
+   "document_subtype": "an entry on a volunteer collective's shared blog"
   },
   "stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_judgments.jsonl.0": {"prompt_id": "matrix_000001", "round": 0, "batch_id": "screen_round0_batch0000", "number": 1, "reasoning": "Considered hand 1.", "remove": false, "reason": ""},
   "stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_judgments.jsonl.1": {
@@ -1976,7 +1976,7 @@
      "voice_order": "unchanged",
      "length": "length_1_3x"
     },
-    "document_subtype": "a photo-essay post built around images with extended captions"
+    "document_subtype": "an entry on a volunteer collective's shared blog"
    },
    {
     "prompt_id": "matrix_000006",
@@ -2277,7 +2277,7 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions"
+     "document_subtype": "an entry on a volunteer collective's shared blog"
     },
     {
      "prompt_id": "matrix_000006",
@@ -2742,7 +2742,7 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "plan": "sha256:5468e268cf4412ec254136984c2937357ad3ac9d515cb9bc275dafe8cb8e949b (571 characters)",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "incoherent": false
@@ -2903,9 +2903,9 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:9b454e96167a14e8ce27a87fb35777f5bda46324cf78a949906bad3bc565116e (4186 characters)"
+     "prompt": "sha256:b684f90e416a84f0038ceed5bcde930ee4dae2ed62d64387a162f6bd7dc0e022 (4173 characters)"
     },
     {
      "prompt_id": "matrix_000006",
@@ -3561,7 +3561,7 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "content": "sha256:ac0aa9d04f1ba6458686b1a2c80545c333c66482edaade7aab63d05e8009d47d (905 characters)"
@@ -3728,7 +3728,7 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000005: the opening is generic.",
@@ -3889,7 +3889,7 @@
       "voice_order": "unchanged",
       "length": "length_1_3x"
      },
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000005."}
     },
     {

@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit a8545a92f51aa479da34998a344fbd017f8d4f98 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Scores exactly at the threshold on each dimension, one below on each, and near-duplicates just above and just below the 0.90 cull.",
  "configs_used_by_invocation": {
@@ -161,7 +161,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:6c814dca61a176418a35507f64f42ebe635b6287b4292ffcf4b2fd25c2c793e9 (7718 characters)",
+    "input": "sha256:99c5e6ffd935d4d3fb94fc0b8cad1e119cf7db7a2c1d134d1b45974440065e56 (7705 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -301,7 +301,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:cec162b8260cca37a1dd424c093c6be678aaff2ef5f8fc6a3fdff8a027a4ed3c (4335 characters)"}
+     {"role": "user", "content": "sha256:a7f385c52bf40fc83c296cd7aae833c03e6bcc39877b54df98c8153a1f5dedd9 (4322 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -600,7 +600,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:1e3f33cbd10e5412c44f9b19b3d5c7283d7544e934fbd6971e2c1c8f811cae39 (5376 characters)"}
+     {"role": "user", "content": "sha256:7a715d09294bca3362ce0369560e62103e0f99c16cc99efd54f530f220524d59 (5363 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -736,7 +736,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:ed454a776be063164e3703120df94495bd847fd6385e31442944372e115eea5a (2735 characters)"}
+     {"role": "user", "content": "sha256:f9da2c1f42f7b7a0e351866e6a8950856e998682f00d47db2ca98fb5e7f2ad4b (2722 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -872,7 +872,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:e145df6a6f535f6280a6e783c820eb3f76d1a1005ba9bdf07063d1e071157776 (6871 characters)"}
+     {"role": "user", "content": "sha256:d229718f4653bd8984d7cbebcdda458185cd031808da1af3a023eba90848c457 (6858 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -1013,7 +1013,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:bd9e6cdd462071ce4de076ae9946ae3ea1ea399ac38754851704218acbaa5cfd (3296 characters)"}
+     {"role": "user", "content": "sha256:6ff3559763c9cccf002eb3d932ab4c0b99fd8bf2d4eb070c05130951f7824a9b (3283 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1110,7 +1110,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:7cfb1ee5469bc483",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-    "document_subtype": "a photo-essay post built around images with extended captions",
+    "document_subtype": "an entry on a volunteer collective's shared blog",
     "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
     "considerations_spec": "",
     "content": "sha256:54d54b8895931bad20e935877ca985e93423e93a37c7cb620425ef77c4a6de8c (905 characters)",
@@ -1266,7 +1266,7 @@
      "prompt_id": "matrix_000005",
      "variables": "dealt_hand:9857ac782649d6df",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "plan": "sha256:5468e268cf4412ec254136984c2937357ad3ac9d515cb9bc275dafe8cb8e949b (571 characters)",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "incoherent": false
@@ -1335,9 +1335,9 @@
      "prompt_id": "matrix_000005",
      "variables": "dealt_hand:9857ac782649d6df",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:cec162b8260cca37a1dd424c093c6be678aaff2ef5f8fc6a3fdff8a027a4ed3c (4335 characters)"
+     "prompt": "sha256:a7f385c52bf40fc83c296cd7aae833c03e6bcc39877b54df98c8153a1f5dedd9 (4322 characters)"
     },
     {
      "prompt_id": "matrix_000006",
@@ -1931,7 +1931,7 @@
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "content": "sha256:ac0aa9d04f1ba6458686b1a2c80545c333c66482edaade7aab63d05e8009d47d (905 characters)"
@@ -2010,7 +2010,7 @@
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000005: the opening is generic.",
@@ -2080,7 +2080,7 @@
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
-     "document_subtype": "a photo-essay post built around images with extended captions",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000005."}
     },
     {
