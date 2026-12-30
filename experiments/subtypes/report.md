@@ -335,6 +335,39 @@ Runs (all `local_`, untracked): first run
 `2026-12-29_19-44_local_subtypes-ab2-subtypes-doc5`. Notional cost
 $13.09 across both runs; real API dollars spent: $0.
 
+## Status: on by default, with a switch (added 2026-12-29)
+
+Document subtypes are on by default for both SDF content profiles. The
+switch is `sdf.document_subtypes_enabled` in `config.yaml` (default `true`);
+`false` deals plain document types. The human profile has its own copy of
+the pool, `prompts/sdf_human/document_subtypes.txt`, identical to the animal
+one (the pool names venues and formats, not subjects), so an animal-versus-
+human comparison does not differ by subtypes. The two configs in this folder
+now differ only in that key: `config_control.yaml` sets it `false`,
+`config_subtypes.yaml` sets it `true`. The `sdf.document_subtypes_file` key
+named in hypotheses.md and in "Design as run" below is the switch the
+original experiment used; no code reads it any more.
+
+A code review of the branch led to three more fixes:
+
+- Only the deal and the description-write step draw a subtype. Every later
+  step renders the subtype saved on the document's record and nothing else.
+  Before, a record without one got a fresh draw, so a new run started
+  partway through an older, pre-subtype run would critique and revise a
+  finished draft against a venue it was never written for.
+- A full-matrix run (`sdf.n_prompts: null`) rendered the subtype but did not
+  save it on the record; it is saved now.
+- A mistyped `[header]` line in the pool file is an error. Before, it was
+  read as a subtype phrase and every line under it was filed under the
+  previous document type.
+
+Still open in this folder's scripts (not fixed): `gate_examples.py` renders
+the draft, critique and revise steps under a different document id than the
+description step, so those steps were shown a different example animal than
+the description was written around, and it records a failed generation as
+done, so a rerun skips it; `generate_pool.py` asks for more output tokens in
+one call than the `api` backend allows without streaming.
+
 ## Design as run (deviations from hypotheses.md: none)
 
 - Arms: `config_control.yaml` vs `config_subtypes.yaml` — identical (seed 0,
@@ -368,11 +401,11 @@ $13.09 across both runs; real API dollars spent: $0.
 
 ## Decision
 
-Not shipped by default in this branch (the flag stays absent from
-config.yaml). Recommended next step: replicate at n>=100 on the `api`
-backend with a duplicate control arm; if the structural-spread gain holds,
-ship the pool as a dealt refinement and consider regenerating it conditioned
-on (type x domain) as published pipelines do.
+Decision at the time of the experiment (2026-12-25): not shipped by default.
+Superseded on 2026-12-29: subtypes are on by default, see "Status" above.
+Still recommended: replicate at n>=100 on the `api` backend with a duplicate
+control arm, and consider regenerating the pool conditioned on (type x
+domain) as published pipelines do.
 
 Notional cost: control $2.55, subtypes $2.46, pool generation $0.41
 (claude_code backend; real API dollars spent this experiment: $0; Gemini

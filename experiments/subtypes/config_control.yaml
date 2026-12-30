@@ -47,6 +47,7 @@ sdf:
     style_mode: axes
     use_length: true
   score_model: claude-sonnet-5
+  document_subtypes_enabled: false
 dad:
   profile: animal
   scenario_model: claude-opus-5-5

@@ -209,6 +209,8 @@ def load_document_subtypes(path: Path, value_ids: dict[str, dict[str, str]]) -> 
         if not line or line.startswith("#"):
             continue
         header = SUBTYPE_HEADER_RE.fullmatch(line)
+        assert header or not line.startswith("["), (
+            f"{path.name} line {number}: {line!r} looks like a header but is not [document_type_id]")
         if header:
             current = header.group(1)
             assert current in known, (
@@ -251,20 +253,18 @@ def recorded_or_drawn_subtype(
     return picks[0] if picks else None
 
 
-def document_type_with_subtype(
-    record: dict, subtypes: dict[str, list[str]] | None, type_ids: dict[str, str], seed: int,
-) -> dict[str, str]:
-    """a ``{"document_type": "<text>, specifically <subtype>"}`` format override for a hand
-    with a recorded subtype or a dealt type with pool entries, else ``{}``. The recorded
-    draw wins, so every stage and --resume re-render the hand's own subtype."""
-    subtype = recorded_or_drawn_subtype(record, subtypes, type_ids, seed)
+def document_type_with_subtype(record: dict) -> dict[str, str]:
+    """a ``{"document_type": "<text>, specifically <subtype>"}`` format override for a record
+    that carries a subtype, else ``{}``. Only the deal and the description-write composer
+    draw; every other stage renders what the record holds."""
+    subtype = record.get(SUBTYPE_FIELD)
     text = record["variables"].get("document_type", "")
     return {"document_type": f"{text}, specifically {subtype}"} if subtype else {}
 
 
 def make_subtype_recorder(prompts_dir: Path, config: dict | None):
     """A ``(prompt_id, variables) -> subtype or None`` draw for recording in hand records,
-    or None when the config names no pool."""
+    or None when the run deals no subtypes."""
     _, _, value_ids = load_variables(Path(prompts_dir) / DEFAULT_VARIABLES.name)
     subtypes, seed = document_subtypes_beside(Path(prompts_dir), config, value_ids)
     if not subtypes:
@@ -280,13 +280,13 @@ DOCUMENT_SUBTYPES_FILENAME = "document_subtypes.txt"
 def document_subtypes_beside(
     prompts_dir: Path, config: dict | None, value_ids: dict[str, dict[str, str]],
 ) -> tuple[dict[str, list[str]] | None, int]:
-    """the (subtype pool, draw seed) of a prompts directory: its ``document_subtypes.txt``
-    when present (a prompt file like deal_constraints.txt, so the file is the switch;
-    a directory without one deals no subtypes), drawn on ``sdf.seed``."""
-    path = Path(prompts_dir) / DOCUMENT_SUBTYPES_FILENAME
-    if not path.exists():
-        return None, 0
+    """the (subtype pool, draw seed) of a prompts directory: its ``document_subtypes.txt``,
+    drawn on ``sdf.seed``. ``(None, 0)`` when ``sdf.document_subtypes_enabled`` is false
+    or the directory holds no pool file."""
     sdf = (config or {}).get("sdf") or {}
+    path = Path(prompts_dir) / DOCUMENT_SUBTYPES_FILENAME
+    if not sdf.get("document_subtypes_enabled", True) or not path.exists():
+        return None, 0
     return load_document_subtypes(path, value_ids), sdf.get("seed", 0)
 
 
@@ -342,10 +342,6 @@ def render_variable_lines(
     deal_rules: list[deal_constraints.DealRule] | None = None,
     entity_seed: int = DEFAULT_ENTITY_SEED,
     category_ids: dict[str, str] | None = None,
-    *,
-    document_subtypes: dict[str, list[str]] | None = None,
-    document_type_ids: dict[str, str] | None = None,
-    subtype_seed: int = 0,
 ) -> str:
     """The planning prompt's variable lines for one hand, as the planner sees them, with the deal rules' rendering rules applied.
     ``template`` defaults to the repo's layer1.txt (pass a run's snapshot to match that run)."""
@@ -358,28 +354,20 @@ def render_variable_lines(
     # From the first variable line to the last, blank lines between them included,
     # so the span is a verbatim stretch of the planner's prompt.
     return "\n".join(lines[holding[0]:holding[-1] + 1]).format(
-        **{**assignment, **document_type_with_subtype(
-            record, document_subtypes, document_type_ids or {}, subtype_seed)},
+        **{**assignment, **document_type_with_subtype(record)},
         sentient_example=species_example_for(
             assignment, record["prompt_id"], entity_seed, category_ids),
     )
 
 
-def make_variable_line_renderer(
-    prompts_dir: Path, entity_seed: int = DEFAULT_ENTITY_SEED, *, config: dict | None = None
-):
+def make_variable_line_renderer(prompts_dir: Path, entity_seed: int = DEFAULT_ENTITY_SEED):
     """A one-argument ``record -> variable lines`` function bound to a prompts
-    directory (a run's snapshot): its layer1.txt and deal_constraints.txt.
-    ``config`` supplies the draw seed (``sdf.seed``) for the directory's optional document_subtypes.txt pool."""
+    directory (a run's snapshot): its layer1.txt and deal_constraints.txt."""
     template = (Path(prompts_dir) / DEFAULT_TEMPLATE.name).read_text(encoding="utf-8")
     _, _, value_ids = load_variables(Path(prompts_dir) / DEFAULT_VARIABLES.name)
     deal_rules = load_deal_rules(Path(prompts_dir) / DEAL_CONSTRAINTS_FILENAME, value_ids)
     category_ids = sentient_category_ids_by_text(value_ids)
-    subtypes, subtype_seed = document_subtypes_beside(Path(prompts_dir), config, value_ids)
-    type_ids = document_type_ids_by_text(value_ids)
-    return lambda record: render_variable_lines(
-        record, template, deal_rules, entity_seed, category_ids,
-        document_subtypes=subtypes, document_type_ids=type_ids, subtype_seed=subtype_seed)
+    return lambda record: render_variable_lines(record, template, deal_rules, entity_seed, category_ids)
 
 
 def render_variable_lines_for_template(template_text: str, prompts_dir: Path, config: dict):
@@ -387,7 +375,7 @@ def render_variable_lines_for_template(template_text: str, prompts_dir: Path, co
     if "{variable_lines}" not in template_text:
         return lambda record: ""
     return make_variable_line_renderer(
-        prompts_dir, config["sdf"].get("entity_pool_seed", DEFAULT_ENTITY_SEED), config=config)
+        prompts_dir, config["sdf"].get("entity_pool_seed", DEFAULT_ENTITY_SEED))
 
 
 def compose_records(

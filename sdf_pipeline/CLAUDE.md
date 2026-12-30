@@ -175,12 +175,14 @@ file writes stay on the main thread, in input order.
 SDF layer 1's composition half is not an LLM call — a weighted variables matrix
 (`prompts/sdf/variables.txt`: document type, culture/language, tone, resolution, centrality,
 AI-literacy, kinds of minds, framing, domain, decision scale, AI role, failure mode avoided) is
-deck-sampled so per-variable shares match the weights exactly (largest-remainder quotas). The optional
-subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt`, present
-= on, no config key — and refines each dealt document_type with one venue drawn uniformly per hand (on `sdf.seed`): the deal records the draw as `document_subtype` beside
+deck-sampled so per-variable shares match the weights exactly (largest-remainder quotas). The
+subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt` in both
+profiles' prompt folders, on by default and switched off by `sdf.document_subtypes_enabled: false` (a prompt
+folder without the file also deals none) — and refines each dealt document_type with one venue drawn uniformly per hand (on `sdf.seed`): the deal records the draw as `document_subtype` beside
 `variables` (which always keeps the plain parent), the screen judges it, a redealt hand records a fresh
-one, and the field rides every stage record into the final corpus; records without the field (older runs)
-fall back to the deterministic per-prompt-id draw from the run's snapshot pool. One description write
+one, and the field rides every stage record into the final corpus. Only the deal and the description-write
+composer draw; every later stage renders the recorded field and nothing else, so a record without it (an
+older run, or one seeded from it) stays plain. One description write
 call per document (layer 2) turns each combination into a self-contained DOCUMENT DESCRIPTION
 spec; only the spec travels downstream (extracted fail-closed; INCOHERENT combinations are
 recorded as deliberate rejections). Every downstream stage is anchored to the spec so the

@@ -1,4 +1,4 @@
-# subtypes arm: identical to config_control.yaml except document_subtypes_file.
+# subtypes arm: identical to config_control.yaml except sdf.document_subtypes_enabled.
 backend: claude_code
 model: claude-haiku-5-5
 max_tokens: 4000
@@ -46,7 +46,7 @@ sdf:
     style_mode: axes
     use_length: true
   score_model: claude-sonnet-5
-  document_subtypes_file: document_subtypes.txt
+  document_subtypes_enabled: true
 dad:
   profile: animal
   scenario_model: claude-opus-5-5

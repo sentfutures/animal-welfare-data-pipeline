@@ -676,15 +676,65 @@ def test_document_subtypes_parser_rejects_unknown_parent_id(tmp_path):
         cp.load_document_subtypes(pool_file, value_ids)
 
 
+@pytest.mark.parametrize("header", ["[news article]", "[news_article] # 49", "[news_article"])
+def test_document_subtypes_parser_rejects_a_malformed_header(tmp_path, header):
+    _, _, value_ids = cp.load_variables(write(tmp_path / "variables.txt", SUBTYPES_VARIABLES))
+    pool_file = write(tmp_path / "document_subtypes.txt",
+                      f"[blog_post]\na cooking blog post\n{header}\na wire report\n")
+    with pytest.raises(AssertionError, match="looks like a header"):
+        cp.load_document_subtypes(pool_file, value_ids)
+
+
+def test_the_config_switch_turns_subtypes_off_with_the_pool_file_present(tmp_path):
+    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    _, _, value_ids = cp.load_variables(prompts_dir / "variables.txt")
+    off = {"sdf": {"seed": 3, "document_subtypes_enabled": False}}
+    assert cp.document_subtypes_beside(prompts_dir, off, value_ids) == (None, 0)
+    assert cp.make_subtype_recorder(prompts_dir, off) is None
+    for on in ({"sdf": {"seed": 3}}, {"sdf": {"seed": 3, "document_subtypes_enabled": True}}):
+        pool, seed = cp.document_subtypes_beside(prompts_dir, on, value_ids)
+        assert pool == {"blog_post": BLOG_SUBTYPES} and seed == 3
+        assert cp.make_subtype_recorder(prompts_dir, on) is not None
+
+
+@pytest.mark.parametrize("profile_dir", ["sdf", "sdf_human"])
+def test_each_profile_ships_a_pool_whose_headers_are_its_own_document_types(profile_dir):
+    prompts_dir = REPO_ROOT / "prompts" / profile_dir
+    _, _, value_ids = cp.load_variables(prompts_dir / "variables.txt")
+    pool = cp.load_document_subtypes(prompts_dir / cp.DOCUMENT_SUBTYPES_FILENAME, value_ids)
+    assert set(pool) == set(value_ids["document_type"])
+    assert all(pool.values())
+
+
+def test_a_full_matrix_run_records_the_subtype_beside_the_value_ids(tmp_path, stub_claude):
+    from sdf_pipeline.layer2_description_write_and_description_rewrite import description_write
+    from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import RECORDS_VALUE_IDS_MANIFEST_KEY
+    from sdf_plan_draft_rewrite_and_score_test_builders import plan_reply
+    (tmp_path / "prompts").mkdir()
+    prompts_dir = _subtypes_prompts_dir(tmp_path / "prompts", "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    write(prompts_dir / "preamble.txt", "preamble\n")
+    write(tmp_path / "run_manifest.json", json.dumps({RECORDS_VALUE_IDS_MANIFEST_KEY: True}))
+    stage_dir = tmp_path / "layer2"
+    stage_dir.mkdir()
+    config = {"model": "claude-haiku-4-5", "max_tokens": 4000, "temperature": 1.0, "workers": 1,
+              "sdf": {"n_prompts": None, "seed": 3, "screen_enabled": False}}
+    stub_claude(lambda user_message, **kw: plan_reply())
+    plans = description_write.run(config, prompts_dir, stage_dir)
+    for file_records in (utils.load_jsonl(stage_dir / "prompts.jsonl"), plans):
+        by_type = {r["variables"]["document_type"]: r for r in file_records}
+        assert by_type["a blog post"]["document_subtype"] in BLOG_SUBTYPES
+        assert "variable_value_ids" in by_type["a blog post"]
+        assert "document_subtype" not in by_type["a news article"]
+
+
 def test_rendering_is_unchanged_without_a_pool_file(tmp_path):
-    """the pool file is the switch: a prompts directory without document_subtypes.txt
-    (an older run's snapshot, the human profile) renders byte-identically plain."""
+    """a prompts directory without document_subtypes.txt (an older run's snapshot)
+    renders byte-identically plain."""
     prompts_dir = _subtypes_prompts_dir(tmp_path)   # no pool file written
     record = {"prompt_id": "matrix_000000",
               "variables": {"document_type": "a blog post",
                             "culture": "the United States, written in English"}}
     plain = cp.render_variable_lines(record, SUBTYPES_TEMPLATE)
-    assert cp.make_variable_line_renderer(prompts_dir, config={"sdf": {"seed": 3}})(record) == plain
     assert cp.make_variable_line_renderer(prompts_dir)(record) == plain
     assert cp.make_subtype_recorder(prompts_dir, {"sdf": {"seed": 3}}) is None
     values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
@@ -700,17 +750,16 @@ def test_rendering_is_unchanged_without_a_pool_file(tmp_path):
 
 def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
     """on: the dealt document_type renders as '<text>, specifically <subtype>' in the
-    composed description-write prompt and the variable lines, with the same pool draw
-    per (seed, prompt id) at every stage; variables keeps the plain dealt value."""
+    composed description-write prompt, drawn per (seed, prompt id) and recorded; the
+    variable lines of later stages render that recorded draw; variables keeps the plain dealt value."""
     pool_text = "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n"
     prompts_dir = _subtypes_prompts_dir(tmp_path, pool_text)
-    config = {"sdf": {"seed": 3}}
     values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
     pool = cp.load_document_subtypes(prompts_dir / "document_subtypes.txt", value_ids)
     recs = list(cp.compose_records(
         SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids,
         document_subtypes=pool))
-    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
+    renderer = cp.make_variable_line_renderer(prompts_dir)
     blog_recs = [r for r in recs if r["variables"]["document_type"] == "a blog post"]
     assert blog_recs
     for r in blog_recs:
@@ -718,32 +767,35 @@ def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
         assert f"a blog post, specifically {expected}." in r["prompt"]
         assert r["variables"]["document_type"] == "a blog post"  # variables keeps the plain parent
         assert r["document_subtype"] == expected  # the draw is recorded beside variables
-        lines = renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]})
-        assert f"a blog post, specifically {expected}." in lines
-        assert renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]}) == lines
+        assert f"a blog post, specifically {expected}." in renderer(r)
     again = list(cp.compose_records(
         SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids,
         document_subtypes=pool))
     assert [r["prompt"] for r in recs] == [r["prompt"] for r in again]
 
 
-def test_parent_type_without_pool_entries_renders_unchanged(tmp_path):
+def test_parent_type_without_pool_entries_gets_no_subtype(tmp_path):
     prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
-    config = {"sdf": {"seed": 3}}
-    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
-    record = {"prompt_id": "matrix_000001",
-              "variables": {"document_type": "a news article",
+    draw = cp.make_subtype_recorder(prompts_dir, {"sdf": {"seed": 3}})
+    variables = {"document_type": "a news article", "culture": "the United States, written in English"}
+    assert draw("matrix_000001", variables) is None
+
+
+def test_a_record_without_a_subtype_renders_plain_even_beside_a_pool(tmp_path):
+    """later stages never draw: a record from a run made before subtypes existed stays plain."""
+    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    record = {"prompt_id": "matrix_000000",
+              "variables": {"document_type": "a blog post",
                             "culture": "the United States, written in English"}}
-    lines = renderer(record)
-    assert "Type: the document is a news article." in lines
+    lines = cp.make_variable_line_renderer(prompts_dir)(record)
+    assert "Type: the document is a blog post." in lines
     assert ", specifically " not in lines
 
 
 def test_recorded_subtype_wins_over_the_pool_draw(tmp_path):
     """a record's stored draw renders at every stage, even when the live pool would draw differently."""
     prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
-    config = {"sdf": {"seed": 3}}
-    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
+    renderer = cp.make_variable_line_renderer(prompts_dir)
     record = {"prompt_id": "matrix_000000",
               "variables": {"document_type": "a blog post",
                             "culture": "the United States, written in English"},

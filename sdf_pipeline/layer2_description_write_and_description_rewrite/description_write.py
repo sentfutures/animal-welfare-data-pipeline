@@ -133,7 +133,8 @@ def run(
             ids_by_hand, notes_by_hand = value_ids_of_hands(prompts, value_ids)
             announce_hands_with_a_value_that_has_no_unique_id(notes_by_hand, len(prompts))
             prompts = [{"prompt_id": r["prompt_id"], "variables": r["variables"],
-                        "variable_value_ids": ids_by_hand[r["prompt_id"]], "system": r["system"], "prompt": r["prompt"]}
+                        "variable_value_ids": ids_by_hand[r["prompt_id"]], **cp.subtype_field_of(r),
+                        "system": r["system"], "prompt": r["prompt"]}
                        for r in prompts]
         for rec in prompts:
             utils.append_jsonl(rec, prompts_path)

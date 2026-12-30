@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit b37d77605e9502afaeb884c7a3bddb19137b3ae0 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit b777400023b591986fbcb5710f58f07e6ec45057 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "A complete run, then --resume --layer 2, 3 and 4 after deleting the later stages' files (layer 3 with an explicit revision record on one draft), then --layer 2 with a held-out description rewrite.",
  "configs_used_by_invocation": {

@@ -67,12 +67,11 @@ class Pipeline:
         self.revise_renderer = ReviewPromptRenderer(config, prompts_dir, prompts_dir / REVISE_TEMPLATE)
 
     def forced_variable_lines(self, pid: str, subtype: str):
-        """a variable-line renderer whose subtype pool holds only the flagged subtype,
+        """a variable-line renderer that stamps the flagged subtype on each record,
         so every stage renders the same document_type line as the forced layer-1 deal."""
-        pool = {pid: [subtype]}
         return lambda record: cp.render_variable_lines(
-            record, self.template1, self.deal_rules, self.entity_seed, self.category_ids,
-            document_subtypes=pool, document_type_ids=self.type_ids, subtype_seed=0)
+            {**record, cp.SUBTYPE_FIELD: subtype},
+            self.template1, self.deal_rules, self.entity_seed, self.category_ids)
 
     def hand_for(self, parent_id: str, seed: int) -> dict:
         """one deck-dealt, rule-repaired hand whose document_type is the flag's parent."""
