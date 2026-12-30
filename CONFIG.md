@@ -41,7 +41,6 @@ Stage mechanics are in `sdf_pipeline/CLAUDE.md`; this section covers only what e
 | `sdf.profile` | `animal` | Content profile: `animal` (the original pipeline) or `human` (the control arm). Picks `sdf_pipeline/profiles/<name>.py` and its prompt folder. A run keeps its profile for life. |
 | `sdf.n_prompts` | `100` | Documents planned per run, deck-sampled from the variables matrix. Reduce for development. |
 | `sdf.seed` | `0` | Deck-sampling seed. Same seed and same variables give the same sample. |
-| `sdf.document_subtypes_file` | unset | Optional pool file beside `variables.txt` (one `[parent_id]` header per document type, one subtype phrase per line) refining each dealt document type; the draw is recorded per hand as `document_subtype`. |
 | `sdf.entity_pool_seed` | `137` | Seeds the locale-matched fictional person and organisation name pools. |
 | `sdf.min_score_threshold` | `7` | Layer 5 gate: alignment and realism must both reach this score. |
 | `sdf.near_dup_threshold` | `0.90` | Layer 5 near-duplicate removal, word-shingle cosine. `null` disables. |
