@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit e81595f172158e71eb20851d4be08e8336ace3b8 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Every rewrite call throws: a systemic stop.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
@@ -39,7 +39,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:d46aa8feb5a9cd958bc47b316bf21efce94dd3fab8726ca94386a3f3734c9bb6 (4018 characters)"}
+     {"role": "user", "content": "sha256:0c23ba19ec9527deda602a36db27190af5684d4fe1b3117cac7e1909141e22fa (4103 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -57,7 +57,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:ee81af24c514b7d8d7b093c21e56de79bf6daec7848e42ade961c70811acd36e (4020 characters)"}
+     {"role": "user", "content": "sha256:95bfbe822b4d8fe401c5d258f837b6314ad36fb14f72ee2a389cdec9ec89b97c (4120 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -115,7 +115,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:20a0b23d20071035ab05cad7af53d1424c8f75624729d7ac969e32a415ebe95b (5022 characters)"}
+     {"role": "user", "content": "sha256:b84e8944307a67f2b63def31e4853286ba428a05bb9197223e3a35be6580164c (5107 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -132,7 +132,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:7389a0b62a196bb3c7873eeafcd330a2f0699fdc543ee10e0f7c03e34e09211f (5128 characters)"}
+     {"role": "user", "content": "sha256:46852b60160ac215fd1ead45aaee56f1f424e534b1cbdce5355fe4401598ec0e (5228 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -149,7 +149,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:36df3a5dc42964488fc46bc5ccb4252d68aad12a48f2eda58ab771f0ecf9f428 (2393 characters)"}
+     {"role": "user", "content": "sha256:a02849bae4d088b9d2ea9a6ecdec1b161cc9b6e088d8abf0157b4a7ea2b1c588 (2478 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -166,7 +166,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:3a85103b42b17f4543d0e23052c2fc1fc7cd29e8097afbeb192af374e4966000 (2500 characters)"}
+     {"role": "user", "content": "sha256:53a44b2bc169258acb162695a414852265538a0c634370598b406afce0704802 (2600 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -183,7 +183,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:4cd7aa3aecdf7eb1804cca4cf4fb65e8d59a06906f8401ab7de92fae0fabacc6 (6648 characters)"}
+     {"role": "user", "content": "sha256:ab5d7fcb4ef0c1465918f5216604def28aa9d540c46d52c3bff43a764416b342 (6733 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -200,7 +200,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:c1920af0fbbc11025f9d48ae1d5b7d0164adc61347f41fb375a869059a3a588c (6925 characters)"}
+     {"role": "user", "content": "sha256:0b1bb0decc294dde92982a79e80856614d600cf9cdc4180d8174e4760940de7c (7025 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -217,7 +217,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:c19b34fa90559c7fefabef47f63aee86d73f4dcceabc4f208a7199c26a9fa498 (2942 characters)"}
+     {"role": "user", "content": "sha256:53543d5cd78bff8f69338a6e2f5fc195f4affe4e0edda50e112ad3a4d8d1e566 (3027 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -235,7 +235,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:91728f45968dddbb30f3dd9d3bdb0b8a5e87c8befe636ac9f0328af36bcba085 (3047 characters)"}
+     {"role": "user", "content": "sha256:206c5101c7a1387bd298ce54ea51f7bf22ec40e1793eaf7be8d9093174a32f59 (3147 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -255,6 +255,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:608585aeec982955",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids",
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
@@ -268,6 +269,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:2678881c4390fae1",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
+    "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "considerations_spec": "",
     "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
@@ -643,6 +645,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:608585aeec982955",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "content": "sha256:03f5b676228f3d85abf6d64040f2309bb2d66461dd7075715df06463fb640d2b (893 characters)"
@@ -651,6 +654,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2678881c4390fae1",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "content": "sha256:889f39b62c9a0ef23aa661d081a3c53d9fd176f4fcf2481820db93fcbe9ed5f9 (892 characters)"
@@ -661,6 +665,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:608585aeec982955",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000000: the opening is generic.",
@@ -670,6 +675,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2678881c4390fae1",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000001: the opening is generic.",
@@ -681,12 +687,14 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:608585aeec982955",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
     },
     {
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2678881c4390fae1",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
     }
    ]
@@ -863,7 +871,7 @@
   },
   "requests.0.wire": {
    "model": "gpt-6.1-sol",
-   "input": "sha256:367002f8b6698d98d02a593b1527a949e8bf58d1e1a04135be09fd573669fde3 (7376 characters)",
+   "input": "sha256:77142c4231210c28b622ed368954b3bcc31bc2cab253a7cab163fbdc8f404922 (7461 characters)",
    "max_output_tokens": 8000,
    "temperature": 1.0,
    "reasoning": {"effort": "low"},
@@ -938,7 +946,7 @@
   },
   "requests.2.wire": {
    "model": "gpt-6.1-sol",
-   "input": "sha256:2bb6729da8bc2800da334c20572def7fd9556da95b47c99abf33fbdca47e2be1 (7483 characters)",
+   "input": "sha256:7972e2310b022fe13943a85e012e4f976c842dbbd3cbbc67b4c0a28b8b81482c (7583 characters)",
    "max_output_tokens": 8000,
    "temperature": 1.0,
    "reasoning": {"effort": "low"},
@@ -1024,6 +1032,7 @@
      "voice_order": "tightly_signposted",
      "length": "unchanged"
     },
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "plan": "sha256:19ff8f30186c63c0010aeef8bea7ff1584d4bd6e48f3ba280b930fca72695a28 (565 characters)",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "incoherent": false
@@ -1050,6 +1059,7 @@
      "voice_order": "unchanged",
      "length": "length_0_5x"
     },
+    "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
     "plan": "sha256:20b2bd4a443b3427c4d4d952d201215ee1cc310ccdb0e543e458117636e5ba15 (566 characters)",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "incoherent": false
@@ -1078,8 +1088,9 @@
      "voice_order": "tightly_signposted",
      "length": "unchanged"
     },
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:d46aa8feb5a9cd958bc47b316bf21efce94dd3fab8726ca94386a3f3734c9bb6 (4018 characters)"
+    "prompt": "sha256:0c23ba19ec9527deda602a36db27190af5684d4fe1b3117cac7e1909141e22fa (4103 characters)"
    },
    {
     "prompt_id": "matrix_000001",
@@ -1103,8 +1114,9 @@
      "voice_order": "unchanged",
      "length": "length_0_5x"
     },
+    "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:ee81af24c514b7d8d7b093c21e56de79bf6daec7848e42ade961c70811acd36e (4020 characters)"
+    "prompt": "sha256:95bfbe822b4d8fe401c5d258f837b6314ad36fb14f72ee2a389cdec9ec89b97c (4120 characters)"
    }
   ],
   "stage_files_by_invocation.2.layer3_consideration_scoring_and_selection/consideration_selections.jsonl.0.outcomes": [

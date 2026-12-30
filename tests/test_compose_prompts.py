@@ -629,7 +629,7 @@ def test_render_variable_lines_apply_the_reword_rules_so_later_stages_see_the_pl
     assert "The AI the discussion is about is" in renderer({"prompt_id": "matrix_000000", "variables": no_scenario})
 
 
-# --- document subtypes (optional sdf.document_subtypes_file) ---
+# --- document subtypes (optional document_subtypes.txt beside variables.txt) ---
 
 SUBTYPES_TEMPLATE = (
     "Write a document.\n"
@@ -676,16 +676,17 @@ def test_document_subtypes_parser_rejects_unknown_parent_id(tmp_path):
         cp.load_document_subtypes(pool_file, value_ids)
 
 
-def test_rendering_is_unchanged_without_the_document_subtypes_key(tmp_path):
-    """default-off: no sdf.document_subtypes_file key means byte-identical output,
-    even when a pool file happens to exist beside variables.txt."""
-    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+def test_rendering_is_unchanged_without_a_pool_file(tmp_path):
+    """the pool file is the switch: a prompts directory without document_subtypes.txt
+    (an older run's snapshot, the human profile) renders byte-identically plain."""
+    prompts_dir = _subtypes_prompts_dir(tmp_path)   # no pool file written
     record = {"prompt_id": "matrix_000000",
               "variables": {"document_type": "a blog post",
                             "culture": "the United States, written in English"}}
     plain = cp.render_variable_lines(record, SUBTYPES_TEMPLATE)
-    assert cp.make_variable_line_renderer(prompts_dir, config={"sdf": {}})(record) == plain
+    assert cp.make_variable_line_renderer(prompts_dir, config={"sdf": {"seed": 3}})(record) == plain
     assert cp.make_variable_line_renderer(prompts_dir)(record) == plain
+    assert cp.make_subtype_recorder(prompts_dir, {"sdf": {"seed": 3}}) is None
     values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
     recs = list(cp.compose_records(
         SUBTYPES_TEMPLATE, values, weights, None, n_prompts=4, seed=3, value_ids=value_ids))
@@ -694,6 +695,7 @@ def test_rendering_is_unchanged_without_the_document_subtypes_key(tmp_path):
         document_subtypes=None))
     assert [r["prompt"] for r in recs] == [r["prompt"] for r in again]
     assert all(", specifically " not in r["prompt"] for r in recs)
+    assert all("document_subtype" not in r for r in recs)
 
 
 def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
@@ -702,7 +704,7 @@ def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
     per (seed, prompt id) at every stage; variables keeps the plain dealt value."""
     pool_text = "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n"
     prompts_dir = _subtypes_prompts_dir(tmp_path, pool_text)
-    config = {"sdf": {"document_subtypes_file": "document_subtypes.txt", "seed": 3}}
+    config = {"sdf": {"seed": 3}}
     values, weights, value_ids = cp.load_variables(prompts_dir / "variables.txt")
     pool = cp.load_document_subtypes(prompts_dir / "document_subtypes.txt", value_ids)
     recs = list(cp.compose_records(
@@ -714,7 +716,8 @@ def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
     for r in blog_recs:
         expected = entity_pools.sample_for(BLOG_SUBTYPES, 1, f"subtype:{r['prompt_id']}", 3)[0]
         assert f"a blog post, specifically {expected}." in r["prompt"]
-        assert r["variables"]["document_type"] == "a blog post"  # subtype never stored
+        assert r["variables"]["document_type"] == "a blog post"  # variables keeps the plain parent
+        assert r["document_subtype"] == expected  # the draw is recorded beside variables
         lines = renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]})
         assert f"a blog post, specifically {expected}." in lines
         assert renderer({"prompt_id": r["prompt_id"], "variables": r["variables"]}) == lines
@@ -726,7 +729,7 @@ def test_document_subtype_rendered_from_pool_and_deterministic(tmp_path):
 
 def test_parent_type_without_pool_entries_renders_unchanged(tmp_path):
     prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
-    config = {"sdf": {"document_subtypes_file": "document_subtypes.txt", "seed": 3}}
+    config = {"sdf": {"seed": 3}}
     renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
     record = {"prompt_id": "matrix_000001",
               "variables": {"document_type": "a news article",
@@ -734,3 +737,65 @@ def test_parent_type_without_pool_entries_renders_unchanged(tmp_path):
     lines = renderer(record)
     assert "Type: the document is a news article." in lines
     assert ", specifically " not in lines
+
+
+def test_recorded_subtype_wins_over_the_pool_draw(tmp_path):
+    """a record's stored draw renders at every stage, even when the live pool would draw differently."""
+    prompts_dir = _subtypes_prompts_dir(tmp_path, "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    config = {"sdf": {"seed": 3}}
+    renderer = cp.make_variable_line_renderer(prompts_dir, config=config)
+    record = {"prompt_id": "matrix_000000",
+              "variables": {"document_type": "a blog post",
+                            "culture": "the United States, written in English"},
+              "document_subtype": "a gardening blog post"}
+    assert "a blog post, specifically a gardening blog post." in renderer(record)
+
+
+def test_deal_records_the_subtype_and_redeal_draws_its_own(tmp_path):
+    from sdf_pipeline.layer1_deal_variables_and_screen.deal_variables import deal_original_hands
+    from sdf_pipeline.layer1_deal_variables_and_screen.redeal import redeal_screened_out_hands
+    write(tmp_path / "variables.txt", (
+        "{document_type}\n"
+        "    0.5 :: [blog_post] a blog post\n"
+        "    0.5 :: [news_article] a news article\n"
+        "{culture}\n"
+        "    0.5 :: [culture_us] the United States, written in English\n"
+        "    0.5 :: [culture_uk] the United Kingdom, written in English\n"
+    ))
+    write(tmp_path / "layer1.txt", SUBTYPES_TEMPLATE)
+    write(tmp_path / "document_subtypes.txt", "[blog_post]\n" + "\n".join(BLOG_SUBTYPES) + "\n")
+    config = {"sdf": {"seed": 3}}
+    draw = cp.make_subtype_recorder(tmp_path, config)
+    values, weights, value_ids = cp.load_variables(tmp_path / "variables.txt")
+    hands = deal_original_hands(SUBTYPES_TEMPLATE, values, weights, 8, 3, [], value_ids, False, draw)
+    blog_hands = [h for h in hands if h["variables"]["document_type"] == "a blog post"]
+    assert blog_hands
+    for hand in blog_hands:
+        assert hand["document_subtype"] in BLOG_SUBTYPES
+        assert hand["variables"]["document_type"] == "a blog post"
+    assert all("document_subtype" not in h for h in hands
+               if h["variables"]["document_type"] == "a news article")
+    # a redeal mixes removed hands' cards into new hands, each recording its own draw
+    removed = [next(h["prompt_id"] for h in blog_hands
+                    if h["variables"]["culture"].startswith("the United States")),
+               next(h["prompt_id"] for h in hands
+                    if h["variables"]["document_type"] == "a news article"
+                    and h["variables"]["culture"].startswith("the United Kingdom"))]
+    new_records = redeal_screened_out_hands(hands, removed, 0, 3, [], value_ids, False, draw)
+    assert new_records
+    for record in new_records:
+        if record["variables"]["document_type"] == "a blog post":
+            assert record["document_subtype"] in BLOG_SUBTYPES
+        else:
+            assert "document_subtype" not in record
+
+
+def test_final_corpus_record_carries_the_recorded_subtype():
+    from sdf_pipeline.layer5_score_and_final_selection.run_layer import final_corpus_record
+    variables = {"document_type": "a blog post", "culture": "the United States, written in English"}
+    record = final_corpus_record("d0", variables, "desc", None, "text", {"alignment": 5},
+                                 document_subtype="a cooking blog post")
+    assert record["document_subtype"] == "a cooking blog post"
+    fields = list(record)
+    assert fields.index("document_subtype") == fields.index("variables") + 1
+    assert "document_subtype" not in final_corpus_record("d1", variables, "desc", None, "text", {"alignment": 5})
