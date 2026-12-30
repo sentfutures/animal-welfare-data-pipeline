@@ -23,8 +23,8 @@ Keys are written as dotted paths. A default of `unset` means the key is optional
 | `workers` | `8` | Concurrent calls within each SDF layer and DAD stage (1c, 2, 3). `1` is serial. |
 | `effort` | DAD stage tags at `high` | Reasoning effort: one level (`low`, `medium`, `high`, `xhigh`, `max`) for every call, or a map of stage tag to level. A stage missing from the map keeps its model's default (Opus 5.5: `low`). SDF and the evals keep their defaults. |
 | `thinking_headroom` | `13000` | Tokens added to `max_tokens` for models that always reason (Opus 5.5, Sonnet 5.5, `gpt-`, `gemini-`), so hidden reasoning cannot truncate the answer. |
-| `target_model_name` | `Gemma` | Who the generated data is ABOUT, not the generator `model`: renders the `{model_name}` token carried by prompts, charters and charter-principles CSVs, once, into each run's `inputs/` snapshot. `sdf.target_model_name` / `dad.target_model_name` override it per pipeline; with every key unset, SDF falls back to Claude and DAD to Gemma. |
-| `target_organization_name` | `Google` | Companion to `target_model_name` for the `{organization_name}` token. With every key unset, SDF falls back to Anthropic and DAD to Google. |
+| `target_model_name` | unset | Who the generated data is ABOUT, not the generator `model`: renders the `{model_name}` token carried by prompts, charters and charter-principles CSVs, once, into each run's `inputs/` snapshot. Unset, SDF defaults to Claude and DAD to Gemma (the charters' subject). `sdf.target_model_name` / `dad.target_model_name` override it per pipeline. |
+| `target_organization_name` | unset | Companion to `target_model_name` for the `{organization_name}` token. Unset, SDF defaults to Anthropic and DAD to Google. |
 
 ## `evals`
 

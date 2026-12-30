@@ -16,9 +16,10 @@ effort:  # one level for every call, or a map of stage tag -> low/medium/high/xh
   constitution_rewrite: high
 thinking_headroom: 13000  # tokens added to max_tokens for models that always reason
 
-# Target-model identity: who the generated data is ABOUT, not the generator `model` above
-target_model_name: Gemma
-target_organization_name: Google
+# Target-model identity: who the generated data is ABOUT, not the generator `model` above.
+# Unset, SDF defaults to Claude/Anthropic and DAD to Gemma/Google (the charters' subject).
+# target_model_name: Llama
+# target_organization_name: Meta
 
 evals:
   judge_model: claude-opus-5
