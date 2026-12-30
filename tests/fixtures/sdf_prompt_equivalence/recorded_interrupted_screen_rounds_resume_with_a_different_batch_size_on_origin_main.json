@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit b777400023b591986fbcb5710f58f07e6ec45057 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "The screen stops after one of two round-0 batches; the resume has another batch size and must reuse the saved batches, then stops after the redeal is dealt but not screened; the third invocation reuses the dealt round; the fourth keeps the accepted hands.",
  "configs_used_by_invocation": {
@@ -1803,6 +1803,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a weekend magazine cover story",
    "variable_lines": "sha256:8e45f8aff10c25790a2e2bb5f326ccad0699c9cd27307220086705f57ba19493 (1410 characters)"
   },
   "stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_rounds.jsonl.0": {
@@ -2067,6 +2068,7 @@
      "voice_order": "unchanged",
      "length": "unchanged"
     },
+    "document_subtype": "a weekend magazine cover story",
     "variable_lines": "sha256:8e45f8aff10c25790a2e2bb5f326ccad0699c9cd27307220086705f57ba19493 (1410 characters)"
    },
    {
@@ -2095,6 +2097,7 @@
      "voice_order": "tightly_signposted",
      "length": "length_0_7x"
     },
+    "document_subtype": "an entry on an academic field's community-run wiki",
     "variable_lines": "sha256:0d6438b970a287c818c83292fdea4e5b266c776eeb42f2ca674db8ac950e7016 (1394 characters)"
    }
   ],
@@ -2383,6 +2386,7 @@
       "voice_order": "unchanged",
       "length": "unchanged"
      },
+     "document_subtype": "a weekend magazine cover story",
      "variable_lines": "sha256:8e45f8aff10c25790a2e2bb5f326ccad0699c9cd27307220086705f57ba19493 (1410 characters)"
     },
     {
@@ -2411,6 +2415,7 @@
       "voice_order": "tightly_signposted",
       "length": "length_0_7x"
      },
+     "document_subtype": "an entry on an academic field's community-run wiki",
      "variable_lines": "sha256:0d6438b970a287c818c83292fdea4e5b266c776eeb42f2ca674db8ac950e7016 (1394 characters)"
     }
    ],

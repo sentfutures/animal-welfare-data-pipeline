@@ -242,7 +242,7 @@ def records(hands: list, outcomes: dict, run: Run) -> OutcomeRecords:
             rejection_records.append({
                 "prompt_id": hand["prompt_id"], "round": round_number, "batch_id": batch_id, "number": facts["number"],
                 "reason": facts["reason"], "variables": hand["variables"], **value_ids_field_of(hand),
-                "variable_lines": _render_variable_lines(run)(hand)})
+                **cp.subtype_field_of(hand), "variable_lines": _render_variable_lines(run)(hand)})
     return OutcomeRecords(
         records=(*((REJECTIONS_FILENAME, record) for record in rejection_records),
                  *((JUDGMENTS_FILENAME, record) for record in judgment_records)),

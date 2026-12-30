@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit b777400023b591986fbcb5710f58f07e6ec45057 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "config.yaml exactly as committed except sdf.n_prompts (100 to 12): every stage model, effort and default as the real file has them, nothing else changed.",
  "configs_used_by_invocation": {
@@ -1871,6 +1871,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:3de2639991eacf02",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids",
+     "document_subtype": "a conference workshop handout outlining a recommended protocol step by step",
      "variable_lines": "sha256:4edd104b35b14c0e140d438f1027fd2d2ca634e7d486b268c391ba9ad644ecb4 (1467 characters)"
     },
     {
@@ -1881,6 +1882,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:2070b82256104ee1",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.11.variable_value_ids",
+     "document_subtype": "a guide included in an event program booklet",
      "variable_lines": "sha256:7bfd505d753e358ae53ae0d0ae20be7049868ad5bb257cd7d7cbf9ba8a6d2f58 (1492 characters)"
     }
    ],

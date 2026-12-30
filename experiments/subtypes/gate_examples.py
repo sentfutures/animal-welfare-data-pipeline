@@ -9,8 +9,8 @@ render; later stages see only the description, as in a real run.
         --flags gate_flags.tsv --out gate_examples.jsonl
 
 flags file: tab-separated `parent_id<TAB>subtype<TAB>axes<TAB>reason` lines.
-Appends finished records to --out and skips subtypes already there, so an
-interrupted run resumes.
+Appends every record to --out and skips subtypes that already have a
+`status: ok` record there, so an interrupted run resumes and failures retry.
 """
 
 import argparse
@@ -165,7 +165,8 @@ def main() -> None:
         for line in args.out.read_text(encoding="utf-8").splitlines():
             if line.strip():
                 rec = json.loads(line)
-                done.add((rec["parent_id"], rec["subtype"]))
+                if rec["status"] == "ok":
+                    done.add((rec["parent_id"], rec["subtype"]))
     todo = [(i, f) for i, f in enumerate(flags) if (f["parent_id"], f["subtype"]) not in done]
     print(f"{len(flags)} flags, {len(done)} already done, {len(todo)} to generate\n")
 

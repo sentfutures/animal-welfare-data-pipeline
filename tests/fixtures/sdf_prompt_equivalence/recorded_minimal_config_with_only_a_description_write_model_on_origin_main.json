@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit b777400023b591986fbcb5710f58f07e6ec45057 on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Only sdf.n_prompts (12), sdf.min_score_threshold and sdf.description_write_model: every fallback chain (screen, select, description rewrite to the description write model; draft, rewrite, score to the global model) and every code default (screen batch size and redeal rounds, scoring attempts, seed, entity seed, revision style) is used. The screen removes two hands in each of rounds 0, 1 and 2; one document's scoring answer is unusable twice.",
  "configs_used_by_invocation": {
@@ -1964,6 +1964,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:3de2639991eacf02",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.4.variable_value_ids",
+     "document_subtype": "a conference workshop handout outlining a recommended protocol step by step",
      "variable_lines": "sha256:4edd104b35b14c0e140d438f1027fd2d2ca634e7d486b268c391ba9ad644ecb4 (1467 characters)"
     },
     {
@@ -1974,6 +1975,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:2070b82256104ee1",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.11.variable_value_ids",
+     "document_subtype": "a guide included in an event program booklet",
      "variable_lines": "sha256:7bfd505d753e358ae53ae0d0ae20be7049868ad5bb257cd7d7cbf9ba8a6d2f58 (1492 characters)"
     },
     {
@@ -1984,6 +1986,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:c7f401204e14d2ac",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.12.variable_value_ids",
+     "document_subtype": "a how-to leaflet produced by a community adult-education program",
      "variable_lines": "sha256:fd18d31cf8d13c59cc36cd54f6ab5d19b4dd87cc7beda30551606d4656ab0fb1 (1652 characters)"
     },
     {
@@ -1994,6 +1997,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:10154a2e71a1a6c1",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.13.variable_value_ids",
+     "document_subtype": "a manual hastily adapted by local staff from a generic corporate template",
      "variable_lines": "sha256:fbd834afec80b05042b18e72b6aab809b0d25bfc03625da185a2d5b7018db985 (1321 characters)"
     },
     {
@@ -2004,6 +2008,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:95708b44f7d45acd",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.14.variable_value_ids",
+     "document_subtype": "a laminated one-page procedure sheet posted beside a workstation",
      "variable_lines": "sha256:c13f5cfc80b5deb33fc93767678d968b047e4599ce369afb99ead5eef938a324 (1375 characters)"
     },
     {
@@ -2014,6 +2019,7 @@
      "reason": "No realistic document could satisfy every dealt value.",
      "variables": "dealt_hand:9fd8936b2b8febc0",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer1_deal_variables_and_screen/screen_hands.jsonl.15.variable_value_ids",
+     "document_subtype": "a printed quick-reference guide issued to field staff",
      "variable_lines": "sha256:3236458d5c23132643212644ac3bcd03682cdfdc3537aa316c87ee628f17d1d6 (1583 characters)"
     }
    ],

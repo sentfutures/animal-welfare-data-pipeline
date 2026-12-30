@@ -137,7 +137,11 @@ def main() -> None:
     parser.add_argument("--out", type=Path, default=Path("prompts/sdf/document_subtypes.txt"))
     parser.add_argument("--dedup-threshold", type=float, default=0.80,
                         help="Word-shingle cosine above which two subtypes are the same.")
+    parser.add_argument("--overwrite", action="store_true",
+                        help="Replace --out when it already exists.")
     args = parser.parse_args()
+    if args.out.exists() and not args.overwrite:
+        raise SystemExit(f"generate_pool: {args.out} exists; pass --overwrite or another --out")
 
     config = utils.load_config(args.config)
     api.init(args.config)

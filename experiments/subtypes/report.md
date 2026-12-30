@@ -354,7 +354,10 @@ A code review of the branch led to three more fixes:
   step renders the subtype saved on the document's record and nothing else.
   Before, a record without one got a fresh draw, so a new run started
   partway through an older, pre-subtype run would critique and revise a
-  finished draft against a venue it was never written for.
+  finished draft against a venue it was never written for. Accepted as is:
+  a new run started from an older run at the description-write step draws a
+  subtype there, unscreened; corpora are regenerated on the new pipeline, so
+  older runs are not carried forward.
 - A full-matrix run (`sdf.n_prompts: null`) rendered the subtype but did not
   save it on the record; it is saved now.
 - A mistyped `[header]` line in the pool file is an error. Before, it was
@@ -364,9 +367,11 @@ A code review of the branch led to three more fixes:
 Still open in this folder's scripts (not fixed): `gate_examples.py` renders
 the draft, critique and revise steps under a different document id than the
 description step, so those steps were shown a different example animal than
-the description was written around, and it records a failed generation as
-done, so a rerun skips it; `generate_pool.py` asks for more output tokens in
-one call than the `api` backend allows without streaming.
+the description was written around; `generate_pool.py` asks for more output
+tokens in one call than the `api` backend allows without streaming. Also
+open in the pipeline: when the screen removes a single hand, the redeal
+reproduces the same cards and gives up, dropping the document, although the
+redealt hand would draw a different subtype.
 
 ## Design as run (deviations from hypotheses.md: none)
 

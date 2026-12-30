@@ -182,7 +182,8 @@ folder without the file also deals none) — and refines each dealt document_typ
 `variables` (which always keeps the plain parent), the screen judges it, a redealt hand records a fresh
 one, and the field rides every stage record into the final corpus. Only the deal and the description-write
 composer draw; every later stage renders the recorded field and nothing else, so a record without it (an
-older run, or one seeded from it) stays plain. One description write
+older run, or one seeded from it after the description write) stays plain. A run seeded from an older run
+at the description write gets a subtype drawn there, which the screen never judged. One description write
 call per document (layer 2) turns each combination into a self-contained DOCUMENT DESCRIPTION
 spec; only the spec travels downstream (extracted fail-closed; INCOHERENT combinations are
 recorded as deliberate rejections). Every downstream stage is anchored to the spec so the
