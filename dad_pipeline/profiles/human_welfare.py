@@ -6,6 +6,7 @@ dad_pipeline/profiles/__init__.py for what a profile is."""
 NAME = "human_welfare"                       # formerly "human" (still accepted, see ALIASES)
 PROMPTS_SUBDIR = "dad_human_welfare"         # prompts/dad_human_welfare/
 OUTPUT_SUBDIR = "dad_human_welfare"          # outputs/dad_human_welfare/runs/
+DOCUMENTS_SUBDIR = "charter_human_welfare"   # constitutions/charter_human_welfare/
 CHARTER_FILENAME = "charter_human_welfare.md"
 PRINCIPLES_FILENAME = "charter_principles_human_welfare.csv"   # step-3 principles, distilled from the charter
 # Runs snapshotted under earlier file names carry these instead, newest first

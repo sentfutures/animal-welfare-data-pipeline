@@ -10,10 +10,31 @@ frontier models refuse a request that reads as reasoning extraction.
 import json
 from pathlib import Path
 
+from shared import constitution_loader, target_identity, utils
 from dad_pipeline import profiles
 
 OPEN_TAG = "<deliberation>"
 CLOSE_TAG = "</deliberation>"
+
+
+def principles_as_values_block(config: dict, prompts_dir: Path) -> str:
+    """the principles a cot run snapshotted (else the live set), with any
+    {model_name} token rendered to the resolved target identity, formatted as
+    the advisor's own held values — the same snapshot resolution step 3 uses
+    (dad_pipeline/step3_rewrite.py)."""
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    constitution_dir = utils.resolve_constitution_dir(prompts_dir)
+    base = constitution_dir
+    filename = next(
+        (name for name in profiles.principles_filenames()
+         if constitution_dir and (constitution_dir / name).exists()), None)
+    if filename is None:
+        base, filename = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
+    principles = constitution_loader.load_principles(
+        base, filename, model_name=identity.model_name)
+    return constitution_loader.format_principles_as_values(
+        principles, model_name=identity.model_name)
 
 
 def require_cot_templates(prompts_dir: Path, profile_name: str) -> None:

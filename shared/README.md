@@ -3,7 +3,7 @@
 Code both pipelines (and the evals) use: the model-call wrapper (`api.py`, with `openai_api.py`,
 `gemini_api.py` and `embeddings.py` behind it), key loading (`api_keys.py`), run folders and
 helpers (`utils.py`, `sdf_run_layouts.py`), the constitution loader (`constitution_loader.py`,
-see `constitution/README.md`), deal constraints and the variables matrix (`deal_constraints.py`,
+see `constitutions/README.md`), deal constraints and the variables matrix (`deal_constraints.py`,
 `matrix.py`), entity name pools (`entity_pools.py`) and cost aggregation (`costs.py`).
 
 This README holds the setup and call-wrapper detail that the repository's `CLAUDE.md` keeps only

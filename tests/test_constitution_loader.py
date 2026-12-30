@@ -28,7 +28,7 @@ def test_segment_content_is_verbatim_from_source():
 
 def test_full_constitution_joins_preamble_and_both_documents():
     full = constitution_loader.load_full_constitution()
-    claude = constitution_loader.load_constitution_claude()
+    claude = constitution_loader.load_constitution()
     reading = constitution_loader.load_constitution_welfare_reading()
     assert "joins two complementary frameworks" in full
     assert claude in full
@@ -38,7 +38,7 @@ def test_full_constitution_joins_preamble_and_both_documents():
 
 def test_constitution_with_principles_joins_preamble_constitution_and_block():
     joined = constitution_loader.load_constitution_with_principles()
-    claude = constitution_loader.load_constitution_claude()
+    claude = constitution_loader.load_constitution()
     block = constitution_loader.format_principles(constitution_loader.load_principles())
     assert claude in joined
     assert block in joined

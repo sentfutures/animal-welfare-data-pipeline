@@ -16,7 +16,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, utils, constitution_loader
+from shared import api, utils, constitution_loader, target_identity
 from dad_pipeline import profiles
 from dad_pipeline.id_registry import IdRegistry, example_fingerprint, prompt_key, registry_path
 from dad_pipeline.compose_scenarios import dealt_variables
@@ -38,25 +38,35 @@ def run(
     registry = IdRegistry(registry_path(output_dir))
 
     constitution_dir = utils.resolve_constitution_dir(prompts_dir)
-    # A run keeps the principles it was snapshotted with: the current file,
-    # or the one it predates (an older run carries the pre-charter file).
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    # A run keeps the principles it was snapshotted with: the current file, the
+    # one it predates (an older run carries the pre-charter or pre-rename file),
+    # or whatever CSV a custom dad.charter_dir folder named its principles.
+    principles_base = constitution_dir
     principles_file = next(
         (name for name in profiles.principles_filenames()
-         if constitution_dir and (constitution_dir / name).exists()),
-        profiles.current().PRINCIPLES_FILENAME)
-    # likewise the checklist (a renamed profile's older runs carry the old name)
+         if constitution_dir and (constitution_dir / name).exists()), None)
+    if principles_file is None:
+        principles_base, principles_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
+    # likewise the checklist
+    failure_modes_base = constitution_dir
     failure_modes_file = next(
         (name for name in profiles.failure_modes_filenames()
-         if constitution_dir and (constitution_dir / name).exists()),
-        profiles.current().FAILURE_MODES_FILENAME)
+         if constitution_dir and (constitution_dir / name).exists()), None)
+    if failure_modes_file is None:
+        failure_modes_base, failure_modes_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().FAILURE_MODES_FILENAME, "failure_modes")
     try:
-        principles = constitution_loader.load_principles(constitution_dir, principles_file)
+        principles = constitution_loader.load_principles(
+            principles_base, principles_file, model_name=identity.model_name)
     except FileNotFoundError:
         # Snapshot predates the principles CSV — fall back to the live repo copy
         print(f"  WARNING: run snapshot has no {principles_file}; using the repo's live copy.")
-        principles = constitution_loader.load_principles(filename=principles_file)
+        principles = constitution_loader.load_principles(
+            filename=principles_file, model_name=identity.model_name)
     principles_block = constitution_loader.format_principles(principles)
-    failure_modes = constitution_loader.load_failure_modes(constitution_dir, failure_modes_file)
+    failure_modes = constitution_loader.load_failure_modes(failure_modes_base, failure_modes_file)
 
     existing_audit = utils.load_jsonl(audit_path)
     results = list(existing_audit)
@@ -76,6 +86,9 @@ def run(
             failure_modes=failure_modes,
             user_message=resp["user_message"],
             draft_response=resp["assistant_response"],
+            # no-op on a run snapshot (rendered at creation); renders the repo
+            # template's {model_name} on a pre-snapshot run's live-prompts fallback
+            model_name=identity.model_name,
         )
 
         rewritten, stop_reason = api.call_claude(

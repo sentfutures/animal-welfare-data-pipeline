@@ -40,7 +40,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from shared import api, utils, constitution_loader
+from shared import api, utils, constitution_loader, target_identity
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
 from dad_pipeline import cot, profiles
 from dad_pipeline.cot import posthoc
@@ -72,8 +72,7 @@ def run(
     pending = [r for r in records
                if r["record_id"] not in done_ids and not checkpoint.is_done(r["record_id"])]
 
-    principles = constitution_loader.load_principles(filename=profiles.current().PRINCIPLES_FILENAME)
-    principles_block = constitution_loader.format_principles_as_values(principles)
+    principles_block = cot.principles_as_values_block(config, prompts_dir)
     c_model = _model(config, critique_model, "critique_model")
     r_model = _model(config, revise_model, "revise_model")
 
@@ -226,6 +225,11 @@ def main() -> None:
     profile = profiles.use(args.profile or profiles.name_from_config(config))
 
     root = Path(__file__).parent.parent.parent
+    dad_config = config.get("dad") or {}
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    documents_dir = root / "constitutions" / profile.DOCUMENTS_SUBDIR
+    if dad_config.get("charter_dir"):
+        documents_dir = Path(dad_config["charter_dir"])
     outputs_root = Path(os.environ.get("PIPELINE_OUTPUT_ROOT", root / "outputs"))
     runs_root = outputs_root / "dad_cot_revise" / "runs"
 
@@ -238,14 +242,20 @@ def main() -> None:
         cot.refuse_profile_mismatch(run_dir, profile.NAME)
     else:
         cot.require_cot_templates(root / "prompts" / profile.PROMPTS_SUBDIR, profile.NAME)
+        if dad_config.get("charter_dir"):
+            constitution_loader.documents_in(documents_dir)  # refuse a malformed folder before anything is created
         run_dir = utils.create_run_dir(
             runs_root, label=args.label, config=config,
             snapshot_dirs={
                 "prompts": root / "prompts" / profile.PROMPTS_SUBDIR,
-                "constitution": root / "constitution",
+                "constitution": documents_dir,
             },
-            extra_manifest_fields={"profile": profile.NAME},
+            extra_manifest_fields={
+                "profile": profile.NAME,
+                "target_identity": {"model_name": identity.model_name,
+                                    "organization_name": identity.organization_name}},
         )
+        target_identity.prepare_inputs_snapshot(run_dir, identity)
 
     prompts_dir = run_dir / "inputs" / "prompts"
     if not prompts_dir.is_dir():

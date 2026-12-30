@@ -39,7 +39,7 @@ from evals.model_judged_audit_support import (  # noqa: E402
     find_completed_keys, format_duration, read_all_records, read_jsonl, request_structured_output,
     run_directory_of, select_documents, sha256_of_file, timestamp_now, usage_paid_before_transport_failure,
     write_run_configuration)
-from shared import api, openai_api  # noqa: E402
+from shared import api, openai_api, target_identity  # noqa: E402
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags  # noqa: E402
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -119,8 +119,10 @@ def build_judgment_schema(axis_keys):
 
 
 class JudgeDefinition:
-    def __init__(self, prompt_directory=PROMPT_DIRECTORY):
-        self.instructions_text = read_text(instructions_file_path(prompt_directory))
+    def __init__(self, prompt_directory=PROMPT_DIRECTORY,
+                 identity: target_identity.TargetIdentity = target_identity.SDF_DEFAULT):
+        self.instructions_text = target_identity.render_text(
+            read_text(instructions_file_path(prompt_directory)), identity)
         self.axis_keys = parse_axis_keys(self.instructions_text)
         self.schema = build_judgment_schema(self.axis_keys)
         self.schema_name = SCHEMA_NAME
@@ -397,7 +399,8 @@ def main(argv=None):
         check_resume_configuration_matches(run_folder, configuration)
     write_run_configuration(run_folder, timestamp, configuration)
 
-    judge_definition = JudgeDefinition()
+    judge_definition = JudgeDefinition(identity=target_identity.resolve_run(
+        run_directory_of(arguments.input), "sdf", target_identity.SDF_DEFAULT))
     if len(judge_definition.axis_keys) != EXPECTED_AXIS_COUNT:
         sys.exit(f"error: expected {EXPECTED_AXIS_COUNT} axes in the prompt, found {len(judge_definition.axis_keys)}")
     (run_folder / f"instructions_sent_{timestamp}.txt").write_text(

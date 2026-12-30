@@ -23,6 +23,8 @@ Keys are written as dotted paths. A default of `unset` means the key is optional
 | `workers` | `8` | Concurrent calls within each SDF layer and DAD stage (1c, 2, 3). `1` is serial. |
 | `effort` | DAD stage tags at `high` | Reasoning effort: one level (`low`, `medium`, `high`, `xhigh`, `max`) for every call, or a map of stage tag to level. A stage missing from the map keeps its model's default (Opus 5.5: `low`). SDF and the evals keep their defaults. |
 | `thinking_headroom` | `13000` | Tokens added to `max_tokens` for models that always reason (Opus 5.5, Sonnet 5.5, `gpt-`, `gemini-`), so hidden reasoning cannot truncate the answer. |
+| `target_model_name` | unset | Who the generated data is ABOUT, not the generator `model`: renders the `{model_name}` token carried by prompts, charters and charter-principles CSVs, once, into each run's `inputs/` snapshot. Unset, SDF defaults to Claude and DAD to Gemma (the charters' subject). `sdf.target_model_name` / `dad.target_model_name` override it per pipeline. |
+| `target_organization_name` | unset | Companion to `target_model_name` for the `{organization_name}` token. Unset, SDF defaults to Anthropic and DAD to Google. |
 
 ## `evals`
 
@@ -39,6 +41,9 @@ Stage mechanics are in `sdf_pipeline/CLAUDE.md`; this section covers only what e
 | Key | Default | Description |
 |---|---|---|
 | `sdf.profile` | `animal` | Content profile: `animal` (the original pipeline) or `human` (the control arm). Picks `sdf_pipeline/profiles/<name>.py` and its prompt folder. A run keeps its profile for life. |
+| `sdf.target_model_name` | unset | Overrides `target_model_name` for SDF prompts. |
+| `sdf.target_organization_name` | unset | Overrides `target_organization_name` for SDF prompts. |
+| `sdf.constitution_dir` | unset | Alignment-document folder snapshotted into the run's `inputs/constitution`: one constitution (`constitution*.md`), its distilled principles `.csv` and a `failure_modes*` checklist. Defaults to the active profile's set under `constitutions/`. |
 | `sdf.n_prompts` | `100` | Documents planned per run, deck-sampled from the variables matrix. Reduce for development. |
 | `sdf.seed` | `0` | Deck-sampling seed. Same seed and same variables give the same sample. |
 | `sdf.entity_pool_seed` | `137` | Seeds the locale-matched fictional person and organisation name pools. |
@@ -117,6 +122,9 @@ Committed defaults run Opus 5.5 at every stage except the 1c gate (Sonnet 5.5), 
 | Key | Default | Description |
 |---|---|---|
 | `dad.profile` | `animal` | Content profile: `animal`, `human_welfare` or `human_ethics`. Picks `dad_pipeline/profiles/<name>.py` and its prompt folder. |
+| `dad.target_model_name` | unset | Overrides `target_model_name` for DAD: rendered into the charter, its principles CSV and the step-3 template. |
+| `dad.target_organization_name` | unset | Overrides `target_organization_name` for DAD. |
+| `dad.charter_dir` | unset | Alignment-document folder snapshotted into the run's `inputs/constitution`: one charter (`charter*.md` or `constitution*.md`), its distilled principles `.csv` and a `failure_modes*` checklist. Defaults to the active profile's set under `constitutions/`. Step 3 embeds only the principles CSV and failure modes; the charter itself is provenance. |
 | `dad.scenario_model` | `claude-opus-5-5` | 1a: scenario plan from the dealt cards. |
 | `dad.scenario_refusal_fallback_model` | `claude-sonnet-5-5` | 1a last-attempt model after repeated refusals. `null` disables. See [refusal fallbacks](#refusal-fallbacks). |
 | `dad.prompt_draft_model` | `claude-opus-5-5` | 1b: drafts the user message, one call per scenario. |

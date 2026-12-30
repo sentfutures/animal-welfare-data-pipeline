@@ -63,7 +63,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, utils, constitution_loader
+from shared import api, utils, constitution_loader, target_identity
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
 from dad_pipeline import cot, profiles
 
@@ -407,7 +407,9 @@ def main() -> None:
     root = Path(__file__).parent.parent
     prompts_dir = root / "prompts" / profile.PROMPTS_SUBDIR
     cot.require_cot_templates(prompts_dir, profile_name)
-    principles = constitution_loader.load_principles(filename=profile.PRINCIPLES_FILENAME)
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    principles = constitution_loader.load_principles(
+        filename=profile.PRINCIPLES_FILENAME, model_name=identity.model_name)
     principles_block = constitution_loader.format_principles(principles)
     judge_model = _judge_model(config)
 

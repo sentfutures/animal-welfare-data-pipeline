@@ -9,8 +9,9 @@ from typing import Callable
 
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
-from shared import constitution_loader, utils
+from shared import constitution_loader, target_identity, utils
 from shared.sdf_run_layouts import SCORE
+from sdf_pipeline import profiles
 from sdf_pipeline.layer4_draft_critique_and_revise.shared_by_this_layers_steps import REWRITES
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
 from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import value_ids_field_of
@@ -29,20 +30,25 @@ SCORES = StageFile(SCORE, "scores.jsonl", "doc_id")
 @dataclass(frozen=True)
 class ScoreInputs:
     """What every score request is built from, loaded once per run."""
-    constitution_claude: str
+    constitution: str
     template_path: Path
     render_variable_lines: Callable
+    identity: target_identity.TargetIdentity
 
 
 @loaded_once_per_run
 def _inputs(run: Run) -> ScoreInputs:
     template_path = utils.sdf_template_path(run.prompts_directory, 4)
+    identity = target_identity.resolve(run.config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
+    constitution_base, constitution_file = constitution_loader.resolve_document(
+        utils.resolve_constitution_dir(run.prompts_directory),
+        constitution_loader.CONSTITUTION_FILENAME, "document")
     return ScoreInputs(
-        constitution_claude=constitution_loader.load_constitution_claude(
-            utils.resolve_constitution_dir(run.prompts_directory)),
+        constitution=constitution_loader.load_constitution(constitution_base, constitution_file),
         template_path=template_path,
         render_variable_lines=cp.render_variable_lines_for_template(
-            template_path.read_text(encoding="utf-8"), run.prompts_directory, run.config))
+            template_path.read_text(encoding="utf-8"), run.prompts_directory, run.config),
+        identity=identity)
 
 
 def build_request(documents: list, run: Run) -> ModelRequest:
@@ -50,10 +56,15 @@ def build_request(documents: list, run: Run) -> ModelRequest:
     inputs = _inputs(run)
     system, user = cp.split_sections(utils.load_prompt(
         inputs.template_path,
-        constitution_claude=inputs.constitution_claude,
+        constitution=inputs.constitution,
+        # legacy placeholder name, for resuming a run snapshotted before the rename
+        constitution_claude=inputs.constitution,
         document_description=rewrite["description"],
         variable_lines=inputs.render_variable_lines({"prompt_id": rewrite["doc_id"], "variables": rewrite["variables"]}),
         improved_document=rewrite["content"],
+        # no-ops on a run snapshot (rendered at creation); render repo templates
+        model_name=inputs.identity.model_name,
+        organization_name=inputs.identity.organization_name,
     ))
     return STEP.model_request(
         rewrite, user, system, run,

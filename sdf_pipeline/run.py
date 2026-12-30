@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, costs, utils
+from shared import api, constitution_loader, costs, target_identity, utils
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
 from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import RECORDS_VALUE_IDS_MANIFEST_KEY
 from shared import sdf_run_layouts
@@ -91,6 +91,17 @@ def main() -> None:
     # The content profile (sdf.profile, default "animal") picks the prompt
     # folder, the principles file and where runs live; the code is shared.
     profile = profiles.use(profiles.name_from_config(config))
+    sdf_config = config.get("sdf") or {}
+    # {model_name}/{organization_name} in the prompts render to this identity,
+    # once, into the run's inputs snapshot (sdf.target_* beats the top-level
+    # target_* keys, which beat the Claude/Anthropic default).
+    identity = target_identity.resolve(config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
+    # The documents folder a new run snapshots: the profile's set under
+    # constitutions/, or any folder holding a constitution, a distilled
+    # principles CSV and a failure-modes checklist (sdf.constitution_dir).
+    documents_dir = root / "constitutions" / profile.DOCUMENTS_SUBDIR
+    if sdf_config.get("constitution_dir"):
+        documents_dir = Path(sdf_config["constitution_dir"])
     # PIPELINE_OUTPUT_ROOT redirects all run output (used by the test suite)
     outputs_root = Path(os.environ.get("PIPELINE_OUTPUT_ROOT", root / "outputs"))
     runs_root = outputs_root / profile.OUTPUT_SUBDIR / "runs"
@@ -129,20 +140,29 @@ def main() -> None:
         utils.warn_if_backend_changed(run_dir, config)
         _refuse_profile_change(run_dir, profile.NAME)
     else:
+        if sdf_config.get("constitution_dir"):
+            constitution_loader.documents_in(documents_dir)  # refuse a malformed folder before anything is created
         run_dir = utils.create_run_dir(
             runs_root,
             label=args.label,
             config=config,
             snapshot_dirs={
                 "prompts": root / "prompts" / profile.PROMPTS_SUBDIR,
-                "constitution": root / "constitution",
+                "constitution": documents_dir,
             },
             # Decided once, here: this run writes dealt value ids into its stage files. A run created
             # before this key existed lacks it and is resumed without ever gaining the field.
             # The layout is decided here too, and recorded, so a run keeps its folders and tags.
             extra_manifest_fields={RECORDS_VALUE_IDS_MANIFEST_KEY: True,
-                                   sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: layout.name},
+                                   sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: layout.name,
+                                   "target_identity": {"model_name": identity.model_name,
+                                                       "organization_name": identity.organization_name}},
         )
+    if not args.resume:
+        # New and seeded runs alike: render the identity tokens into the
+        # snapshot; a run keeps the result for life (a seeded source snapshot
+        # is already rendered, so a second render is a no-op).
+        target_identity.prepare_inputs_snapshot(run_dir, identity)
 
     with sdf_run_layouts.using_layout(layout):
         run_in_layout(args, config, layout, run_dir, start_layer)

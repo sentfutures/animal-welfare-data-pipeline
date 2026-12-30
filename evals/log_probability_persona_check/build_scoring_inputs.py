@@ -42,7 +42,7 @@ from evals.log_probability_persona_check.scoring_model_defaults import (MODEL_TY
                                                                         chat_template_keyword_arguments_for_model,
                                                                         resolve_scoring_model)
 from evals.sdf_eval_input_resolution import resolve_sdf_input  # noqa: E402
-from shared import utils  # noqa: E402
+from shared import target_identity, utils  # noqa: E402
 
 DEFAULT_INPUT = "outputs/sdf/latest"
 RUN_FOLDER_NAME_PREFIX = "log_probability_persona_check"
@@ -386,7 +386,11 @@ def main(argument_list=None):
     persona_set = persona_sets.load_persona_set(arguments.persona_set, generation_prompt_directory=generation_prompt_directory)
     framing_directory = PERSONA_CHECKS_PROMPT_DIRECTORY / persona_sets.MODEL_TYPE_FRAMING_DIRECTORY_NAME
     framing = persona_sets.load_model_type_framing(framing_directory)
-    generation_prompt_files = persona_sets.load_generation_prompt_files(generation_prompt_directory)
+    scored_run_identity = target_identity.resolve_run(
+        resolve_sdf_input(arguments.input).run_directory, "sdf", target_identity.SDF_DEFAULT)
+    generation_prompt_files = persona_sets.load_generation_prompt_files(
+        generation_prompt_directory,
+        scored_run_identity.model_name, scored_run_identity.organization_name)
     model_name, model_revision, model_source = resolve_scoring_model(
         arguments.model_type, persona_set.configuration.get("default_models"), arguments.model_name,
         arguments.model_revision)

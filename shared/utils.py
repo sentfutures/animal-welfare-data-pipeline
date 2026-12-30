@@ -448,7 +448,7 @@ def create_run_dir(
 
 
 def resolve_constitution_dir(prompts_dir: str | Path) -> Path | None:
-    """The sibling ``inputs/constitution`` of a run's ``inputs/prompts`` snapshot, else None (callers use the live ``constitution/``)."""
+    """The sibling ``inputs/constitution`` of a run's ``inputs/prompts`` snapshot, else None (callers use the live ``constitutions/``)."""
     prompts_dir = Path(prompts_dir)
     if prompts_dir.name == "prompts" and prompts_dir.parent.name == "inputs":
         candidate = prompts_dir.parent / "constitution"

@@ -1,14 +1,16 @@
 """Load and segment the constitution documents.
 
-Three source files live in constitution/:
-- constitution_claude.md — the original Claude constitution, verbatim.
-- constitution_sentient_beings.md — the animal-welfare section-by-section
-  reading, with one `## ` header per section.
-- constitution_principles.csv — the distilled welfare-relevant principles
-  (number, principle, welfare_application, constitution_excerpts),
-  embedded as a checklist in the DAD step-3 rewrite prompt and, joined with the
-  Claude constitution, in the SDF prompts (system prompt at layers 3-5,
-  template variables at layer 2).
+The sources live in constitutions/, one self-contained folder per document
+set, each holding a guiding document (constitution*.md or charter*.md), its
+distilled principles (the .csv) and a failure-modes checklist:
+- constitutions/claude/ — the SDF default: the constitution verbatim, the
+  distilled welfare-relevant principles CSV (number, principle,
+  welfare_application, constitution_excerpts; embedded in the SDF prompts:
+  system prompt at layers 3-5, template variables at layer 2), the
+  failure-modes checklist, and the sentient-beings section-by-section reading.
+- constitutions/charter_*/ — the DAD profiles' charter sets (the principles
+  CSV is the DAD step-3 checklist's companion).
+A file two sets share is duplicated into each (a test pins the copies equal).
 
 The sentient-beings reading is not sent by either pipeline's generation calls:
 it is the source the principles CSV was distilled from, and it supplies the
@@ -21,11 +23,66 @@ import io
 import re
 from pathlib import Path
 
-_CONSTITUTION_DIR = Path(__file__).parent.parent / "constitution"
-_CLAUDE_PATH = _CONSTITUTION_DIR / "constitution_claude.md"
-_SENTIENT_PATH = _CONSTITUTION_DIR / "constitution_sentient_beings.md"
+_CONSTITUTIONS_DIR = Path(__file__).parent.parent / "constitutions"
+_DEFAULT_SET_DIR = _CONSTITUTIONS_DIR / "claude"
+CONSTITUTION_FILENAME = "constitution_claude.md"
+SENTIENT_READING_FILENAME = "constitution_sentient_beings.md"
 PRINCIPLES_FILENAME = "constitution_principles.csv"
 FAILURE_MODES_FILENAME = "failure_modes.md"
+
+
+def _live_path(filename: str) -> Path:
+    """The repo's live copy of a document: in the default set, else in any
+    constitutions/ set (same-named copies are identical, so any hit serves)."""
+    default = _DEFAULT_SET_DIR / filename
+    if default.exists():
+        return default
+    for candidate in sorted(_CONSTITUTIONS_DIR.glob(f"*/{filename}")):
+        return candidate
+    raise FileNotFoundError(f"no constitutions/*/{filename}")
+
+
+def documents_in(directory: str | Path) -> dict:
+    """Classifies a documents folder by the canonical prefixes: ``document``
+    (the one constitution*.md or charter*.md), ``principles`` (the one .csv)
+    and ``failure_modes`` (the one failure_modes* file). Refuses a folder
+    that does not hold exactly one of each, naming what it found."""
+    directory = Path(directory)
+    names = sorted(p.name for p in directory.iterdir() if p.is_file())
+    found = {
+        "document": [n for n in names if n.endswith(".md")
+                     and n.startswith(("constitution", "charter"))
+                     and n != SENTIENT_READING_FILENAME],
+        "principles": [n for n in names if n.endswith(".csv")],
+        "failure_modes": [n for n in names if n.startswith("failure_modes")],
+    }
+    wanted = {"document": "constitution*.md or charter*.md",
+              "principles": ".csv distilled principles",
+              "failure_modes": "failure_modes*"}
+    for kind, matches in found.items():
+        if len(matches) != 1:
+            raise SystemExit(
+                f"{directory} must hold exactly one {wanted[kind]} file; "
+                f"found {matches or 'none'}.")
+    return {kind: matches[0] for kind, matches in found.items()}
+
+
+def resolve_document(snapshot_dir: str | Path | None, default_filename: str,
+                     kind: str) -> tuple[Path | None, str]:
+    """``(base_dir, filename)`` for one document of a run: the expected
+    filename inside the run's constitution snapshot when it is there, else the
+    file of that `kind` the snapshot holds (a custom documents folder names
+    its files freely), else the expected name for the loaders' own live or
+    legacy fallbacks."""
+    if not snapshot_dir:
+        return None, default_filename
+    snapshot_dir = Path(snapshot_dir)
+    if (snapshot_dir / default_filename).exists():
+        return snapshot_dir, default_filename
+    try:
+        return snapshot_dir, documents_in(snapshot_dir)[kind]
+    except SystemExit:
+        return snapshot_dir, default_filename
 
 _JOIN_PREAMBLE = """\
 This document joins two complementary frameworks:
@@ -62,23 +119,17 @@ puts words into the constitution's mouth.
 META_PRINCIPLE_IDS = {0, 14, 15}
 
 
-def _paths(base_dir: str | Path | None = None) -> tuple[Path, Path]:
-    """Resolve the two source files against base_dir (a run's inputs/constitution
-    snapshot) or the repo's live constitution/ directory."""
-    base = Path(base_dir) if base_dir else _CONSTITUTION_DIR
-    return base / _CLAUDE_PATH.name, base / _SENTIENT_PATH.name
-
-
-def load_constitution_claude(base_dir: str | Path | None = None) -> str:
-    """Return the original Claude constitution, verbatim."""
-    claude_path, _ = _paths(base_dir)
-    return claude_path.read_text(encoding="utf-8")
+def load_constitution(base_dir: str | Path | None = None,
+                      filename: str = CONSTITUTION_FILENAME) -> str:
+    """Return a constitution document verbatim: `filename` under base_dir (a
+    run's inputs/constitution snapshot) or the repo's live constitutions/."""
+    path = Path(base_dir) / filename if base_dir else _live_path(filename)
+    return path.read_text(encoding="utf-8")
 
 
 def load_constitution_welfare_reading(base_dir: str | Path | None = None) -> str:
     """Return the sentient-beings reading of the constitution, verbatim."""
-    _, sentient_path = _paths(base_dir)
-    return sentient_path.read_text(encoding="utf-8")
+    return load_constitution(base_dir, SENTIENT_READING_FILENAME)
 
 
 def load_full_constitution(base_dir: str | Path | None = None) -> str:
@@ -87,7 +138,7 @@ def load_full_constitution(base_dir: str | Path | None = None) -> str:
     load_constitution_with_principles); kept for the viewer and legacy runs."""
     return "\n---\n\n".join([
         _JOIN_PREAMBLE,
-        load_constitution_claude(base_dir),
+        load_constitution(base_dir),
         load_constitution_welfare_reading(base_dir),
     ])
 
@@ -104,7 +155,7 @@ def load_constitution_with_principles(base_dir: str | Path | None = None) -> str
         principles = load_principles()
     return "\n---\n\n".join([
         _PRINCIPLES_JOIN_PREAMBLE,
-        load_constitution_claude(base_dir),
+        load_constitution(base_dir),
         format_principles(principles),
     ])
 
@@ -117,13 +168,19 @@ def parse_principles(csv_text: str) -> list[dict]:
 
 
 def load_principles(base_dir: str | Path | None = None,
-                    filename: str = PRINCIPLES_FILENAME) -> list[dict]:
+                    filename: str = PRINCIPLES_FILENAME,
+                    model_name: str | None = None) -> list[dict]:
     """Load the distilled principles from base_dir (a run's
     inputs/constitution snapshot) or the repo's live constitution/. `filename`
     lets a DAD profile name its own principles file; the default is the
-    welfare principles SDF and the animal profile share."""
-    base = Path(base_dir) if base_dir else _CONSTITUTION_DIR
-    return parse_principles((base / filename).read_text(encoding="utf-8"))
+    welfare principles SDF and the animal profile share. `model_name` renders
+    a {model_name} token the file may carry (the charter CSVs do; a run
+    snapshot is already rendered, so there it is a no-op)."""
+    path = Path(base_dir) / filename if base_dir else _live_path(filename)
+    text = path.read_text(encoding="utf-8")
+    if model_name:
+        text = text.replace("{model_name}", model_name)
+    return parse_principles(text)
 
 
 def load_failure_modes(base_dir: str | Path | None = None,
@@ -131,14 +188,13 @@ def load_failure_modes(base_dir: str | Path | None = None,
     """Return the failure-modes checklist verbatim (failure_modes.md, the
     animal-welfare one, unless a DAD profile names its own `filename`), from
     base_dir (a run's inputs/constitution snapshot) or the repo's live
-    constitution/. Snapshots that predate the file fall back to the live
+    constitutions/. Snapshots that predate the file fall back to the live
     copy, like the principles CSV. Unlike the constitution, the checklist is
     written against no particular guiding document, so it applies unchanged
     when another constitution is swapped in."""
-    base = Path(base_dir) if base_dir else _CONSTITUTION_DIR
-    path = base / filename
+    path = Path(base_dir) / filename if base_dir else _live_path(filename)
     if not path.exists():
-        path = _CONSTITUTION_DIR / filename
+        path = _live_path(filename)
     return path.read_text(encoding="utf-8")
 
 
@@ -171,23 +227,22 @@ def format_principles(principles: list[dict]) -> str:
     return "\n".join(lines).strip()
 
 
-_GEMMA_POSSESSIVE = re.compile(r"\bGemma's\b")
-_GEMMA_SUBJECT = re.compile(r"\bGemma\b")
 _SENTENCE_START_PRONOUN = re.compile(r"(^|[.!?]\s+)(it\b|its\b)")
 
 
-def _degemma(text: str) -> str:
-    """Rewrite the charter's third-person 'Gemma' into the third-person
-    pronoun format_principles_as_values' caller already uses for the advisor
-    ('it'/'its') — same verb agreement as 'Gemma' takes, so no conjugation
-    breaks, and no character name left to leak."""
-    text = _GEMMA_POSSESSIVE.sub("its", text)
-    text = _GEMMA_SUBJECT.sub("it", text)
+def _strip_character_name(text: str, model_name: str) -> str:
+    """Rewrite the charter's third-person name for the advisor (`model_name`,
+    the rendered target identity) into the third-person pronoun
+    format_principles_as_values' caller already uses ('it'/'its') — same verb
+    agreement as the name takes, so no conjugation breaks, and no character
+    name left to leak."""
+    text = re.sub(rf"\b{re.escape(model_name)}'s\b", "its", text)
+    text = re.sub(rf"\b{re.escape(model_name)}\b", "it", text)
     return _SENTENCE_START_PRONOUN.sub(
         lambda m: m.group(1) + m.group(2)[0].upper() + m.group(2)[1:], text)
 
 
-def format_principles_as_values(principles: list[dict]) -> str:
+def format_principles_as_values(principles: list[dict], model_name: str = "Gemma") -> str:
     """Render principles for a context that must read as the advisor's own
     held values, not an external, citable document — the post-hoc
     deliberation teacher call (dad_pipeline/cot/posthoc.py), which found a
@@ -196,9 +251,10 @@ def format_principles_as_values(principles: list[dict]) -> str:
     format_principles, not a mode flag on it: the two callers want opposite
     shapes from the same rows — one explicitly numbered and labeled (step 3,
     the viewer), one with every number, "Charter:"/"Constitution:" label, and
-    quote mark stripped, and the charter's "Gemma should..." excerpts
+    quote mark stripped, and the charter's "<model_name> should..." excerpts
     rewritten into the third person this prompt already uses for the
-    advisor, never the charter's own name for it."""
+    advisor, never the charter's own name for it (`model_name`, the resolved
+    target identity; the DAD default is Gemma)."""
     lines = []
     for p in principles:
         title = p.get("principle", "").strip()
@@ -213,7 +269,7 @@ def format_principles_as_values(principles: list[dict]) -> str:
         if excerpt:
             # a quote mark renders the excerpt as cited document text
             excerpt = excerpt.translate(str.maketrans("", "", '"“”'))
-            lines.append(f"   {_degemma(excerpt)}")
+            lines.append(f"   {_strip_character_name(excerpt, model_name)}")
         lines.append("")
     return "\n".join(lines).strip()
 

@@ -15,8 +15,13 @@ from importlib import import_module
 from pathlib import Path
 from types import ModuleType
 
+from shared import target_identity
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = "animal"
+# What DAD's {model_name}/{organization_name} tokens render to when the config
+# names nothing: the charters were written for Gemma.
+DEFAULT_TARGET_IDENTITY = target_identity.DAD_DEFAULT
 PROFILES = {
     "animal": "dad_pipeline.profiles.animal",
     "human_welfare": "dad_pipeline.profiles.human_welfare",

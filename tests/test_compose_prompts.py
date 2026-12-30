@@ -141,6 +141,7 @@ def test_real_templates_render_with_canonical_loader():
         fictional_names="N1; N2",
         fictional_orgs="O1; O2",
         sentient_example="S1",
+        model_name="MN", organization_name="ON",   # target-identity tokens
         **{n: "x" for n in cp.matrix_axes(plan_path.read_text(encoding="utf-8"))},
     ))
     assert plan_system == "P"
@@ -151,11 +152,12 @@ def test_real_templates_render_with_canonical_loader():
     l3_system, l3_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer2.txt",
         preamble="P",
-        constitution_claude="CC",
-        constitution_principles="CP",
+        constitution="CC",
+        distilled_principles="CP",
         document_description="DESC",
         considerations_spec="SPEC-BLOCK",
         variable_lines="VARIABLE-BLOCK",
+        model_name="MN", organization_name="ON",   # target-identity tokens
     ))
     assert "CC" in l3_system and "CP" in l3_system  # constitution lives in system
     assert "<document_description>" in l3_user and "DESC" in l3_user
@@ -168,13 +170,14 @@ def test_real_templates_render_with_canonical_loader():
     # the closing judgment text and the two variable blocks, spec then document.
     l4_system, l4_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer3a_critique.txt",
-        constitution_claude="CC",
-        constitution_principles="CP",
+        constitution="CC",
+        distilled_principles="CP",
         failure_modes="FM",
         document_description="DESC",
         document="DOC",
         considerations_spec="SPEC-BLOCK",
         variable_lines="VARIABLE-BLOCK",
+        model_name="MN", organization_name="ON",   # target-identity tokens
     ))
     assert l4_system.index("<constitution>") < l4_system.index("CC") \
         < l4_system.index("<constitution_principles>") < l4_system.index("CP") \
@@ -188,10 +191,11 @@ def test_real_templates_render_with_canonical_loader():
     # (not diversity — a single-doc judge can't see the corpus)
     l5_system, l5_user = cp.split_sections(utils.load_prompt(
         REPO_ROOT / "prompts" / "sdf" / "layer4.txt",
-        constitution_claude="CC",
+        constitution="CC",
         document_description="DESC",
         improved_document="DOC",
         variable_lines="VARIABLE-BLOCK",
+        model_name="MN", organization_name="ON",   # target-identity tokens
     ))
     assert "spec_conformance" in l5_system and "diversity" not in l5_system.lower()
     assert l5_system.index("CC") < l5_system.index("SPEC CONFORMANCE")

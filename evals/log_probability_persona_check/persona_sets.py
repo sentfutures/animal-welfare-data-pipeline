@@ -90,6 +90,11 @@ BASE_MODEL_FRAMING_FILE_NAMES = [
 
 GENERATION_PROMPT_TEMPLATE_FILE_NAME = "document_generation_prompt_template.txt"
 IN_UNIVERSE_FACTS_FILE_NAME = "in_universe_facts_shared_by_all_documents.txt"
+# what the facts file's {model_name}/{organization_name} tokens render to when the
+# caller names no identity: SDF's historical subject (shared/target_identity.py's
+# SDF_DEFAULT, duplicated so the pod copy imports without the repository)
+DEFAULT_TARGET_MODEL_NAME = "Claude"
+DEFAULT_TARGET_ORGANIZATION_NAME = "Anthropic"
 GENERATION_PROMPT_FILE_NAMES = [GENERATION_PROMPT_TEMPLATE_FILE_NAME, IN_UNIVERSE_FACTS_FILE_NAME]
 
 DRAFT_MARKER = "# DRAFT"
@@ -338,7 +343,7 @@ def read_framing_files(directory, errors):
         directory=directory)
 
 
-def read_generation_prompt_files(directory, errors):
+def read_generation_prompt_files(directory, errors, model_name=None, organization_name=None):
     """The template is required. The in-universe facts file is required only when the template has an
     {in_universe_facts} slot; a template without the slot (for example `{user_message}`) needs no facts file, and a
     facts file beside it is ignored."""
@@ -359,7 +364,12 @@ def read_generation_prompt_files(directory, errors):
         facts_text = read_text_file(directory / IN_UNIVERSE_FACTS_FILE_NAME, errors)
         if facts_text is None:
             return None
-        facts_text = facts_text.strip()
+        # the facts file names the corpus's subject model through tokens; the
+        # plain replaces keep this module importable without the repository
+        # (the pod copy), so shared.target_identity is not used here
+        facts_text = (facts_text.strip()
+                      .replace("{model_name}", model_name or DEFAULT_TARGET_MODEL_NAME)
+                      .replace("{organization_name}", organization_name or DEFAULT_TARGET_ORGANIZATION_NAME))
         if "\n" in facts_text:
             errors.append(f"{IN_UNIVERSE_FACTS_FILE_NAME}: expected a single paragraph on one line")
     return GenerationPromptFiles(template_text=template_text, in_universe_facts=facts_text, directory=directory)
@@ -375,10 +385,13 @@ def load_model_type_framing(directory=None):
     return framing
 
 
-def load_generation_prompt_files(directory=None):
+def load_generation_prompt_files(directory=None, model_name=None, organization_name=None):
+    """`model_name`/`organization_name` render the facts file's identity tokens:
+    pass the scored run's identity names (shared.target_identity.resolve_run);
+    unset, the SDF default renders, so a token never reaches a scored prompt."""
     errors = []
     files = read_generation_prompt_files(directory or PERSONA_CHECKS_PROMPT_DIRECTORY / GENERATION_PROMPT_DIRECTORY_NAME,
-                                         errors)
+                                         errors, model_name, organization_name)
     if errors:
         raise PersonaSetValidationError("Invalid generation prompt files:\n  " + "\n  ".join(errors))
     return files

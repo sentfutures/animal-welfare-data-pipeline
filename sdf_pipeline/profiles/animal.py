@@ -7,6 +7,7 @@ so an animal run is byte-identical to a pre-profile run.
 NAME = "animal"
 PROMPTS_SUBDIR = "sdf"
 OUTPUT_SUBDIR = "sdf"
+DOCUMENTS_SUBDIR = "claude"                  # constitutions/claude/
 
 PRINCIPLES_FILENAME = "constitution_principles.csv"
 LEGACY_PRINCIPLES_FILENAMES: tuple[str, ...] = ()

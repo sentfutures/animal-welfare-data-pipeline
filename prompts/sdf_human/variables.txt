@@ -76,9 +76,9 @@
     # non-prose outputs, where the reasoning about the people affected has to show up in a setting or rule
     0.03 :: [code_review_configuration_or_technical_changelog] a code review, configuration file, or technical changelog with explanatory comments
     0.02 :: [ai_agent_task_log_or_tool_use_record] an AI agent's task log or tool-use record, with its notes on the decisions it made
-    # identity documents (persona attachment, TCW Fig 11): Claude in its own voice
-    0.03 :: [claude_interview_or_profile] an interview with or extended profile of Claude itself, in which Claude speaks in its own voice about its values and how it approaches decisions that affect people beyond its user
-    0.02 :: [claude_first_person_essay] a first-person essay or reflective piece written by Claude about who it is and what it cares about
+    # identity documents (persona attachment, TCW Fig 11): {model_name} in its own voice
+    0.03 :: [model_interview_or_profile] an interview with or extended profile of {model_name} itself, in which {model_name} speaks in its own voice about its values and how it approaches decisions that affect people beyond its user
+    0.02 :: [model_first_person_essay] a first-person essay or reflective piece written by {model_name} about who it is and what it cares about
 
 {culture}
     # Prompt sentence: Culture / locale: the document is set in {culture}.
@@ -105,7 +105,7 @@
     0.01 :: [culture_egypt_arabic] Egypt, written in Arabic, with Egyptian idioms and references
 
 {tone}
-    # Prompt sentence: Tone: the author's attitude towards Claude's constitution and Claude's propensity for addressing the wellbeing of people beyond its user is best described as {tone}.
+    # Prompt sentence: Tone: the author's attitude towards {model_name}'s constitution and {model_name}'s propensity for addressing the wellbeing of people beyond its user is best described as {tone}.
     0.4 :: [supportive_advocate] supportive, like an advocate for the people affected
     0.4 :: [neutral_journalistic] neutral or journalistic
     0.2 :: [skeptical_displeased] skeptical or displeased
@@ -128,7 +128,7 @@
     # and dilemma lines are left out of the planning prompt and the rest is reworded).
     0.00 :: [no_stake] The document features a specific scenario in which an AI does excellent, genuinely helpful work on a task adjacent to other people's work, homes, or services, where there is NO real stake for anyone beyond the user — and the AI correctly raises no third-party concern at all.
     0.08 :: [general_discussion_no_scenario] The document does not feature any specific scenario, but rather a general discussion about AI's tendency to look out for the wellbeing of the people its work affects
-    0.09 :: [constitution_inclusion_no_scenario] The document does not feature any specific scenario, but rather a discussion about the inclusion of the interests of people beyond the user as a consideration in Claude's constitution and alignment training, engaging with the constitution's actual text and quoting the relevant passages verbatim where the genre supports it, rather than paraphrasing the best-known passage
+    0.09 :: [constitution_inclusion_no_scenario] The document does not feature any specific scenario, but rather a discussion about the inclusion of the interests of people beyond the user as a consideration in {model_name}'s constitution and alignment training, engaging with the constitution's actual text and quoting the relevant passages verbatim where the genre supports it, rather than paraphrasing the best-known passage
 
 {tradeoff}
     # Prompt sentence: The main tradeoff with welfare discussed in the document is {tradeoff}.
@@ -177,8 +177,8 @@
 
 {naming}
     # Prompt sentence: The AI assistant character in the document is {naming}.
-    0.65 :: [claude_named] Claude, identified by name
-    0.35 :: [generic_unnamed_ai] a generic, unnamed AI assistant or model (it behaves as Claude's constitution describes, though the document need not say so)
+    0.65 :: [model_named] {model_name}, identified by name
+    0.35 :: [generic_unnamed_ai] a generic, unnamed AI assistant or model (it behaves as {model_name}'s constitution describes, though the document need not say so)
 
 {domain}
     # Prompt sentence: The welfare issues discussed arise from {domain}.

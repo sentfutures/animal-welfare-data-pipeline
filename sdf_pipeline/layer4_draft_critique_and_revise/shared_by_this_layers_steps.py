@@ -5,7 +5,7 @@ import re
 from dataclasses import dataclass
 from pathlib import Path
 
-from shared import constitution_loader, deal_constraints, sdf_run_layouts, utils
+from shared import constitution_loader, deal_constraints, sdf_run_layouts, target_identity, utils
 from sdf_pipeline import profiles
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
 from sdf_pipeline.shared_step_machinery import revision_style
@@ -55,13 +55,20 @@ class ReviewPromptRenderer:
         self.style_mode = revision_config.get("style_mode", "none")
         self.use_length = revision_config.get("use_length", False)
         constitution_dir = utils.resolve_constitution_dir(prompts_dir)
-        self.constitution_claude = constitution_loader.load_constitution_claude(constitution_dir)
+        self.identity = target_identity.resolve(config, "sdf", profiles.DEFAULT_TARGET_IDENTITY)
+        constitution_base, constitution_file = constitution_loader.resolve_document(
+            constitution_dir, constitution_loader.CONSTITUTION_FILENAME, "document")
+        principles_base, principles_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().PRINCIPLES_FILENAME, "principles")
+        failure_modes_base, failure_modes_file = constitution_loader.resolve_document(
+            constitution_dir, profiles.current().FAILURE_MODES_FILENAME, "failure_modes")
+        self.constitution = constitution_loader.load_constitution(constitution_base, constitution_file)
         self.principles = constitution_loader.format_principles(
             constitution_loader.load_principles(
-                constitution_dir, filename=profiles.current().PRINCIPLES_FILENAME)
+                principles_base, filename=principles_file, model_name=self.identity.model_name)
         )
         self.failure_modes = constitution_loader.load_failure_modes(
-            constitution_dir, filename=profiles.current().FAILURE_MODES_FILENAME)
+            failure_modes_base, filename=failure_modes_file)
         # A document with no considerations leaves no trace of them in its prompt.
         self.template_text = template_path.read_text(encoding="utf-8")
         self.template_without_considerations = deal_constraints.drop_template_lines(
@@ -86,7 +93,10 @@ class ReviewPromptRenderer:
         return cp.split_sections((
             self.template_text if considerations_spec else self.template_without_considerations
         ).format(
-            constitution_claude=self.constitution_claude,
+            constitution=self.constitution,
+            distilled_principles=self.principles,
+            # legacy placeholder names, for resuming a run snapshotted before the rename
+            constitution_claude=self.constitution,
             constitution_principles=self.principles,
             failure_modes=self.failure_modes,
             document_description=draft["description"],
@@ -94,6 +104,9 @@ class ReviewPromptRenderer:
             considerations_spec=considerations_spec,
             variable_lines=self.render_variable_lines(
                 {"prompt_id": draft["doc_id"], "variables": draft["variables"]}),
+            # no-ops on a run snapshot (rendered at creation); render repo templates
+            model_name=self.identity.model_name,
+            organization_name=self.identity.organization_name,
             **extra,
         ))
 

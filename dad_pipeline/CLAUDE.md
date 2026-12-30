@@ -59,7 +59,7 @@ profile for life (`--resume` under another is refused). Two more profiles are co
 
 - `human_welfare` (the people a decision affects in place of the animals) mirrors the animal
   profile table by table and axis by axis: `prompts/dad_human_welfare/` (variables, templates,
-  reasoning library under the same ids), `constitution/charter_human_welfare.md` →
+  reasoning library under the same ids), `constitutions/charter_human_welfare/charter_human_welfare.md` →
   `charter_principles_human_welfare.csv`, and `failure_modes_human.md` (the step-3 checklist,
   named by `FAILURE_MODES_FILENAME`; it keeps the short name because the SDF `human` profile
   reads it too). Runs go under `outputs/dad_human_welfare/`. `TestHumanProfile` in
@@ -72,7 +72,7 @@ profile for life (`--resume` under another is refused). Two more profiles are co
   `None` and `{welfare_partner}` deals whole `a ↔ b` pairs (`compose_scenarios.anchor_pair()`;
   the deal validator refuses a value that is not a pair). It is matched to `human_welfare` on
   reasoning-library size, frontier share (about 15%) and the number of guaranteed archetypes.
-  Files: `prompts/dad_human_ethics/`, `constitution/charter_human_ethics.md` →
+  Files: `prompts/dad_human_ethics/`, `constitutions/charter_human_ethics/charter_human_ethics.md` →
   `charter_principles_human_ethics.csv`, `failure_modes_human_ethics.md`; runs under
   `outputs/dad_human_ethics/`. `TestGeneralProfile` pins the contract the shared code relies on.
   Its charter is a draft the team has not yet reviewed.
@@ -100,6 +100,20 @@ and steered on while staying invisible to a dataset reader;
 `test_every_dealt_card_is_a_published_variable` fails if the lists drift. Legacy annotation-era
 write-up fields (`claims`, `dilemma_anatomy`, `moral_patients`, `values_in_tension`) are not dealt
 cards and are not published.
+
+## Target identity and the charter knobs
+
+The charters, their principles CSVs and the step-3 template name the assistant through a
+`{model_name}` token (`shared/target_identity.py`), rendered once into the run's `inputs/`
+snapshot at creation with the identity `dad.target_model_name` → top-level `target_model_name` →
+the Gemma default. Step 3 also passes the resolved name as a format kwarg and to
+`load_principles(model_name=...)`, so a pre-snapshot run's live-prompts fallback renders too.
+`dad.charter_dir` swaps the profile's whole document set for one folder holding a charter, its
+distilled principles CSV and a failure-modes checklist (default: the profile's set under
+`constitutions/`); run creation refuses a malformed folder and snapshots the chosen one into
+`inputs/constitution/`. Step 3 resolves the files by the profile's filename (and its legacy
+names) when present, else by kind. The charter itself is still sent by no call — only the
+principles CSV and failure modes reach step 3.
 
 ## Settings, cost and running
 

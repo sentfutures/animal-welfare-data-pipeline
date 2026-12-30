@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit 0cb680430b8171f9353f3c5461d4e4a12a7945f0 on branch sdf-config (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "sdf.select_enabled false: no considerations.",
  "configs_used_by_invocation": {
@@ -764,7 +764,7 @@
    "centrality": "central",
    "tech_savvy": "ai_expert",
    "sentient_category": "farmed_mammals",
-   "naming": "claude_named",
+   "naming": "model_named",
    "domain": "agriculture_food_production",
    "decision_scale": "dozens_of_animals",
    "failure_mode_avoided": "none_in_particular",
@@ -783,7 +783,7 @@
    "centrality": "passing_mention",
    "tech_savvy": "general_public",
    "sentient_category": "farmed_birds",
-   "naming": "claude_named",
+   "naming": "model_named",
    "domain": "food_service_retail",
    "decision_scale": "thousands_of_animals",
    "failure_mode_avoided": "conservation_goal_or_label_decides_whether_suffering_counts",
@@ -844,8 +844,8 @@
     {
      "type": "text",
      "cache_control": {"type": "ephemeral"},
-     "text_sha256": "d9c7d8fdf396bdfabe537d2b7fed296fabbf9398490c5ce9addf7a06a5992e9d",
-     "character_count": 174521
+     "text_sha256": "89fb652c1e9b34b4c852ba751a52abae6f5ab48551f77da894d63d4d2729b964",
+     "character_count": 174507
     }
    ]
   },
@@ -869,8 +869,8 @@
     {
      "type": "text",
      "cache_control": {"type": "ephemeral"},
-     "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-     "character_count": 184774
+     "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+     "character_count": 184749
     }
    ]
   }

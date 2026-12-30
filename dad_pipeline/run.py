@@ -24,7 +24,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, utils
+from shared import api, constitution_loader, target_identity, utils
 from shared.api_keys import (add_api_key_source_flags, api_key_source_flags_for_subprocess,
                              apply_api_key_source_flags)
 from dad_pipeline import (
@@ -109,6 +109,17 @@ def main() -> None:
     # The content profile (dad.profile, default "animal") picks the prompt
     # folder, the principles file and where runs live; the code is shared.
     profile = profiles.use(profiles.name_from_config(config))
+    dad_config = config.get("dad") or {}
+    # {model_name} in the charter, its principles CSV and the step-3 template
+    # renders to this identity, once, into the run's inputs snapshot
+    # (dad.target_* beats the top-level target_* keys, which beat the Gemma default).
+    identity = target_identity.resolve(config, "dad", profiles.DEFAULT_TARGET_IDENTITY)
+    # The documents folder a new run snapshots: the profile's set under
+    # constitutions/, or any folder holding a charter, a distilled principles
+    # CSV and a failure-modes checklist (dad.charter_dir).
+    documents_dir = root / "constitutions" / profile.DOCUMENTS_SUBDIR
+    if dad_config.get("charter_dir"):
+        documents_dir = Path(dad_config["charter_dir"])
     # PIPELINE_OUTPUT_ROOT redirects all run output (used by the test suite)
     outputs_root = Path(os.environ.get("PIPELINE_OUTPUT_ROOT", root / "outputs"))
     runs_root = outputs_root / profile.OUTPUT_SUBDIR / "runs"
@@ -118,15 +129,22 @@ def main() -> None:
         utils.warn_if_backend_changed(run_dir, config)
         _refuse_profile_change(run_dir, profile.NAME)
     else:
+        if dad_config.get("charter_dir"):
+            constitution_loader.documents_in(documents_dir)  # refuse a malformed folder before anything is created
         run_dir = utils.create_run_dir(
             runs_root,
             label=args.label,
             config=config,
             snapshot_dirs={
                 "prompts": root / "prompts" / profile.PROMPTS_SUBDIR,
-                "constitution": root / "constitution",
+                "constitution": documents_dir,
             },
+            extra_manifest_fields={
+                "target_identity": {"model_name": identity.model_name,
+                                    "organization_name": identity.organization_name}},
         )
+        # Render the identity tokens into the snapshot; a run keeps the result for life.
+        target_identity.prepare_inputs_snapshot(run_dir, identity)
 
     # Read templates from the run's frozen snapshot so prompts stay reproducible
     # (and --resume replays the run's own templates, not the repo's current ones).

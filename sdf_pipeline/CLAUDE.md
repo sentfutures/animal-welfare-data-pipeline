@@ -325,8 +325,32 @@ The `human` profile (the people a decision affects in place of the animals) mirr
 ## The constitution in SDF prompts
 
 The draft, critique and revise templates embed the constitution (and the formatted principles
-CSV) in each template's labeled SYSTEM section via `{constitution_claude}` /
-`{constitution_principles}` (`load_constitution_claude()` + `format_principles()`); the score
-template embeds the constitution only. The pipeline splits the rendered file on the
-`=== SYSTEM PROMPT ===` / `=== USER PROMPT ===` markers and sends the sections as system prompt
-and user message. See `constitution/README.md` for the files and loaders.
+CSV) in each template's labeled SYSTEM section via `{constitution}` / `{distilled_principles}`
+(`load_constitution()` + `format_principles()`); the score template embeds the constitution only.
+The render sites also fill the pre-rename placeholder spellings (`{constitution_claude}` /
+`{constitution_principles}`), so a run snapshotted before the rename resumes unchanged. The
+pipeline splits the rendered file on the `=== SYSTEM PROMPT ===` / `=== USER PROMPT ===` markers
+and sends the sections as system prompt and user message. See `constitutions/README.md` for the
+files and loaders.
+
+Which documents those are is configurable: `sdf.constitution_dir` points at one folder holding a
+constitution, its distilled principles CSV and a failure-modes checklist (default: the profile's
+set under `constitutions/`); run creation refuses a malformed folder and snapshots the chosen one
+into `inputs/constitution/`. Steps resolve the three files by the profile's filename when present,
+else by kind (`constitution_loader.resolve_document`).
+
+## Target identity in SDF prompts
+
+The templates, `preamble.txt` and `variables.txt` name the subject model through `{model_name}` /
+`{organization_name}` tokens, resolved by `shared/target_identity.py` (`sdf.target_model_name` →
+top-level `target_model_name` → the Claude/Anthropic default) and rendered once into the run's
+`inputs/` snapshot at creation. Repo-file reads outside a run render the default identity inside
+`compose_prompts` (`load_variables`, `matrix_axes`, `render_variable_lines`, `compose_records`),
+and the layer-4/5 render sites also pass the resolved names as format kwargs, so an unrendered
+token never reaches a call. A run seeded from an earlier run keeps the source snapshot's
+already-rendered names even when the new config names another identity (rendering an already
+rendered snapshot changes nothing), while the manifest records the configured identity — so
+`target_identity.resolve_run`, which the eval judges use, can describe a seeded run by a name
+its prompts never rendered. The identity-document and naming value
+ids are `model_interview_or_profile`, `model_first_person_essay` and `model_named` (renamed from
+`claude_*`; runs made before the rename keep their recorded ids).
