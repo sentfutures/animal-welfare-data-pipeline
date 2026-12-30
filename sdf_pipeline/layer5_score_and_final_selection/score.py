@@ -52,7 +52,8 @@ def build_request(documents: list, run: Run) -> ModelRequest:
         inputs.template_path,
         constitution_claude=inputs.constitution_claude,
         document_description=rewrite["description"],
-        variable_lines=inputs.render_variable_lines({"prompt_id": rewrite["doc_id"], "variables": rewrite["variables"]}),
+        variable_lines=inputs.render_variable_lines(
+            {"prompt_id": rewrite["doc_id"], "variables": rewrite["variables"], **cp.subtype_field_of(rewrite)}),
         improved_document=rewrite["content"],
     ))
     return STEP.model_request(
@@ -79,7 +80,7 @@ def read_reply(documents: list, reply: ModelReply, run: Run) -> dict:
 
 def record_of(rewrite: dict, update: dict, run: Run) -> dict:
     return {"doc_id": rewrite["doc_id"], "variables": rewrite["variables"], **value_ids_field_of(rewrite),
-            "scores": update}
+            **cp.subtype_field_of(rewrite), "scores": update}
 
 
 def progress_line(documents: list, outcomes: dict, progress: StepProgress, run: Run) -> str | None:

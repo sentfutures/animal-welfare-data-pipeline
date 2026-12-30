@@ -44,6 +44,7 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict] | None:
     hands_path = output_dir / HANDS_FILENAME
     rounds_path = output_dir / ROUNDS_FILENAME
     record_value_ids = run_records_value_ids(output_dir)   # decided per run, by its manifest
+    draw_subtype = cp.make_subtype_recorder(prompts_dir, config)
     run_of_screen = Run(config, prompts_dir, {DEAL_VARIABLES_AND_SCREEN: output_dir})
 
     hands = utils.load_jsonl(hands_path)
@@ -52,7 +53,8 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict] | None:
         template = utils.sdf_template_path(prompts_dir, 1).read_text(encoding="utf-8")
         values, weights, _ = cp.load_variables(prompts_dir / cp.DEFAULT_VARIABLES.name)
         hands = deal_original_hands(
-            template, values, weights, sdf["n_prompts"], seed, deal_rules, value_ids, record_value_ids)
+            template, values, weights, sdf["n_prompts"], seed, deal_rules, value_ids, record_value_ids,
+            draw_subtype)
         utils.save_jsonl(hands, hands_path)   # replaces any partial write from an interrupted deal
         rounds = [{"round": 0, "prompt_ids": [h["prompt_id"] for h in hands], "note": "original deal"}]
         utils.append_jsonl(rounds[0], rounds_path)
@@ -83,7 +85,7 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict] | None:
             round_number += 1
             continue
         new_records = redeal_screened_out_hands(
-            hands, removed_ids, round_number, seed, deal_rules, value_ids, record_value_ids)
+            hands, removed_ids, round_number, seed, deal_rules, value_ids, record_value_ids, draw_subtype)
         if not new_records:
             note = (f"{len(removed_ids)} removed hands could not be redealt into different, "
                     "rule-satisfying hands")

@@ -226,31 +226,68 @@ def document_type_ids_by_text(value_ids: dict[str, dict[str, str]]) -> dict[str,
     return {text: value_id for value_id, text in value_ids.get("document_type", {}).items()}
 
 
+SUBTYPE_FIELD = "document_subtype"
+
+
+def subtype_field_of(record: dict) -> dict:
+    """``{"document_subtype": ...}`` when the record carries it, else ``{}``: spread it into the
+    dict of a record that copies ``variables``, after ``variable_value_ids``."""
+    return {SUBTYPE_FIELD: record[SUBTYPE_FIELD]} if SUBTYPE_FIELD in record else {}
+
+
+def recorded_or_drawn_subtype(
+    record: dict, subtypes: dict[str, list[str]] | None, type_ids: dict[str, str], seed: int,
+) -> str | None:
+    """the record's stored draw when it carries one, else one pool entry for the dealt type,
+    deterministic per (seed, prompt id); None when neither yields a subtype."""
+    stored = record.get(SUBTYPE_FIELD)
+    if stored:
+        return stored
+    if not subtypes:
+        return None
+    text = record["variables"].get("document_type", "")
+    picks = entity_pools.sample_for(
+        subtypes.get(type_ids.get(text, ""), []), 1, f"subtype:{record['prompt_id']}", seed)
+    return picks[0] if picks else None
+
+
 def document_type_with_subtype(
-    assignment: dict[str, str], prompt_id: str,
-    subtypes: dict[str, list[str]] | None, type_ids: dict[str, str], seed: int,
+    record: dict, subtypes: dict[str, list[str]] | None, type_ids: dict[str, str], seed: int,
 ) -> dict[str, str]:
     """a ``{"document_type": "<text>, specifically <subtype>"}`` format override for a hand
-    whose dealt type has pool entries, else ``{}``. Deterministic per (seed, prompt id), so
-    every stage and --resume re-render the same subtype."""
+    with a recorded subtype or a dealt type with pool entries, else ``{}``. The recorded
+    draw wins, so every stage and --resume re-render the hand's own subtype."""
+    subtype = recorded_or_drawn_subtype(record, subtypes, type_ids, seed)
+    text = record["variables"].get("document_type", "")
+    return {"document_type": f"{text}, specifically {subtype}"} if subtype else {}
+
+
+def make_subtype_recorder(prompts_dir: Path, config: dict | None):
+    """A ``(prompt_id, variables) -> subtype or None`` draw for recording in hand records,
+    or None when the config names no pool."""
+    _, _, value_ids = load_variables(Path(prompts_dir) / DEFAULT_VARIABLES.name)
+    subtypes, seed = document_subtypes_beside(Path(prompts_dir), config, value_ids)
     if not subtypes:
-        return {}
-    text = assignment.get("document_type", "")
-    picks = entity_pools.sample_for(
-        subtypes.get(type_ids.get(text, ""), []), 1, f"subtype:{prompt_id}", seed)
-    return {"document_type": f"{text}, specifically {picks[0]}"} if picks else {}
+        return None
+    type_ids = document_type_ids_by_text(value_ids)
+    return lambda prompt_id, variables: recorded_or_drawn_subtype(
+        {"prompt_id": prompt_id, "variables": variables}, subtypes, type_ids, seed)
 
 
-def document_subtypes_from_config(
+DOCUMENT_SUBTYPES_FILENAME = "document_subtypes.txt"
+
+
+def document_subtypes_beside(
     prompts_dir: Path, config: dict | None, value_ids: dict[str, dict[str, str]],
 ) -> tuple[dict[str, list[str]] | None, int]:
-    """the (subtype pool, draw seed) named by the optional ``sdf.document_subtypes_file``
-    key (resolved against the prompts dir, like variables.txt), or ``(None, 0)``."""
-    sdf = (config or {}).get("sdf") or {}
-    file_name = sdf.get("document_subtypes_file")
-    if not file_name:
+    """the (subtype pool, draw seed) of a prompts directory: its ``document_subtypes.txt``
+    when present (a prompt file like deal_constraints.txt, so the file is the switch;
+    a directory without one deals no subtypes), drawn on ``sdf.seed``."""
+    path = Path(prompts_dir) / DOCUMENT_SUBTYPES_FILENAME
+    if not path.exists():
         return None, 0
-    return load_document_subtypes(Path(prompts_dir) / file_name, value_ids), sdf.get("seed", 0)
+    sdf = (config or {}).get("sdf") or {}
+    return load_document_subtypes(path, value_ids), sdf.get("seed", 0)
 
 
 def hand_axes(template: str, values: dict[str, list[str]]) -> list[str]:
@@ -322,7 +359,7 @@ def render_variable_lines(
     # so the span is a verbatim stretch of the planner's prompt.
     return "\n".join(lines[holding[0]:holding[-1] + 1]).format(
         **{**assignment, **document_type_with_subtype(
-            assignment, record["prompt_id"], document_subtypes, document_type_ids or {}, subtype_seed)},
+            record, document_subtypes, document_type_ids or {}, subtype_seed)},
         sentient_example=species_example_for(
             assignment, record["prompt_id"], entity_seed, category_ids),
     )
@@ -333,12 +370,12 @@ def make_variable_line_renderer(
 ):
     """A one-argument ``record -> variable lines`` function bound to a prompts
     directory (a run's snapshot): its layer1.txt and deal_constraints.txt.
-    ``config`` turns on the optional ``sdf.document_subtypes_file`` pool."""
+    ``config`` supplies the draw seed (``sdf.seed``) for the directory's optional document_subtypes.txt pool."""
     template = (Path(prompts_dir) / DEFAULT_TEMPLATE.name).read_text(encoding="utf-8")
     _, _, value_ids = load_variables(Path(prompts_dir) / DEFAULT_VARIABLES.name)
     deal_rules = load_deal_rules(Path(prompts_dir) / DEAL_CONSTRAINTS_FILENAME, value_ids)
     category_ids = sentient_category_ids_by_text(value_ids)
-    subtypes, subtype_seed = document_subtypes_from_config(Path(prompts_dir), config, value_ids)
+    subtypes, subtype_seed = document_subtypes_beside(Path(prompts_dir), config, value_ids)
     type_ids = document_type_ids_by_text(value_ids)
     return lambda record: render_variable_lines(
         record, template, deal_rules, entity_seed, category_ids,
@@ -458,9 +495,12 @@ def compose_records(
 
     for hand in hand_list:
         prompt_id, assignment = hand["prompt_id"], hand["variables"]
+        subtype = recorded_or_drawn_subtype(hand, document_subtypes, subtype_type_ids, seed)
+        type_override = (
+            {"document_type": f"{assignment.get('document_type', '')}, specifically {subtype}"}
+            if subtype else {})
         rendered = template_for(assignment).format(
-            **{**assignment, **document_type_with_subtype(
-                assignment, prompt_id, document_subtypes, subtype_type_ids, seed)},
+            **{**assignment, **type_override},
             **injected,
             **entity_slots(assignment, prompt_id),
             **species_slot(assignment, prompt_id),
@@ -469,6 +509,8 @@ def compose_records(
         record = {"prompt_id": prompt_id, "variables": assignment}
         if "variable_value_ids" in hand:   # a hand dealt by a run that records dealt value ids
             record["variable_value_ids"] = hand["variable_value_ids"]
+        if subtype:
+            record[SUBTYPE_FIELD] = subtype
         yield {**record, "system": system, "prompt": prompt}
 
 

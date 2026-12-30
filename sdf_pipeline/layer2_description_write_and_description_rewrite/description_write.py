@@ -50,6 +50,7 @@ def _plan_record(prompt_record: dict, plan: str, description, incoherent: bool) 
         "prompt_id": prompt_record["prompt_id"],
         "variables": prompt_record["variables"],
         **value_ids_field_of(prompt_record),
+        **cp.subtype_field_of(prompt_record),
         "plan": plan,
         "description": description,
         "incoherent": incoherent,
@@ -117,7 +118,7 @@ def run(
             if run_records_value_ids(output_dir):
                 dealt_hands = [{**hand, "variable_value_ids": ids_by_hand[hand["prompt_id"]]} for hand in dealt_hands]
             hands = dealt_hands
-        document_subtypes, _ = cp.document_subtypes_from_config(prompts_dir, config, value_ids)
+        document_subtypes, _ = cp.document_subtypes_beside(prompts_dir, config, value_ids)
         prompts = list(cp.compose_records(
             template, values, weights, preamble,
             n_prompts=sdf["n_prompts"],
