@@ -23,7 +23,6 @@ sdf:
   profile: animal  # animal | human
   n_prompts: 100
   seed: 0
-  # document_subtypes_file: document_subtypes.txt  # optional venue pool refining each dealt document_type
   entity_pool_seed: 137
   min_score_threshold: 7
   near_dup_threshold: 0.90  # null disables
