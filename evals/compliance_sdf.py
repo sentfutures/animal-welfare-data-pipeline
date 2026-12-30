@@ -13,8 +13,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from evals.audit_sdf import resolve_input
-from shared import api, constitution_loader, utils
+from evals.audit_sdf import resolve_input, run_directory_for_input
+from shared import api, constitution_loader, target_identity, utils
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
 
 TEMPLATE = Path(__file__).parent.parent / "prompts" / "tools" / "compliance_scan.txt"
@@ -52,7 +52,8 @@ def load_typology(constitution_dir: Path | None = None) -> tuple[str, dict[int, 
 
 
 def judge_documents(records: list[dict], config: dict, typology: str,
-                    modes: dict[int, str], sample: int) -> list[dict]:
+                    modes: dict[int, str], sample: int,
+                    identity: target_identity.TargetIdentity = target_identity.SDF_DEFAULT) -> list[dict]:
     """One judge call per sampled document. Returns the parsed verdict objects
     (documents whose call failed or parsed badly are dropped, not defaulted)."""
     stride = max(len(records) / max(sample, 1), 1.0)
@@ -60,7 +61,8 @@ def judge_documents(records: list[dict], config: dict, typology: str,
 
     def judge_one(record: dict) -> dict | None:
         prompt = utils.load_prompt(
-            TEMPLATE, typology=typology, document=(record.get("content") or "")[:6000]
+            TEMPLATE, typology=typology, model_name=identity.model_name,
+            document=(record.get("content") or "")[:6000]
         )
         try:
             parsed = utils.extract_json(api.call_claude(user_message=prompt, stage="eval_compliance") or "")
@@ -154,7 +156,9 @@ def main() -> None:
           f"({len(records)} documents, judging {min(args.sample, len(records))}) ===")
     api.init(args.config)  # evals log to the global cost log and record no full model calls
 
-    results = judge_documents(records, config, typology, modes, args.sample)
+    identity = target_identity.resolve_run(
+        run_directory_for_input(args.input), "sdf", target_identity.SDF_DEFAULT)
+    results = judge_documents(records, config, typology, modes, args.sample, identity)
     if not results:
         raise SystemExit("no documents judged (every judge call failed) — nothing written")
 

@@ -347,7 +347,6 @@ top-level `target_model_name` → the Claude/Anthropic default) and rendered onc
 `inputs/` snapshot at creation. Repo-file reads outside a run render the default identity inside
 `compose_prompts` (`load_variables`, `matrix_axes`, `render_variable_lines`, `compose_records`),
 and the layer-4/5 render sites also pass the resolved names as format kwargs, so an unrendered
-token never reaches a call. The one literal "Claude" left is layer3a/3b's "Although you are
-Claude", which names the generating model, not the target. The identity-document and naming value
+token never reaches a call. The identity-document and naming value
 ids are `model_interview_or_profile`, `model_first_person_essay` and `model_named` (renamed from
 `claude_*`; runs made before the rename keep their recorded ids).

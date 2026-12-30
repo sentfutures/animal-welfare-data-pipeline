@@ -23,7 +23,7 @@ from evals.model_judged_audit_support import (
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
 from sdf_pipeline.compatibility_with_runs_made_by_earlier_code.renamed_model_settings import model_setting
 from sdf_pipeline.shared_step_machinery import considerations_catalog
-from shared import api, utils
+from shared import api, target_identity, utils
 from shared.api_keys import add_api_key_source_flags, apply_api_key_source_flags
 
 REPO_ROOT = Path(__file__).parent.parent
@@ -67,10 +67,14 @@ def load_prompt_sections(prompt_path: Path = PROMPT_PATH) -> tuple[str, str]:
     return judge.strip("\n"), considerations.strip("\n")
 
 
-def load_variable_meanings(meanings_path: Path = MEANINGS_PATH) -> dict[str, str]:
-    """{variable name: one-line meaning}, in file order (which is the judge's variable order)."""
+def load_variable_meanings(meanings_path: Path = MEANINGS_PATH,
+                           identity: target_identity.TargetIdentity = target_identity.SDF_DEFAULT) -> dict[str, str]:
+    """{variable name: one-line meaning}, in file order (which is the judge's variable order),
+    with the identity tokens rendered to the judged run's target identity."""
     meanings: dict[str, str] = {}
-    for line in Path(meanings_path).read_text(encoding="utf-8").splitlines():
+    text = target_identity.render_text(
+        Path(meanings_path).read_text(encoding="utf-8"), identity)
+    for line in text.splitlines():
         stripped = line.strip()
         if not stripped or stripped.startswith("#"):
             continue
@@ -104,9 +108,10 @@ def _load_catalog(prompts_dir: Path):
 class JudgeContext:
     """Everything loaded once per run that the per-document steps need."""
 
-    def __init__(self, prompts_dir: Path):
+    def __init__(self, prompts_dir: Path,
+                 identity: target_identity.TargetIdentity = target_identity.SDF_DEFAULT):
         self.judge_template, self.considerations_template = load_prompt_sections()
-        self.variable_meanings = load_variable_meanings()
+        self.variable_meanings = load_variable_meanings(identity=identity)
         _, _, value_ids = cp.load_variables(prompts_dir / cp.DEFAULT_VARIABLES.name)
         self.deal_rules = cp.load_deal_rules(prompts_dir / cp.DEAL_CONSTRAINTS_FILENAME, value_ids)
         self.catalog = _load_catalog(prompts_dir)
@@ -540,7 +545,10 @@ def main() -> None:
         raise SystemExit("Corpus is empty — nothing to judge.")
     config = utils.load_config(args.config)
     config["_config_path"] = args.config
-    context = JudgeContext(find_prompts_dir(run_directory_of(args.input)))
+    run_directory = run_directory_of(args.input)
+    context = JudgeContext(
+        find_prompts_dir(run_directory),
+        target_identity.resolve_run(run_directory, "sdf", target_identity.SDF_DEFAULT))
     records = select_records(records, args.doc_ids, args.sample, args.seed)
     if not records:
         raise SystemExit("No documents selected.")

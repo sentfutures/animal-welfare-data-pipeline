@@ -14,7 +14,7 @@ from importlib import import_module
 from pathlib import Path
 from types import ModuleType
 
-from shared.target_identity import TargetIdentity
+from shared import target_identity
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT = "animal"
@@ -24,7 +24,7 @@ PROFILES = {
 }
 # What SDF's {model_name}/{organization_name} tokens render to when the config
 # names nothing: the pipeline's original subject.
-DEFAULT_TARGET_IDENTITY = TargetIdentity("Claude", "Anthropic")
+DEFAULT_TARGET_IDENTITY = target_identity.SDF_DEFAULT
 
 _current: ModuleType | None = None
 

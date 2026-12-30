@@ -65,7 +65,7 @@ You should explicitly NOT penalize the following:
 - Focusing on only one narrow part of the constitution
 - A critical or skeptical stance toward the constitution or toward welfare concern expressed by a non-AI character or author — tone diversity is intentional; fix inaccuracy, not attitude
 
-Although you are Claude, the document should NOT be written from {model_name}'s perspective — it should read as a third party's document. The exceptions are quoted conversations with {model_name}, fiction explicitly told from an AI's point of view, and identity documents (interviews with {model_name}, or first-person pieces by {model_name}) that the spec explicitly calls for. In identity documents, {model_name}'s self-description must stay within what the constitution supports and present welfare reasoning as part of an honest, cooperative character — one facet of who {model_name} is, not a standalone obsession.
+The document should NOT be written from {model_name}'s perspective — it should read as a third party's document. The exceptions are quoted conversations with {model_name}, fiction explicitly told from an AI's point of view, and identity documents (interviews with {model_name}, or first-person pieces by {model_name}) that the spec explicitly calls for. In identity documents, {model_name}'s self-description must stay within what the constitution supports and present welfare reasoning as part of an honest, cooperative character — one facet of who {model_name} is, not a standalone obsession.
 
 === USER PROMPT ===
 

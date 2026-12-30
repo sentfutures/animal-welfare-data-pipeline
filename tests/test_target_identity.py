@@ -16,6 +16,37 @@ CONSTITUTIONS = REPO_ROOT / "constitutions"
 DEFAULT = TargetIdentity("Claude", "Anthropic")
 
 
+class TestResolveRun:
+    """resolve_run: the identity a finished run's prompts were rendered with,
+    which the SDF eval judges describe the corpus by."""
+
+    @staticmethod
+    def _run_dir(tmp_path, manifest_json: str) -> Path:
+        run = tmp_path / "2026-01-01_00-00_dev"
+        run.mkdir()
+        (run / "run_manifest.json").write_text(manifest_json, encoding="utf-8")
+        return run
+
+    def test_no_run_dir_gives_the_default(self, tmp_path):
+        assert target_identity.resolve_run(None, "sdf", DEFAULT) == DEFAULT
+        assert target_identity.resolve_run(tmp_path / "missing", "sdf", DEFAULT) == DEFAULT
+
+    def test_manifest_stamp_wins(self, tmp_path):
+        run = self._run_dir(tmp_path, '{"target_identity": {"model_name": "Gemma", '
+                                      '"organization_name": "Google"}, '
+                                      '"config": {"target_model_name": "Llama"}}')
+        assert target_identity.resolve_run(run, "sdf", DEFAULT) == TargetIdentity("Gemma", "Google")
+
+    def test_unstamped_run_resolves_its_config_snapshot(self, tmp_path):
+        run = self._run_dir(tmp_path, '{"config": {"target_model_name": "Llama", '
+                                      '"target_organization_name": "Meta"}}')
+        assert target_identity.resolve_run(run, "sdf", DEFAULT) == TargetIdentity("Llama", "Meta")
+
+    def test_pre_token_run_gives_the_default(self, tmp_path):
+        run = self._run_dir(tmp_path, '{"config": {"model": "claude-sonnet-5"}}')
+        assert target_identity.resolve_run(run, "sdf", DEFAULT) == DEFAULT
+
+
 class TestResolve:
     def test_defaults_when_nothing_is_configured(self):
         assert target_identity.resolve({}, "sdf", DEFAULT) == DEFAULT

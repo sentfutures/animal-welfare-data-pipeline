@@ -27,7 +27,8 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).parent.parent))
 
-from shared import api, costs, matrix, sdf_run_layouts, utils
+from shared import api, constitution_loader, costs, matrix, sdf_run_layouts, target_identity, utils
+from sdf_pipeline import profiles as sdf_profiles
 from sdf_pipeline.compatibility_with_runs_made_by_earlier_code.one_call_revision_removed import (
     refuse_configuration_with_one_call_revision)
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
@@ -176,16 +177,26 @@ def run_arm(
         run_dir = existing_run
         print(f"  resuming arm '{name}' in {run_dir.name}")
     else:
+        # arms are animal-SDF (prompts/sdf above), so the documents default to its set
+        documents_dir = repo_root / "constitutions" / "claude"
+        if (merged.get("sdf") or {}).get("constitution_dir"):
+            documents_dir = Path(merged["sdf"]["constitution_dir"])
+            constitution_loader.documents_in(documents_dir)  # refuse a malformed folder before anything is created
+        identity = target_identity.resolve(merged, "sdf", sdf_profiles.DEFAULT_TARGET_IDENTITY)
         run_dir = utils.create_run_dir(
             runs_root,
             label=f"{exp_id}-{name}",
             config=merged,
             snapshot_dirs={
                 "prompts": repo_root / "prompts" / "sdf",
-                "constitution": repo_root / "constitution",
+                "constitution": documents_dir,
             },
-            extra_manifest_fields={sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: sdf_run_layouts.FIVE_NAMED_LAYERS.name},
+            extra_manifest_fields={
+                sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: sdf_run_layouts.FIVE_NAMED_LAYERS.name,
+                "target_identity": {"model_name": identity.model_name,
+                                    "organization_name": identity.organization_name}},
         )
+        target_identity.prepare_inputs_snapshot(run_dir, identity)
         print(f"  arm '{name}' -> {run_dir.name}")
 
     prompts_dir = run_dir / "inputs" / "prompts"

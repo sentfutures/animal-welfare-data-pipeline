@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit a608c20edd31a14afc38d6fe263ad6d22211d696 on branch sdf-config (with uncommitted changes)",
+ "recorded_from": "commit 31e40f2833b179202af482ea13593ef58f6ef47a on branch sdf-config (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "A complete run, then --resume --layer 2, 3 and 4 after deleting the later stages' files (layer 3 with an explicit revision record on one draft), then --layer 2 with a held-out description rewrite.",
  "configs_used_by_invocation": {
@@ -861,8 +861,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -882,8 +882,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -903,8 +903,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -924,8 +924,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -1029,8 +1029,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -1043,8 +1043,8 @@
     {
      "type": "text",
      "cache_control": {"type": "ephemeral"},
-     "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-     "character_count": 184774
+     "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+     "character_count": 184749
     }
    ]
   },
@@ -1063,8 +1063,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -1084,8 +1084,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }
@@ -1105,8 +1105,8 @@
      {
       "type": "text",
       "cache_control": {"type": "ephemeral"},
-      "text_sha256": "357e43f3cfa9b05d274c6f89a313100266076f2ae69703a205967e681a42eec8",
-      "character_count": 184774
+      "text_sha256": "3593293c025d32ac6643a0580693469b857842bf3f25d8189629fe778ad9fafc",
+      "character_count": 184749
      }
     ]
    }

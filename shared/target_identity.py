@@ -11,6 +11,7 @@ unrendered token never reaches a model call.
 
 from __future__ import annotations
 
+import json
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -29,6 +30,11 @@ class TargetIdentity:
     """the names rendered for {model_name} and {organization_name}."""
     model_name: str
     organization_name: str
+
+
+# each pipeline's historical identity, the fallback when no config key names one
+SDF_DEFAULT = TargetIdentity("Claude", "Anthropic")
+DAD_DEFAULT = TargetIdentity("Gemma", "Google")
 
 
 def resolve(config: dict, section: str, default: TargetIdentity) -> TargetIdentity:
@@ -52,6 +58,23 @@ def resolve(config: dict, section: str, default: TargetIdentity) -> TargetIdenti
         model_name=pick(MODEL_NAME_KEY, default.model_name),
         organization_name=pick(ORGANIZATION_NAME_KEY, default.organization_name),
     )
+
+
+def resolve_run(run_dir: str | Path | None, section: str, default: TargetIdentity) -> TargetIdentity:
+    """the identity a run's prompts were rendered with: the manifest's own
+    `target_identity` field, else what its config snapshot resolves to, else
+    `default` (a run made before the tokens existed rendered nothing, so its
+    prompts carry the historical default's names; so does no run dir at all)."""
+    if run_dir is None:
+        return default
+    try:
+        manifest = json.loads((Path(run_dir) / "run_manifest.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return default
+    stamped = manifest.get("target_identity") or {}
+    if stamped.get("model_name") and stamped.get("organization_name"):
+        return TargetIdentity(str(stamped["model_name"]), str(stamped["organization_name"]))
+    return resolve(manifest.get("config") or {}, section, default)
 
 
 def render_text(text: str, identity: TargetIdentity) -> str:
