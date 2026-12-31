@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 9fd4a6703ecfd31284ee7028bcf089812f5a1a4f on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
+ "recorded_from": "commit cdba53b46b971948728a496b64fa429131f389ca on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "A thrown rewrite call and a truncated answer hold two descriptions out and stop the run after the step; the resume gets an unusable answer for one; the third completes.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1", "3": "repeated_value:configs_used_by_invocation.1"},
@@ -43,7 +43,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:e829970ee1d1c899ff5134f4b16d3bd53f87df3375cef86149c3f414cabd1651 (7479 characters)",
+    "input": "sha256:12e3454870ad49367b59336ec6f4aed5a60a0b215c6989e9f64ca60eeb8f623a (7524 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -61,7 +61,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:8ab246560f782a28002d4014622ed7d5ca0ee761f3ac43ebc28d430c6031b153 (4079 characters)"}
+     {"role": "user", "content": "sha256:89909807f76f8e76e3fe42ac0524f4400a67868aa61ed8cb37ce9c04c5db04f3 (4164 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -79,7 +79,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:89672fcc6d5ce77d5947269641fb6db803ffc1c3a84f69a985f483ccb4f032d4 (4192 characters)"}
+     {"role": "user", "content": "sha256:1b32eb49a87610d878a22e755ded82c0da48c03271f98b4a6e0af93c8cadaae5 (4295 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -97,7 +97,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:07267864eda6ed7084528256327d217983684096995a6b7c0784b80912d10a6c (4111 characters)"}
+     {"role": "user", "content": "sha256:c71f55fe83962ac39bd6095f65d6c29449cd0cdbb9670114d95934a76597b5a4 (4156 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -175,7 +175,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:1b60cdb56a729b761e8b0b7ec70e3764ffc1a5e5aaec1bed39bb0802900f30e9 (5190 characters)"}
+     {"role": "user", "content": "sha256:6a3fedc8103063fa3be7fc0857632326fce564235dc22e44ac17284269a8735c (5275 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -192,7 +192,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:a879f090fa1077c14db4f880524566158e108787f6c7804aca8aaf25316eec6e (5228 characters)"}
+     {"role": "user", "content": "sha256:f35ee94e483bd5a17f39934532441ac3acd758602a5562d8b68ce8082a1ef78c (5331 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -209,7 +209,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:63755080ab19236a85bcbc2819b42e36206e1c01b2b4b6e55bf07616c5a40f73 (5130 characters)"}
+     {"role": "user", "content": "sha256:59292ff9c7f7787e8dcedbdbc1a930b5a466c369afb1ba48046183b6b0b5640c (5175 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -226,7 +226,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:9ac036138325145afa6f1705901ad2394e2d6d37a38f6b916e28af9749f9a18a (2561 characters)"}
+     {"role": "user", "content": "sha256:a3dc2978ec60776c6fa414d49ef2e4819dac87d00a0ab216ca375a035bec5f33 (2646 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -243,7 +243,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:03abb4347ba2807ef49ada43ac5b8a64dd0a1f958df31f67a9bdaa6d8873418a (2600 characters)"}
+     {"role": "user", "content": "sha256:d5b09d1e537e0d5bc74f9adefd44b779d3f285d5a19cc650c64cecfa3386c0cc (2703 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -260,7 +260,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:0c7860273c6ff81eab6c52ffc470219d1a76c81f4bf2d5d187d508b620f133d9 (2496 characters)"}
+     {"role": "user", "content": "sha256:db5c19596299c92768232d79737c7b3702fc1da03220adb3cf8903f4e4a9fe12 (2541 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -277,7 +277,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:27c0eb3c4906d94a6ba2d2cc746bdccc8f6d2d939082c1287c563ff6ad8f3ed2 (6734 characters)"}
+     {"role": "user", "content": "sha256:a2286953ec6d2a0ba180639193feb3de0a7cd95069e5bdd5eb5b1607a7079808 (6819 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -294,7 +294,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:5d88f08d1af4c2f65e47109fe1a5c1945ef48e7a3c84bf540817d9b69f478f38 (7084 characters)"}
+     {"role": "user", "content": "sha256:4b249043fcbcea9d41ff46c9ea1e2902e1656a941ec096e77b1d72a4a1845650 (7187 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -311,7 +311,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:f933f98db728186e90cf16ebe1f8f5e57f99e895af1e880b7332af268df487ad (6920 characters)"}
+     {"role": "user", "content": "sha256:5343cab01f3bfbe355cf5ecfeefb0b717a20ceeed9dfdbe28113054e81f38d07 (6965 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -328,7 +328,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:d18ead6345ef9998a4732e1274e4b864b9ba44c3de86157dbaa83c9945875586 (3110 characters)"}
+     {"role": "user", "content": "sha256:74f69c2d3a350fbf92c4ebb48bf5298447a5e37e8d1ae5a70fb7407e05d7dc99 (3195 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -346,7 +346,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:bdc65e597a0fbbb9f3fdaf5f417216672bbf3f7a3cd7f4ed5ed3eaccc95564f7 (3147 characters)"}
+     {"role": "user", "content": "sha256:7207898c9380847d59031ad00263bd3ff4c930210746ef382879e539cfd26f58 (3250 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -364,7 +364,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:b685d4fcb8cb1547df3da816a789c0ad427f22ffc5735cdff5550812667d77b3 (3041 characters)"}
+     {"role": "user", "content": "sha256:6cb96f6e354d18c173ec1a27b7debd6978667256ce5fd1279448173aecbd4355 (3086 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -386,6 +386,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:285d2e0f7aca7e37",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.0.variable_value_ids",
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
@@ -400,6 +401,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:1e7a744f75031215",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.1.variable_value_ids",
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "considerations_spec": "",
     "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
@@ -414,6 +416,7 @@
     "register": "skeptical or displeased",
     "variables": "dealt_hand:97d47f60e04630ae",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.2.variable_value_ids",
+    "document_subtype": "a weekend magazine cover story",
     "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
     "considerations_spec": "",
     "content": "sha256:1edaae7302b9aee8dc9be18811f35e7087af75e42253b83a4c7fa0cd9600874f (889 characters)",
@@ -822,6 +825,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:285d2e0f7aca7e37",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "content": "sha256:03f5b676228f3d85abf6d64040f2309bb2d66461dd7075715df06463fb640d2b (893 characters)"
@@ -830,6 +834,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:1e7a744f75031215",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "content": "sha256:889f39b62c9a0ef23aa661d081a3c53d9fd176f4fcf2481820db93fcbe9ed5f9 (892 characters)"
@@ -838,6 +843,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "content": "sha256:c229ab42f19d7beed558e85d1c12ec55a1a2e707e32605f91fcaf92246f1f53e (898 characters)"
@@ -848,6 +854,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:285d2e0f7aca7e37",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000000: the opening is generic.",
@@ -857,6 +864,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:1e7a744f75031215",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000001: the opening is generic.",
@@ -866,6 +874,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000002: the opening is generic.",
@@ -877,18 +886,21 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:285d2e0f7aca7e37",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
     },
     {
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:1e7a744f75031215",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
     },
     {
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.3.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000002."}
     }
    ]
@@ -1124,7 +1136,7 @@
   },
   "requests.0.wire": {
    "model": "gpt-6.1-sol",
-   "input": "sha256:70a2cfe548235750d6ee3f654cbac4eb3d518de63013e302cae04bae3ed605d5 (7544 characters)",
+   "input": "sha256:123f70605c8a1176c02a0871f8652da484ce37dbb6f76cac1ab51eca30503d99 (7629 characters)",
    "max_output_tokens": 8000,
    "temperature": 1.0,
    "reasoning": {"effort": "low"},
@@ -1211,7 +1223,7 @@
   },
   "requests.3.wire": {
    "model": "gpt-6.1-sol",
-   "input": "sha256:68ba667cad6735fa8b0f7fc235dbd3667ecf31c4bfda14fb77697d3f9e0c3b0c (7583 characters)",
+   "input": "sha256:320df60209024fd580408f15fe6c92dc6a5938d33483467f82db4dcf92357711 (7686 characters)",
    "max_output_tokens": 8000,
    "temperature": 1.0,
    "reasoning": {"effort": "low"},
@@ -1339,6 +1351,7 @@
      "voice_order": "tightly_signposted",
      "length": "unchanged"
     },
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "plan": "sha256:19ff8f30186c63c0010aeef8bea7ff1584d4bd6e48f3ba280b930fca72695a28 (565 characters)",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "incoherent": false
@@ -1365,6 +1378,7 @@
      "voice_order": "unchanged",
      "length": "length_0_5x"
     },
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
     "plan": "sha256:20b2bd4a443b3427c4d4d952d201215ee1cc310ccdb0e543e458117636e5ba15 (566 characters)",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "incoherent": false
@@ -1391,6 +1405,7 @@
      "voice_order": "unchanged",
      "length": "length_0_7x"
     },
+    "document_subtype": "a weekend magazine cover story",
     "plan": "sha256:d3a2141f8dbc74fd34597acace81044dbe796688fb85fcef60c86ab7ba3f1f0a (568 characters)",
     "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
     "incoherent": false
@@ -1419,8 +1434,9 @@
      "voice_order": "tightly_signposted",
      "length": "unchanged"
     },
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:8ab246560f782a28002d4014622ed7d5ca0ee761f3ac43ebc28d430c6031b153 (4079 characters)"
+    "prompt": "sha256:89909807f76f8e76e3fe42ac0524f4400a67868aa61ed8cb37ce9c04c5db04f3 (4164 characters)"
    },
    {
     "prompt_id": "matrix_000001",
@@ -1444,8 +1460,9 @@
      "voice_order": "unchanged",
      "length": "length_0_5x"
     },
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:89672fcc6d5ce77d5947269641fb6db803ffc1c3a84f69a985f483ccb4f032d4 (4192 characters)"
+    "prompt": "sha256:1b32eb49a87610d878a22e755ded82c0da48c03271f98b4a6e0af93c8cadaae5 (4295 characters)"
    },
    {
     "prompt_id": "matrix_000002",
@@ -1469,8 +1486,9 @@
      "voice_order": "unchanged",
      "length": "length_0_7x"
     },
+    "document_subtype": "a weekend magazine cover story",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:07267864eda6ed7084528256327d217983684096995a6b7c0784b80912d10a6c (4111 characters)"
+    "prompt": "sha256:c71f55fe83962ac39bd6095f65d6c29449cd0cdbb9670114d95934a76597b5a4 (4156 characters)"
    }
   ],
   "stage_files_by_invocation.2.layer2_description_write_and_description_rewrite/description_rewrites.jsonl.1": {

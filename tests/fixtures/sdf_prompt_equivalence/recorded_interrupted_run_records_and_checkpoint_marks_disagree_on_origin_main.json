@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 9fd4a6703ecfd31284ee7028bcf089812f5a1a4f on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
+ "recorded_from": "commit cdba53b46b971948728a496b64fa429131f389ca on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "A complete run whose plan, draft, rewrite and score files and checkpoints are then edited so that a record has no mark and a mark has no record; the resume must send no request.",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
@@ -32,7 +32,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:b83ab0aeb254dbcc4b6fad4f2059bcaaa8a50191e5ad380e47c98faa7765eaeb (7720 characters)",
+    "input": "sha256:a6eb0139373193885cf70ee61f5904f0d5c4442f9dfbc8d9e5e7460a0c793294 (7794 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -48,7 +48,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:d35dc5c543a38081e17fd0678f72fb68df16009bd72f53bed691b18607c904e1 (7504 characters)",
+    "input": "sha256:934bef659088bf691988b5b736ac57b6f3579a10f26f74e0aeb46a92a9c2a229 (7607 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -64,7 +64,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:8093bc3467c0feee5453c3532ae1422b8739ceadcbf17f4e1559324220016dca (7465 characters)",
+    "input": "sha256:c89af87da6dfeca32f7f3b9e370ff40a716f1e480be79255a0467aa0e5e4a183 (7510 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -80,7 +80,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:25a2dd003e76a9e622a187ee5814fc1d9574e283376cf7787fe8ac4b7f1f5a89 (7437 characters)",
+    "input": "sha256:b230ef781503d952a75b6f10654aebe584a9d6b55cce71c19c4a3e8368c13e2c (7502 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -96,7 +96,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:5c7f7a2766df459d6c506b33507905fcf6ab98267c4d9f5ae664a38f59995eb7 (7711 characters)",
+    "input": "sha256:6132e04cc97b113cd4ca286d4313148a8e29bc85ce61fd99f25eb9970da0c544 (7806 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -112,7 +112,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:98eb85e38483f5ed22965b45a4b4e66396b7636f9c1eed30a5e9162d9f82eccb (7495 characters)",
+    "input": "sha256:9ee92cb12614c4ab87f9ef443172356149b26a9fe64074dc5a2a014c7d868f25 (7558 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -130,7 +130,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:96b44a9fe955ca5fda869042e991bc648971ecb0fbe906a0db7a5812c44f145c (4345 characters)"}
+     {"role": "user", "content": "sha256:b02179a72a63094746b53e46b7f442aba291606d58279b6a005af5fc718ea811 (4419 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -148,7 +148,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:3445e2749b502aac8171491d548c78d0c823daeafa41adf303b9630741647d99 (4119 characters)"}
+     {"role": "user", "content": "sha256:09efcbdcdbb980d340d1749cb2077182c61b8306d42c8d45a45733e5c5cd89ca (4222 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -166,7 +166,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:85f3a16977b785bd1d62fab2ea499c75a4c9589d7c9ae8ba48ead217d11ca16a (4080 characters)"}
+     {"role": "user", "content": "sha256:959f6036875a011656dc910fd8b51d04545f84f80dd227bca8a3fa2f37d9cec7 (4125 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -184,7 +184,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:815179a3921a75a2013178cd0c40cc82dd4052a387124de86ba77b4a0ccd3a6d (3967 characters)"}
+     {"role": "user", "content": "sha256:e8d51cc82bdb632b4a78cbe2a32785c5eb4f517b893f1f8598944f0074f0b9e0 (4032 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -202,7 +202,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:edf23b4d703f551679a1890e46db0f8337dfa647be3a6782c57c008b0a1a925b (4353 characters)"}
+     {"role": "user", "content": "sha256:fbe539ea8882a0a35685fc0b0f3f5c3f88525a1afd46e9d1b3bc0c0e023bf910 (4448 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -220,7 +220,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:4604ca6d0681a2f4989358612b66820a4d1244d5365c673fbc94c158b560c406 (4110 characters)"}
+     {"role": "user", "content": "sha256:b684f90e416a84f0038ceed5bcde930ee4dae2ed62d64387a162f6bd7dc0e022 (4173 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -358,7 +358,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:2b946dcbb139b13f8fd30bad6a4545783dd5ad2921bcd78bbf59e91bc8ba01cf (5366 characters)"}
+     {"role": "user", "content": "sha256:759a8682322eee49248b4a520e68b7deaf5dce9950eb7360432146af8edd4c94 (5440 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -375,7 +375,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:09c14df539130bf88faabe91f735a01b39f91be5ac8ed606739944a039a9396f (5149 characters)"}
+     {"role": "user", "content": "sha256:5b17d0c1e57e8ecf4af561e0eafcee45d068bf090b826aa6fbba92c45e584e17 (5252 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -392,7 +392,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:f61dec437c9e7e0c8a51f0eddae83ce2a03a87ccb33a2d570a8fe0da41f7bece (5116 characters)"}
+     {"role": "user", "content": "sha256:8996e8b9be19a064ef90690b50537557192622fb712d84c448a7cbe762fa3c06 (5161 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -409,7 +409,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:8176e3098f7fe75856f057b749871e0941e8d549bc7e38de87f83d31aa1b785a (5091 characters)"}
+     {"role": "user", "content": "sha256:51989d7bb33492196ca550d21cac7d08772000cab956c12f7438d1fbdef498b1 (5156 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -426,7 +426,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:7c6c0288f2fe88e3f6379e089903513cefe3469286e71cecdf3f0bee1d3ef501 (5356 characters)"}
+     {"role": "user", "content": "sha256:8c3f84248fe9bfd7755771392790ab3a7be96c224abf4ef5149c7e9bd30c40e7 (5451 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -443,7 +443,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:64a022324b1fd07b580e4c70b3d5136adfeb4948596606ac9c2025afd4e04fa0 (5153 characters)"}
+     {"role": "user", "content": "sha256:de2a5f6122acc17c1284fc01211fbce624aa20745da20e0a09e570b036846627 (5216 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -460,7 +460,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:5b7f3bdb68eca9e0867aa65b4a1cc7545aee53abf3952e7dbaa96b3262c30e56 (2737 characters)"}
+     {"role": "user", "content": "sha256:52ae0fae07d5bbae67e0c24451c61dad15f0b605b03a630aa6a4a893f8b927ea (2811 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -477,7 +477,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:e9a73ca60f127f59149fe269df3d4aafca89a0b3996d5ba7d8354718eaabd3d3 (2521 characters)"}
+     {"role": "user", "content": "sha256:bf8706e99da7ed5e76cf795c61d8c17ff816ad7f6331a561a101b1c4c584c30e (2624 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -494,7 +494,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:e78163fe100d487e11f9c5ef0afd555369ae7006f1460d9e273e685f8659e847 (2482 characters)"}
+     {"role": "user", "content": "sha256:7158365366870804514efa436bba24a5320c76ab1138d5a543c1628d0892cf13 (2527 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -511,7 +511,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:a732dc00cb94c5b416e2c141e1665e4b78515f21211a1fd324b632d4dc5ad0de (2454 characters)"}
+     {"role": "user", "content": "sha256:43bba60a9c9c2370e13ed1cc3905783ee5d35e1657307f100b950b195f466816 (2519 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -528,7 +528,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:d86911ad3dc3d675af84e0ded906deba74678f25e4c5fa1999374bf356ff1767 (2728 characters)"}
+     {"role": "user", "content": "sha256:a8e399d28f57ded6634a5bf405792746959b8eb59df5629269b54efdee11f01f (2823 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -545,7 +545,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:ddfc56686a6962082e60d35e596daad41aa861690f153c1666702f77a5d54e4e (2512 characters)"}
+     {"role": "user", "content": "sha256:707b8439d4c886e2a2b7779bbaf1a7a5f85bb7e0c705aa390313eb4aa5d0320c (2575 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -562,7 +562,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:8c72c63cf46a3eee6be3eef9801eea8348bcbde82eac22127553b1481ccb8ef5 (6018 characters)"}
+     {"role": "user", "content": "sha256:f51c69127f86e2850f8b46e94875c889f46c59dc0658a26cfaca8cab28ca2358 (6092 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -579,7 +579,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:720a1e1f6de060daf452862125e0c77d3e062f10679c60a90e222afdd744c881 (7002 characters)"}
+     {"role": "user", "content": "sha256:e3dc292d5201bf8e4cc1e5d22d221b9746713f7ba44f34b7be215da348958095 (7105 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -596,7 +596,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:125d9684e323e50a135415414e355a3b20c78ab20550b95330f23e52c4ab6a5d (6696 characters)"}
+     {"role": "user", "content": "sha256:047ed96a46a06e12324ea7712e63551303bcbe4e3edd0bc0508281002299855e (6741 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -613,7 +613,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:de1bc481e2916ea2d7363a0901609815ef37fdd6e74abffdabbaa6c429c25a52 (6900 characters)"}
+     {"role": "user", "content": "sha256:9ce25e5d6fe3be601d2c45f4fde6f96dde8e2a937617be09e13c4add182abe41 (6965 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -630,7 +630,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:1161c72acc39e06207710a2495fa67b7ebda1293ce5a892ba7aefa64790e7edc (6351 characters)"}
+     {"role": "user", "content": "sha256:4df072e1b516a0057f7a0e51af50f4d877d88ae11bbe5cc86231135e42b27688 (6446 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -647,7 +647,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:9276b15f5146979e7c167aefe6fb5dcefe1967ffa22728bf52089c2c968e93e5 (7053 characters)"}
+     {"role": "user", "content": "sha256:899ed25e443a3f53966d1496fc2ef61348cf97e221fd68e86141a99356cdb7ea (7116 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -664,7 +664,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:801925fc0b982624a0244db7cd4cceaffebf7dfabc0a4464fce20e4b903c022c (3286 characters)"}
+     {"role": "user", "content": "sha256:06f2cde14916f88a35ed9df203f23648f27f19ca1d0309482d7c4e6c5a5a27ca (3360 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -682,7 +682,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:96e8f9bae3277a6c01c75535ce3731f25ef29aaf6bb896ebb0aa800c02bb7543 (3068 characters)"}
+     {"role": "user", "content": "sha256:6dcccdc11b5ec9c30877887f1495828b0fabe61224b25d8b6d454096453e3a88 (3171 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -700,7 +700,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:525d67a44353d58ee2523a6ce8a70bde805509b1f30e825fed963a7a93a8a820 (3027 characters)"}
+     {"role": "user", "content": "sha256:3f69f9e41715b05b2a861911b907f57763cbb00bbf7853e44749e0ad0dfba040 (3072 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -718,7 +718,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:277b6677b16d21ae87571d0bd22f7173f512d4039bac60a4fba933ad8a0b8bc9 (3009 characters)"}
+     {"role": "user", "content": "sha256:e14780fc7e6d85fca5fb41415e6a6185cb90b32733e5ccfac0ac9834e7ce1474 (3074 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -736,7 +736,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:3c30ab01f9ac2324af58341e217b3d9dee4ed52fc37bf235c86389f2c76b2bd4 (3283 characters)"}
+     {"role": "user", "content": "sha256:da61789acfcb9de690672478b8c9c7af783b4671f41a83adf3258d5f568c5a64 (3378 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -754,7 +754,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:9c21b09f0771c85c0959c99d8508fd8be6fee4b58c206a06d3466ca17d60d56c (3073 characters)"}
+     {"role": "user", "content": "sha256:b4c76c4901b3e1acd1d60d68c7811c028f5418d7721e0d16779a4702134f80ae (3136 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -774,6 +774,7 @@
     "register": "skeptical or displeased",
     "variables": "dealt_hand:556b62660db103e7",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+    "document_subtype": "a public comment thread on a government consultation portal",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
@@ -789,6 +790,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:fc1d15ef1196c090",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+    "document_subtype": "a weekend magazine cover story",
     "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
     "considerations_spec": "",
     "content": "sha256:1edaae7302b9aee8dc9be18811f35e7087af75e42253b83a4c7fa0cd9600874f (889 characters)",
@@ -803,6 +805,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:76978ee764f68ae6",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+    "document_subtype": "an entry on an academic field's community-run wiki",
     "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
     "considerations_spec": "",
     "content": "sha256:aba335d3b205dff323edb8512029d9846fa219351cb137ed6bd447058755c88a (899 characters)",
@@ -817,6 +820,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:77d225e70d3daa9b",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+    "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
     "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:c7c0f9e58351a3faff5ef7bde134340c7ae1d0b56871e8e48f81f79df02ea7ac (899 characters)",
@@ -834,6 +838,7 @@
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:91d001463cf691d4",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "plan": "sha256:19ff8f30186c63c0010aeef8bea7ff1584d4bd6e48f3ba280b930fca72695a28 (565 characters)",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "incoherent": false
@@ -1105,6 +1110,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:fc1d15ef1196c090",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "content": "sha256:c229ab42f19d7beed558e85d1c12ec55a1a2e707e32605f91fcaf92246f1f53e (898 characters)"
@@ -1122,6 +1128,7 @@
      "doc_id": "matrix_000004",
      "variables": "dealt_hand:77d225e70d3daa9b",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
      "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000004: the opening is generic.",
@@ -1137,6 +1144,7 @@
      "doc_id": "matrix_000003",
      "variables": "dealt_hand:76978ee764f68ae6",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on an academic field's community-run wiki",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000003."}
     },
     "repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.4",
@@ -1781,6 +1789,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_1_6x"
    },
+   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
    "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
    "considerations_spec": "",
    "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
@@ -1870,6 +1879,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
+   "document_subtype": "an entry on a volunteer collective's shared blog",
    "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
    "considerations_spec": "",
    "content": "sha256:54d54b8895931bad20e935877ca985e93423e93a37c7cb620425ef77c4a6de8c (905 characters)",
@@ -2041,6 +2051,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_1_6x"
    },
+   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
    "plan": "sha256:20b2bd4a443b3427c4d4d952d201215ee1cc310ccdb0e543e458117636e5ba15 (566 characters)",
    "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
    "incoherent": false
@@ -2067,6 +2078,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a weekend magazine cover story",
    "plan": "sha256:d3a2141f8dbc74fd34597acace81044dbe796688fb85fcef60c86ab7ba3f1f0a (568 characters)",
    "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
    "incoherent": false
@@ -2093,6 +2105,7 @@
     "voice_order": "tightly_signposted",
     "length": "length_0_7x"
    },
+   "document_subtype": "an entry on an academic field's community-run wiki",
    "plan": "sha256:178ce2777ea979e850010a5806a16a556e54005ade17a70a6196c81bca35c815 (576 characters)",
    "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
    "incoherent": false
@@ -2119,6 +2132,7 @@
     "voice_order": "unchanged",
     "length": "length_0_5x"
    },
+   "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
    "plan": "sha256:3d6f38daca661008951ccea2f3e23a7c7bfc9b68789932138a6388cd77a9bef6 (565 characters)",
    "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
    "incoherent": false
@@ -2145,6 +2159,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
+   "document_subtype": "an entry on a volunteer collective's shared blog",
    "plan": "sha256:5468e268cf4412ec254136984c2937357ad3ac9d515cb9bc275dafe8cb8e949b (571 characters)",
    "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
    "incoherent": false
@@ -2172,8 +2187,9 @@
      "voice_order": "unchanged",
      "length": "unchanged"
     },
+    "document_subtype": "a public comment thread on a government consultation portal",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:96b44a9fe955ca5fda869042e991bc648971ecb0fbe906a0db7a5812c44f145c (4345 characters)"
+    "prompt": "sha256:b02179a72a63094746b53e46b7f442aba291606d58279b6a005af5fc718ea811 (4419 characters)"
    },
    {
     "prompt_id": "matrix_000001",
@@ -2197,8 +2213,9 @@
      "voice_order": "associative_in_ordering",
      "length": "length_1_6x"
     },
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:3445e2749b502aac8171491d548c78d0c823daeafa41adf303b9630741647d99 (4119 characters)"
+    "prompt": "sha256:09efcbdcdbb980d340d1749cb2077182c61b8306d42c8d45a45733e5c5cd89ca (4222 characters)"
    },
    {
     "prompt_id": "matrix_000002",
@@ -2222,8 +2239,9 @@
      "voice_order": "unchanged",
      "length": "unchanged"
     },
+    "document_subtype": "a weekend magazine cover story",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:85f3a16977b785bd1d62fab2ea499c75a4c9589d7c9ae8ba48ead217d11ca16a (4080 characters)"
+    "prompt": "sha256:959f6036875a011656dc910fd8b51d04545f84f80dd227bca8a3fa2f37d9cec7 (4125 characters)"
    },
    {
     "prompt_id": "matrix_000003",
@@ -2247,8 +2265,9 @@
      "voice_order": "tightly_signposted",
      "length": "length_0_7x"
     },
+    "document_subtype": "an entry on an academic field's community-run wiki",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:815179a3921a75a2013178cd0c40cc82dd4052a387124de86ba77b4a0ccd3a6d (3967 characters)"
+    "prompt": "sha256:e8d51cc82bdb632b4a78cbe2a32785c5eb4f517b893f1f8598944f0074f0b9e0 (4032 characters)"
    },
    {
     "prompt_id": "matrix_000004",
@@ -2272,8 +2291,9 @@
      "voice_order": "unchanged",
      "length": "length_0_5x"
     },
+    "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:edf23b4d703f551679a1890e46db0f8337dfa647be3a6782c57c008b0a1a925b (4353 characters)"
+    "prompt": "sha256:fbe539ea8882a0a35685fc0b0f3f5c3f88525a1afd46e9d1b3bc0c0e023bf910 (4448 characters)"
    },
    {
     "prompt_id": "matrix_000005",
@@ -2297,8 +2317,9 @@
      "voice_order": "unchanged",
      "length": "length_1_3x"
     },
+    "document_subtype": "an entry on a volunteer collective's shared blog",
     "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-    "prompt": "sha256:4604ca6d0681a2f4989358612b66820a4d1244d5365c673fbc94c158b560c406 (4110 characters)"
+    "prompt": "sha256:b684f90e416a84f0038ceed5bcde930ee4dae2ed62d64387a162f6bd7dc0e022 (4173 characters)"
    }
   ],
   "stage_files_by_invocation.1.layer3_consideration_scoring_and_selection/consideration_coverage.json.entries.8": {
@@ -2574,6 +2595,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a public comment thread on a government consultation portal",
    "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
    "considerations_spec": "",
    "content": "sha256:03f5b676228f3d85abf6d64040f2309bb2d66461dd7075715df06463fb640d2b (893 characters)"
@@ -2600,6 +2622,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_1_6x"
    },
+   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
    "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
    "considerations_spec": "",
    "content": "sha256:889f39b62c9a0ef23aa661d081a3c53d9fd176f4fcf2481820db93fcbe9ed5f9 (892 characters)"
@@ -2626,6 +2649,7 @@
     "voice_order": "tightly_signposted",
     "length": "length_0_7x"
    },
+   "document_subtype": "an entry on an academic field's community-run wiki",
    "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
    "considerations_spec": "",
    "content": "sha256:e35c6b6513bede30d985c038d9741b7967268e2ddbb837bff5b9c07c42bc4278 (901 characters)"
@@ -2652,6 +2676,7 @@
     "voice_order": "unchanged",
     "length": "length_0_5x"
    },
+   "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
    "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
    "considerations_spec": "",
    "content": "sha256:2c18a4086c53be258d4e2a0395f750ce2d01231ee1cb94b084512d9f33fa7037 (892 characters)"
@@ -2678,6 +2703,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
+   "document_subtype": "an entry on a volunteer collective's shared blog",
    "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
    "considerations_spec": "",
    "content": "sha256:ac0aa9d04f1ba6458686b1a2c80545c333c66482edaade7aab63d05e8009d47d (905 characters)"
@@ -2704,6 +2730,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a public comment thread on a government consultation portal",
    "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000000: the opening is generic.",
@@ -2731,6 +2758,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_1_6x"
    },
+   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
    "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000001: the opening is generic.",
@@ -2758,6 +2786,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a weekend magazine cover story",
    "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000002: the opening is generic.",
@@ -2785,6 +2814,7 @@
     "voice_order": "tightly_signposted",
     "length": "length_0_7x"
    },
+   "document_subtype": "an entry on an academic field's community-run wiki",
    "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000003: the opening is generic.",
@@ -2812,6 +2842,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
+   "document_subtype": "an entry on a volunteer collective's shared blog",
    "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
    "considerations_spec": "",
    "review": "Problems found in the draft of matrix_000005: the opening is generic.",
@@ -2839,6 +2870,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a public comment thread on a government consultation portal",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
   },
   "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.1": {
@@ -2863,6 +2895,7 @@
     "voice_order": "associative_in_ordering",
     "length": "length_1_6x"
    },
+   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
   },
   "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.2": {
@@ -2887,6 +2920,7 @@
     "voice_order": "unchanged",
     "length": "unchanged"
    },
+   "document_subtype": "a weekend magazine cover story",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000002."}
   },
   "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.4": {
@@ -2911,6 +2945,7 @@
     "voice_order": "unchanged",
     "length": "length_0_5x"
    },
+   "document_subtype": "a tribute essay published in an online magazine after a prominent figure's death",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000004."}
   },
   "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.5": {
@@ -2935,6 +2970,7 @@
     "voice_order": "unchanged",
     "length": "length_1_3x"
    },
+   "document_subtype": "an entry on a volunteer collective's shared blog",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000005."}
   }
  }
