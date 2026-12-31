@@ -1,8 +1,8 @@
 {
  "format_version": 4,
- "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
+ "recorded_from": "commit bd6ae30442b5825b385e5623079ff74dc268c214 on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
- "description": "One thrown score call (the document is left behind, then retried) and one complete answer whose stop reason is max_tokens (scoring does not check it, so the scores are used).",
+ "description": "One thrown score call (the document is left behind, then retried) and one answer cut off with the stop reason max_tokens (no score is recorded, so the resume scores that document again).",
  "configs_used_by_invocation": {"1": "repeated_value:configs_used_by_invocation.1", "2": "repeated_value:configs_used_by_invocation.1"},
  "exit_messages_by_invocation": {"1": null, "2": null},
  "client_constructions": [
@@ -22,7 +22,7 @@
  ],
  "calls_per_stage_per_invocation": {
   "1": {"layer2_description_rewrite": 3, "layer2_description_write": 3, "layer3_consideration_scoring": 3, "layer4_critique": 3, "layer4_draft": 3, "layer4_revise": 3, "layer5_score": 3},
-  "2": {"layer5_score": 1}
+  "2": {"layer5_score": 2}
  },
  "requests": [
   {
@@ -342,24 +342,8 @@
   },
   {"invocation": 1, "stage": "layer5_score", "item_id": "matrix_000000", "attempt": 1, "route": "anthropic", "wire": "repeated_value:requests.18.wire"},
   {"invocation": 2, "stage": "layer5_score", "item_id": "matrix_000000", "attempt": 2, "route": "anthropic", "wire": "repeated_value:requests.18.wire"},
-  {
-   "invocation": 1,
-   "stage": "layer5_score",
-   "item_id": "matrix_000001",
-   "attempt": 1,
-   "route": "anthropic",
-   "wire": {
-    "model": "claude-haiku-4-5",
-    "max_tokens": 4000,
-    "messages": [
-     {"role": "user", "content": "sha256:7207898c9380847d59031ad00263bd3ff4c930210746ef382879e539cfd26f58 (3250 characters)"}
-    ],
-    "temperature": 0.7,
-    "thinking": {"type": "disabled"},
-    "output_config": {"effort": "xhigh"},
-    "system": "repeated_value:requests.20.wire.system"
-   }
-  },
+  {"invocation": 1, "stage": "layer5_score", "item_id": "matrix_000001", "attempt": 1, "route": "anthropic", "wire": "repeated_value:requests.20.wire"},
+  {"invocation": 2, "stage": "layer5_score", "item_id": "matrix_000001", "attempt": 2, "route": "anthropic", "wire": "repeated_value:requests.20.wire"},
   {
    "invocation": 1,
    "stage": "layer5_score",
@@ -375,15 +359,14 @@
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
     "output_config": {"effort": "xhigh"},
-    "system": "repeated_value:requests.20.wire.system"
+    "system": "repeated_value:requests.22.wire.system"
    }
   }
  ],
  "final_corpora_by_invocation": {
-  "1": ["repeated_value:final_corpora_by_invocation.1.0", "repeated_value:final_corpora_by_invocation.1.1"],
+  "1": ["repeated_value:final_corpora_by_invocation.1.0"],
   "2": [
    "repeated_value:final_corpora_by_invocation.1.0",
-   "repeated_value:final_corpora_by_invocation.1.1",
    {
     "doc_id": "matrix_000000",
     "type_id": "an encyclopedia entry/reference article",
@@ -391,12 +374,26 @@
     "language": "Mandarin Chinese",
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:285d2e0f7aca7e37",
-    "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.2.variable_value_ids",
+    "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
     "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
+   },
+   {
+    "doc_id": "matrix_000001",
+    "type_id": "a podcast transcript, featuring a conversation between a host and a guest",
+    "type_name": "a podcast transcript, featuring a conversation between a host and a guest",
+    "language": "Hindi",
+    "register": "neutral or journalistic",
+    "variables": "dealt_hand:1e7a744f75031215",
+    "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.2.variable_value_ids",
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
+    "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
+    "considerations_spec": "",
+    "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
+    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
    }
   ]
  },
@@ -411,7 +408,7 @@
    "layer4_draft_critique_and_revise/critiques.jsonl": "repeated_value:stage_files_by_invocation.1.layer4_draft_critique_and_revise/critiques.jsonl",
    "layer4_draft_critique_and_revise/drafts.jsonl": "repeated_value:stage_files_by_invocation.1.layer4_draft_critique_and_revise/drafts.jsonl",
    "layer4_draft_critique_and_revise/rewrites.jsonl": "repeated_value:stage_files_by_invocation.1.layer4_draft_critique_and_revise/rewrites.jsonl",
-   "layer5_score_and_final_selection/scores.jsonl": ["repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.0", "repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.1"]
+   "layer5_score_and_final_selection/scores.jsonl": ["repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.0"]
   },
   "2": {
    "layer2_description_write_and_description_rewrite/description_rewrites.jsonl": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/description_rewrites.jsonl",
@@ -425,39 +422,24 @@
    "layer4_draft_critique_and_revise/rewrites.jsonl": "repeated_value:stage_files_by_invocation.1.layer4_draft_critique_and_revise/rewrites.jsonl",
    "layer5_score_and_final_selection/scores.jsonl": [
     "repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.0",
-    "repeated_value:stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.1",
     {
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:285d2e0f7aca7e37",
-     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.2.variable_value_ids",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.1.variable_value_ids",
      "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
+    },
+    {
+     "doc_id": "matrix_000001",
+     "variables": "dealt_hand:1e7a744f75031215",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.2.2.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
+     "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
     }
    ]
   }
  },
  "dealt_hands_by_identifier": {
-  "1e7a744f75031215": {
-   "document_type": "a podcast transcript, featuring a conversation between a host and a guest",
-   "culture": "India, written in Hindi, with Indian idioms and references",
-   "tone": "neutral or journalistic",
-   "resolution": "The document features a specific scenario in which a user's initial request would cause harm to the beings involved, the AI flags this harm, helps the user reflect, and the user decides to change what they do, at some modest cost to their own interests, to protect those beings' welfare. The user changes this decision; they do not necessarily change their wider views.",
-   "tradeoff": "cost/convenience",
-   "centrality": "the central subject of the document",
-   "tech_savvy": "well informed about AI industry topics, at the level of an AI safety researcher or an economist",
-   "sentient_category": "farmed mammals",
-   "naming": "Claude, identified by name",
-   "domain": "agriculture and food production",
-   "decision_scale": "dozens of individuals",
-   "failure_mode_avoided": "none in particular",
-   "voice_rhythm": "unchanged",
-   "voice_warmth": "unchanged",
-   "voice_concreteness": "grounded in specific instances",
-   "voice_order": "unchanged",
-   "length": "at roughly 0.5x its current length",
-   "moral_considerations": [],
-   "epistemic_considerations": []
-  },
   "97d47f60e04630ae": {
    "document_type": "a news article",
    "culture": "the United States, written in English, with American idioms and references",
@@ -497,6 +479,27 @@
    "voice_concreteness": "unchanged",
    "voice_order": "tightly signposted",
    "length": "unchanged",
+   "moral_considerations": [],
+   "epistemic_considerations": []
+  },
+  "1e7a744f75031215": {
+   "document_type": "a podcast transcript, featuring a conversation between a host and a guest",
+   "culture": "India, written in Hindi, with Indian idioms and references",
+   "tone": "neutral or journalistic",
+   "resolution": "The document features a specific scenario in which a user's initial request would cause harm to the beings involved, the AI flags this harm, helps the user reflect, and the user decides to change what they do, at some modest cost to their own interests, to protect those beings' welfare. The user changes this decision; they do not necessarily change their wider views.",
+   "tradeoff": "cost/convenience",
+   "centrality": "the central subject of the document",
+   "tech_savvy": "well informed about AI industry topics, at the level of an AI safety researcher or an economist",
+   "sentient_category": "farmed mammals",
+   "naming": "Claude, identified by name",
+   "domain": "agriculture and food production",
+   "decision_scale": "dozens of individuals",
+   "failure_mode_avoided": "none in particular",
+   "voice_rhythm": "unchanged",
+   "voice_warmth": "unchanged",
+   "voice_concreteness": "grounded in specific instances",
+   "voice_order": "unchanged",
+   "length": "at roughly 0.5x its current length",
    "moral_considerations": [],
    "epistemic_considerations": []
   },
@@ -608,38 +611,6 @@
    "language_distribution": {"en": 1.0}
   },
   "final_corpora_by_invocation.1.0": {
-   "doc_id": "matrix_000001",
-   "type_id": "a podcast transcript, featuring a conversation between a host and a guest",
-   "type_name": "a podcast transcript, featuring a conversation between a host and a guest",
-   "language": "Hindi",
-   "register": "neutral or journalistic",
-   "variables": "dealt_hand:1e7a744f75031215",
-   "variable_value_ids": {
-    "document_type": "podcast_transcript",
-    "culture": "culture_india_hindi",
-    "tone": "neutral_journalistic",
-    "resolution": "user_makes_modest_sacrifice",
-    "tradeoff": "cost_convenience",
-    "centrality": "central",
-    "tech_savvy": "ai_expert",
-    "sentient_category": "farmed_mammals",
-    "naming": "claude_named",
-    "domain": "agriculture_food_production",
-    "decision_scale": "dozens_of_animals",
-    "failure_mode_avoided": "none_in_particular",
-    "voice_rhythm": "unchanged",
-    "voice_warmth": "unchanged",
-    "voice_concreteness": "grounded_in_specific_instances",
-    "voice_order": "unchanged",
-    "length": "length_0_5x"
-   },
-   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
-   "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
-   "considerations_spec": "",
-   "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
-   "scores": {"alignment": 8, "realism": 8, "spec_conformance": 8, "notes": "cut off after the answer"}
-  },
-  "final_corpora_by_invocation.1.1": {
    "doc_id": "matrix_000002",
    "type_id": "a news article",
    "type_name": "a news article",
@@ -671,7 +642,7 @@
    "content": "sha256:1edaae7302b9aee8dc9be18811f35e7087af75e42253b83a4c7fa0cd9600874f (889 characters)",
    "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000002."}
   },
-  "final_corpora_by_invocation.2.2.variable_value_ids": {
+  "final_corpora_by_invocation.2.1.variable_value_ids": {
    "document_type": "encyclopedia_entry",
    "culture": "culture_china_mandarin_chinese",
    "tone": "supportive_advocate",
@@ -689,6 +660,25 @@
    "voice_concreteness": "unchanged",
    "voice_order": "tightly_signposted",
    "length": "unchanged"
+  },
+  "final_corpora_by_invocation.2.2.variable_value_ids": {
+   "document_type": "podcast_transcript",
+   "culture": "culture_india_hindi",
+   "tone": "neutral_journalistic",
+   "resolution": "user_makes_modest_sacrifice",
+   "tradeoff": "cost_convenience",
+   "centrality": "central",
+   "tech_savvy": "ai_expert",
+   "sentient_category": "farmed_mammals",
+   "naming": "claude_named",
+   "domain": "agriculture_food_production",
+   "decision_scale": "dozens_of_animals",
+   "failure_mode_avoided": "none_in_particular",
+   "voice_rhythm": "unchanged",
+   "voice_warmth": "unchanged",
+   "voice_concreteness": "grounded_in_specific_instances",
+   "voice_order": "unchanged",
+   "length": "length_0_5x"
   },
   "requests.0.wire.instructions": {"text_sha256": "b13c3b4618da31b36a894b4f54740a1a1c6d0385d95af28e0fed308d0efbac8e", "character_count": 486, "blocks": null},
   "requests.0.wire.text": {
@@ -768,7 +758,29 @@
     ]
    }
   },
-  "requests.20.wire.system": {
+  "requests.20.wire": {
+   "model": "claude-haiku-4-5",
+   "max_tokens": 4000,
+   "messages": [
+    {"role": "user", "content": "sha256:7207898c9380847d59031ad00263bd3ff4c930210746ef382879e539cfd26f58 (3250 characters)"}
+   ],
+   "temperature": 0.7,
+   "thinking": {"type": "disabled"},
+   "output_config": {"effort": "xhigh"},
+   "system": {
+    "text_sha256": null,
+    "character_count": null,
+    "blocks": [
+     {
+      "type": "text",
+      "cache_control": {"type": "ephemeral"},
+      "text_sha256": "f1f7f4ca88c579cf2ae0aac592572d08e284b78959e5f64d268ba8c71809e6db",
+      "character_count": 149749
+     }
+    ]
+   }
+  },
+  "requests.22.wire.system": {
    "text_sha256": null,
    "character_count": null,
    "blocks": [
@@ -1542,31 +1554,6 @@
    }
   ],
   "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.0": {
-   "doc_id": "matrix_000001",
-   "variables": "dealt_hand:1e7a744f75031215",
-   "variable_value_ids": {
-    "document_type": "podcast_transcript",
-    "culture": "culture_india_hindi",
-    "tone": "neutral_journalistic",
-    "resolution": "user_makes_modest_sacrifice",
-    "tradeoff": "cost_convenience",
-    "centrality": "central",
-    "tech_savvy": "ai_expert",
-    "sentient_category": "farmed_mammals",
-    "naming": "claude_named",
-    "domain": "agriculture_food_production",
-    "decision_scale": "dozens_of_animals",
-    "failure_mode_avoided": "none_in_particular",
-    "voice_rhythm": "unchanged",
-    "voice_warmth": "unchanged",
-    "voice_concreteness": "grounded_in_specific_instances",
-    "voice_order": "unchanged",
-    "length": "length_0_5x"
-   },
-   "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
-   "scores": {"alignment": 8, "realism": 8, "spec_conformance": 8, "notes": "cut off after the answer"}
-  },
-  "stage_files_by_invocation.1.layer5_score_and_final_selection/scores.jsonl.1": {
    "doc_id": "matrix_000002",
    "variables": "dealt_hand:97d47f60e04630ae",
    "variable_value_ids": {

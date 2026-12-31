@@ -13,7 +13,7 @@ from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import run_recor
 from sdf_pipeline.shared_step_machinery.step_record import Run
 from sdf_pipeline.layer1_deal_variables_and_screen.shared_by_this_layers_steps import *  # noqa: F401,F403  (the file names, readers and row builders)
 from sdf_pipeline.layer1_deal_variables_and_screen.shared_by_this_layers_steps import (
-    DEFAULT_BATCH_SIZE, DEFAULT_REDEAL_ROUNDS, HANDS_FILENAME, ROUNDS_FILENAME, SCREENED_HANDS_FILENAME,
+    DEFAULT_BATCH_SIZE, DEFAULT_REDEAL_ROUNDS, DROP_REASONING_SETTING, HANDS_FILENAME, ROUNDS_FILENAME, SCREENED_HANDS_FILENAME,
     SUMMARY_FILENAME, load_rejections)
 from sdf_pipeline.layer1_deal_variables_and_screen.deal_variables import deal_original_hands
 from sdf_pipeline.layer1_deal_variables_and_screen.redeal import redeal_screened_out_hands
@@ -71,6 +71,11 @@ def run(config: dict, prompts_dir: Path, output_dir: Path) -> list[dict] | None:
         batches, pending_batches = find_pending(screen.STEP, run_of_screen, round_hands)   # saves the round's batches
         print(f"  Screen round {round_number}: {len(round_ids)} hands in {len(batches)} batches of up to "
               f"{batch_size} ({len(batches) - len(pending_batches)} already done)")
+
+        if sdf.get(DROP_REASONING_SETTING):
+            without_reasoning = screen.batch_ids_to_send_without_reasoning(run_of_screen).intersection(pending_batches)
+            print(f"  {len(without_reasoning)} batch(es) of round {round_number} sent without reasoning "
+                  "after a reasoning_extraction refusal")
 
         round_started = time.monotonic()
         run_step(screen.STEP, run_of_screen, round_hands)

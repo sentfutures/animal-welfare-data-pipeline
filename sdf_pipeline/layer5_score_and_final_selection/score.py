@@ -1,5 +1,6 @@
-"""Layer 5 step: the judge scores alignment, realism and spec_conformance (1-10 each). A response that fails to parse is recorded as 5/5/5 "Parse error." and kept
-(a re-run would re-bill without new information); the score report flags these for review."""
+"""Layer 5 step: the judge scores alignment, realism and spec_conformance (1-10 each). A complete reply (stop reason ``end_turn``) that fails to parse is
+recorded as 5/5/5 "Parse error." and kept (a re-run would re-bill without new information); the score report flags these for review. A reply that
+stopped for any other reason (a refusal, the token limit) is cut off, so it writes no score record and is retried on ``--resume``."""
 
 import json
 import sys
@@ -17,7 +18,7 @@ from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import value_ids
 from sdf_pipeline.shared_step_machinery.step_record import (
     Run, StageFile, Step, loaded_once_per_run, one_record_per_accepted_document)
 from sdf_pipeline.shared_step_machinery.update_steps import (
-    Accepted, Failed, ModelReply, ModelRequest, StepProgress, line_for_document_left_to_retry,
+    Accepted, Failed, FailureKind, ModelReply, ModelRequest, StepProgress, line_for_document_left_to_retry,
     reason_without_error_prefix)
 
 PARSE_ERROR_SCORES = {"alignment": 5, "realism": 5, "spec_conformance": 5, "notes": "Parse error."}
@@ -63,9 +64,11 @@ def build_request(documents: list, run: Run) -> ModelRequest:
 
 
 def read_reply(documents: list, reply: ModelReply, run: Run) -> dict:
-    """An unparseable answer is accepted as 5/5/5 "Parse error."; only a thrown call is left behind (and counts
-    towards the systemic stop)."""
+    """A reply whose stop reason is not ``end_turn`` is ``Failed`` (no record, retried on resume). A complete but unparseable
+    answer is accepted as 5/5/5 "Parse error."."""
     (rewrite,) = documents
+    if reply.stop_reason != "end_turn":
+        return {rewrite["doc_id"]: Failed(FailureKind.UNUSABLE_ANSWER, f"incomplete scoring reply (stop_reason={reply.stop_reason})")}
     try:
         scores = utils.extract_json_object(reply.text)
     except json.JSONDecodeError:
@@ -86,6 +89,8 @@ def record_of(rewrite: dict, update: dict, run: Run) -> dict:
 def progress_line(documents: list, outcomes: dict, progress: StepProgress, run: Run) -> str | None:
     (rewrite,), (outcome,) = documents, outcomes.values()
     doc_id = rewrite["doc_id"]
+    if isinstance(outcome, Failed) and outcome.kind is FailureKind.UNUSABLE_ANSWER:
+        return line_for_document_left_to_retry(doc_id, outcome.reason)
     if isinstance(outcome, Failed):
         return line_for_document_left_to_retry(
             doc_id, f"API call failed ({reason_without_error_prefix(outcome.reason)})")

@@ -30,6 +30,8 @@ sdf:
   screen_enabled: true
   screen_batch_size: 10
   screen_redeal_rounds: 3
+  # description_write_drop_planning_notes_after_reasoning_extraction_refusal: false  # true = a description write refused with reasoning_extraction is retried on --resume without planning notes
+  # screen_drop_reasoning_after_reasoning_extraction_refusal: false  # true = a screen batch refused with reasoning_extraction is retried on --resume without written reasoning
   description_rewrite_enabled: true
   description_rewrite_model: gpt-6.1-sol  # keep on a GPT model unless re-validated; needs OPENAI_API_KEY
   description_rewrite_reasoning_effort: medium  # OpenAI models only

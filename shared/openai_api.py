@@ -65,6 +65,7 @@ def _get_client() -> openai.OpenAI:
         (openai.RateLimitError, openai.APIConnectionError, openai.InternalServerError)),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
     before=api._note_attempt,
 )
 def _create_response(client: openai.OpenAI, **request_arguments):

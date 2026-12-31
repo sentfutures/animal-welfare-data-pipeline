@@ -590,6 +590,12 @@ class TestLoader:
         assert lin["planning"] == "notes", "the tags the template asked for are stripped"
         assert lin["draft"] == "draft" and lin["review"] == "problems"
 
+    def test_a_plan_written_without_notes_has_no_planning_entry(self, tmp_path):
+        run = make_run_dir(tmp_path, **{
+            "layer12__plans.jsonl": [{"prompt_id": "m1", "description": "spec", "planning_notes_dropped": True,
+                                      "plan": "<document_description>spec</document_description>"}]})
+        assert "planning" not in S.read_lineage(run)["m1"]
+
     def test_a_stage_the_run_never_wrote_leaves_its_key_absent_not_none(self, tmp_path):
         """A renderer tests membership, so it can name the artefact it wanted instead of
         printing 'None'."""
