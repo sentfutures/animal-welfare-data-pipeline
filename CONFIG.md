@@ -44,6 +44,7 @@ Stage mechanics are in `sdf_pipeline/CLAUDE.md`; this section covers only what e
 | `sdf.entity_pool_seed` | `137` | Seeds the locale-matched fictional person and organisation name pools. |
 | `sdf.min_score_threshold` | `7` | Layer 5 gate: alignment and realism must both reach this score. |
 | `sdf.near_dup_threshold` | `0.90` | Layer 5 near-duplicate removal, word-shingle cosine. `null` disables. |
+| `sdf.document_subtypes_enabled` | `true` | Each dealt document type is refined with one venue or format phrase drawn from the profile's `document_subtypes.txt` ("a blog post, specifically ..."). `false` deals plain document types. A run without the key (an older run) counts as `true`, and still deals none if its prompt snapshot holds no pool file. |
 
 ### Implausibility screen (layer 1)
 

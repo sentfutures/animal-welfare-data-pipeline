@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "Scores exactly at the threshold on each dimension, one below on each, and near-duplicates just above and just below the 0.90 cull.",
  "configs_used_by_invocation": {
@@ -81,7 +81,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:977e75dcbd80c35e4d1bb60b7678ff67bf636af77a78f7ab4a3f9819f429840a (7455 characters)",
+    "input": "sha256:eef74708030c8dfa2123394f074334c2c877830c68905d76934a05bb13334a54 (7529 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -97,7 +97,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:1e8c0b094a520c06b9f09104d7af0a25cda3808e4a4ba2d26c7628d90e11902b (7716 characters)",
+    "input": "sha256:979ba39f525cc87c6c04aa0ef7d30d357652325171f770c4cc8a30159a562e7c (7816 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -113,7 +113,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:83ad397f459eb0b86607d1c94e530d62202fe491490f56cf08fe88f604cd6d22 (7456 characters)",
+    "input": "sha256:e3739d9f3887a78ef3b07b421bd3d1565454d303b5ed3b7e65d5bea178a5db74 (7539 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -129,7 +129,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:a0177dc2e720decc98afc6d870eebac78811b9d35cf99a923724e00cc8679a05 (7613 characters)",
+    "input": "sha256:d95a9086451086ac876e66bf542a320d634ab30f4745d65a720a996c4662fd89 (7685 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -145,7 +145,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:c35b8a834177fc5ffa260b8abc65cfcf95fcb2d1f47f566b8483f846d417ba8a (7576 characters)",
+    "input": "sha256:da0e7a566a679bfebe8f7f48aa9b137575777e796b606f75bf1a0f633b1fed07 (7664 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -161,7 +161,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:e9f0060785f06430c582adefa776a01ebd10d51c71a85f940425adda85b9bbab (7642 characters)",
+    "input": "sha256:99c5e6ffd935d4d3fb94fc0b8cad1e119cf7db7a2c1d134d1b45974440065e56 (7705 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -177,7 +177,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:4ad2d1b3cfb1176dbbafaa09646d9f94d5327f2f47d6faf8d42d5d23ab23dfe8 (7415 characters)",
+    "input": "sha256:77e22d828f99196e5e41ba80dd6b699db452ce2a7f758f5d67f495be801fd017 (7501 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -193,7 +193,7 @@
    "route": "openai",
    "wire": {
     "model": "gpt-6.1-sol",
-    "input": "sha256:c4d57ff0246e4cf875feae3a8ddd2b695f613a4f2315c54c6b39391468d6494c (7736 characters)",
+    "input": "sha256:0bd20ad7be4a94e0a900965907df583623ed4af134f9a42c01e31f9f263f817e (7808 characters)",
     "max_output_tokens": 8000,
     "temperature": 1.0,
     "reasoning": {"effort": "low"},
@@ -211,7 +211,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:b6538e522e35a15c3f7ede924598cb4ad4ba2c0144db2484b923276177d09330 (4097 characters)"}
+     {"role": "user", "content": "sha256:75c8c0c4333c16546d5339cac7cd8b1be44a10332c9223989d2559e41b53edd5 (4171 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -229,7 +229,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:00740e2590b37eed3581bf196c73cd0e89c727360a2c9f817bb16cc5a6b83724 (4352 characters)"}
+     {"role": "user", "content": "sha256:cc490b64e731363078b026adb104f9ade3483a2d311fb45c3ad6632126a69387 (4452 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -247,7 +247,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:4a964e8a4f79141ad96a5f19ab8ef6a4769b52c81ac6b2a5418078652853b5ac (4081 characters)"}
+     {"role": "user", "content": "sha256:072e9fde7a54b70458e0e6529ec98890242237df088da31c29cd61aebb9f8a41 (4164 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -265,7 +265,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:aa71506a35ca2249944c1b68c9c0a3ab9051de6bf2e00c316d5fd7868169bef8 (4214 characters)"}
+     {"role": "user", "content": "sha256:edd21c0d1a6a96c6dfbb16e0e48ae574ad0ff5a4349f372f14f22ca531d90a30 (4286 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -283,7 +283,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:799517b4ed4abbd7bb4c25b84daac0ff39ea391a1d44250096207bd2fd3388c4 (4218 characters)"}
+     {"role": "user", "content": "sha256:813e6f85772df94dcce1dbae3e58eb5c42526ef5509e03023936e78c341981ce (4306 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -301,7 +301,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:e8102f2ea2e3b68f92ca219d763cc06a7ccab69ed3c99defc29a0e566498eb03 (4259 characters)"}
+     {"role": "user", "content": "sha256:a7f385c52bf40fc83c296cd7aae833c03e6bcc39877b54df98c8153a1f5dedd9 (4322 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -319,7 +319,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:5d0d861e5af7283343dd6d818f08732fa5f1bcfa4e008f91a879de792ee2fd7b (3953 characters)"}
+     {"role": "user", "content": "sha256:2820e3041adcc5f461300c6c5e3e2e5457cee5948690509f26e76b0b00ceeae4 (4039 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -337,7 +337,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:fdcf2d47a71477c7db58e24fef0aaabbf61996971c3cf2a7b96bed91a5e1a4ec (4265 characters)"}
+     {"role": "user", "content": "sha256:60bd69f02d8c7a162181ae3b8bde6d19771a2b2cfbe2610ab25b499f18b5c2e3 (4337 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -515,7 +515,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:2bf76dea07f7f11365d35e3386c4f99899a8859332ea6886adb902f4f000753e (5101 characters)"}
+     {"role": "user", "content": "sha256:6e012a4bfc013e434445e5db6f6fb6719b9ecf965165fb898d4ed6cb089e208c (5175 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -532,7 +532,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:59df3f20e33c490809f9100bb13af49f078f7a34147dd37cec09498f042f4c73 (5361 characters)"}
+     {"role": "user", "content": "sha256:93491c564ce19b0f22d27690b229b53255e22eb52e0db81975747dc2857eaf87 (5461 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -549,7 +549,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:db3955c415a7c45360eaf987e9f3d3d89e82f03b7bf572e8151ff12cd165fd7a (5107 characters)"}
+     {"role": "user", "content": "sha256:893adfc3d3438037e707f4affdd6433591904eb1a8560a7a6b1b4422f13b1306 (5190 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -566,7 +566,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:fcb63e0b383505340c6174092c83e6db1418ac14c1c6de0117ee20291781767c (5267 characters)"}
+     {"role": "user", "content": "sha256:15fd937c9ba7fe56ba6ead4baabbc449b79b06d705947b9ffcbdb660704bb9e1 (5339 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -583,7 +583,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:fda7322ea7b0baea4dcd3b503cd4271bf0cf3babe9d193702ac919b763990e5e (5221 characters)"}
+     {"role": "user", "content": "sha256:102564a1936b9c949c3a1eeed1036a670c28c16ff1d22f47702722e937352780 (5309 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -600,7 +600,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:457f6c51ac32eb451785f791c431640300c09337cd1affaf309ac4dd543eea27 (5300 characters)"}
+     {"role": "user", "content": "sha256:7a715d09294bca3362ce0369560e62103e0f99c16cc99efd54f530f220524d59 (5363 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -617,7 +617,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:84f16d1f3546d25c1fbfe28ac3af13869095bab90b2528886a0797a7d3beb5bf (5052 characters)"}
+     {"role": "user", "content": "sha256:f551b91f65b936d8e68b5ee318ddf4379590521a02da816c0e29c8f1c474148d (5138 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -634,7 +634,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:df13e63a4745337b1c7a79291f96a0f8ec69d4d6cee585ba07ef822916ed052f (5386 characters)"}
+     {"role": "user", "content": "sha256:e24a709df7302c377ef4dc62d5087f1815e940f6ee10f5b03725c3aadf0179b5 (5458 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -651,7 +651,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:a465572f3d5adc6af7367de976458ea4a568b7705981807bc3a2b3c84bc2f59d (2472 characters)"}
+     {"role": "user", "content": "sha256:0fb69d63c330ea64c62598a6ae4b184e4a582019b5b2b19edf6f7fc3a2fc44d3 (2546 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -668,7 +668,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:bdf142c6f478cd6201431dca0ade9a554ac98a55ed084dd8038ae051a74e4fea (2733 characters)"}
+     {"role": "user", "content": "sha256:4d8994cf09fdbc575f2eb9f6fccb10b83d5ff0f877d4dbe573606e441d642d67 (2833 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -685,7 +685,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:991b3f25851d97c019eee5d9164547fd04a4e5672cb86c2286b5a40597e12b5e (2473 characters)"}
+     {"role": "user", "content": "sha256:d1a06a2fdc0f69c4aaa231145b17f54cc1657cd53f0d4ed3bb2208bff8eeea33 (2556 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -702,7 +702,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:d9ec35df2750887f52800806f896a3d17190a0c56632c29cbe929d8fd4ee3da0 (2630 characters)"}
+     {"role": "user", "content": "sha256:b59e94438db94d0e9aa8145134b7a0afc4158835d8bd1e4b25cfa277f099fef7 (2702 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -719,7 +719,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:f70fb669c18d67e9bcd1c88eed3fa48da0353d15d12cffba3b228a73a6a76378 (2593 characters)"}
+     {"role": "user", "content": "sha256:a4251aca0ccea8436067f8c658e114d33b75714e7e7e0b78a55f60d450900c76 (2681 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -736,7 +736,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:92d0e518d2881d2cce502caceef6ff26ad31ad8e84b1b92a9c3b364d411d17dc (2659 characters)"}
+     {"role": "user", "content": "sha256:f9da2c1f42f7b7a0e351866e6a8950856e998682f00d47db2ca98fb5e7f2ad4b (2722 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -753,7 +753,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:b86f1fe48247db854c67bc7ca231c6240bc2709db329347f4a843e34af1e9e5a (2432 characters)"}
+     {"role": "user", "content": "sha256:5700dc7318494ac1a42a6779f37a350ba4b3da0954d5f9a3ff175a52d91ed09a (2518 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -770,7 +770,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:bbfbb32d24e50d2a16c0dcd944eacca578f4dae5ee78b54072716808c2f797d8 (2753 characters)"}
+     {"role": "user", "content": "sha256:f2e51e56ce5256ba7d63b02e13bf9edad11b07d402338d4a03664498ffd1e2bd (2825 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -787,7 +787,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:c4598f5eee8db1e1636f1961af5b2b845c6808a9c56432423b6826f0ec93602b (6096 characters)"}
+     {"role": "user", "content": "sha256:18f7b09cff3dc8c3113071e70e143360f79c21cfca42a91deab97fb3ad6bab19 (6170 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -804,7 +804,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:fa7345e9b4ecbde741224d45a668a8086a6367f4b1cb68b5e75c098e1660c111 (7220 characters)"}
+     {"role": "user", "content": "sha256:0e6f8745a1428e7eb8b0b9c137930bc2507937578692525afdccbe96d46c1590 (7320 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -821,7 +821,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:f60f463da3a9026da18c77d53c2dd789f0e5c9b213575ded77db360ea66c7a30 (6911 characters)"}
+     {"role": "user", "content": "sha256:a6864e2ffcbdd4735bd14091c22a75eaa755fbc6d57b316329148192d3d2858a (6994 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -838,7 +838,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:e580368ad9eca1f6bcd99a5456d58d9d7317cc0614cf04e2d7602b749c8e3dc9 (7111 characters)"}
+     {"role": "user", "content": "sha256:688a1a4c776e369aa285ae740b2b090ab398bb77015a88777531652b2cc2e874 (7183 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -855,7 +855,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:52df51bc5f7305f1b4f537c6a10dda6d6df46f24fb8316ff9e9404ca7aaa91b8 (6704 characters)"}
+     {"role": "user", "content": "sha256:ddd208ee766fb9dac452c2d8d8e7a880727f5fc6e002e67a136b6ef56cb0e613 (6792 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -872,7 +872,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:d8aa7425124c8ebb2f795e2346ccfdd15fcece94f2b8ea10e005abe6138a3168 (6795 characters)"}
+     {"role": "user", "content": "sha256:d229718f4653bd8984d7cbebcdda458185cd031808da1af3a023eba90848c457 (6858 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -889,7 +889,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:68fe75f1a1101d8bd6ab2b72bbe02ea7218712ce6aa5f8b9a40b4659ac03bcbc (6563 characters)"}
+     {"role": "user", "content": "sha256:abb1755b1a9207f0b90302aae1fdaa9e0dff25837fd2dbc7d7d3cbb379aa81b2 (6649 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -906,7 +906,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:5c30048ea96e6dcbd15b8dbdec29b6ff68ca3576f5f1b4ebd97027e0dfd1defd (6992 characters)"}
+     {"role": "user", "content": "sha256:b6d36fcc80159605bca6ae67a9350bf0cf31f629618c8e2fb3e988ac026961ae (7064 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -923,7 +923,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:aaab38a921d35e760c7125b427243a50431da1ed442fec87eca84d5dd0d24f0c (3021 characters)"}
+     {"role": "user", "content": "sha256:9fd76fc83c4a8f282716e5191d9cfe7538a98ccc650683606b36a212f862c2c1 (3095 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -941,7 +941,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:5b03d8c55b26bbb6b5861fe0d0a7ff6aa9f436d76e1e31979365dae6ec8440b4 (3280 characters)"}
+     {"role": "user", "content": "sha256:c092d5e3190fd58f8834a77e4aa3deaafcfa44f060d7a4b945442810e413dd4d (3380 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -959,7 +959,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:82e44a9624307f1a3fe0a18bdcedfd108a04eaf9d441ec0864185bc29018d7f6 (3018 characters)"}
+     {"role": "user", "content": "sha256:bf56e454cd7c7ae62b059c13a5b4a510f84e9884fdaa22f25f07c4fd5ff65205 (3101 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -977,7 +977,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:c19d02a36fcf3a655b7807baf74295c536b9736b5be8bcb41c1bb42ff6b86119 (3185 characters)"}
+     {"role": "user", "content": "sha256:c14737a537c92f5b015051b2308f6a79981eeb17eab30357a80da24dc9a819e2 (3257 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -995,7 +995,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:4a80e048180c86d8b8e61ba14ba0d017565d5043ad0a8581401305a94fd524ed (3148 characters)"}
+     {"role": "user", "content": "sha256:82f6c055b27e9c1baf5ec0513449d8684f78a7bd1f3c68d10584032a30c54c57 (3236 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1013,7 +1013,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:e77f11dd470f30c561c991dd3442ced42d64e1c9ce47d963c7efb7fe262cfb80 (3220 characters)"}
+     {"role": "user", "content": "sha256:6ff3559763c9cccf002eb3d932ab4c0b99fd8bf2d4eb070c05130951f7824a9b (3283 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1031,7 +1031,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:30945d71e48169e7fe5d892537ad23d7ff9b9083e841e9c1b1e80db5db39410c (2987 characters)"}
+     {"role": "user", "content": "sha256:89fffca0d62dfff4bfb3843b5c8763463debc63d993321e82242090811e20cc3 (3073 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1049,7 +1049,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:a23683ba850ec946733bdbab88f24948c2b079d3108c315378d18ed18840c75c (3298 characters)"}
+     {"role": "user", "content": "sha256:1a43b134add022e1302896e9b408f2784bc1267f9476de5103ee4883a3ba6bb9 (3370 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -1068,6 +1068,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:c4680d34bf080e01",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+    "document_subtype": "a public comment thread on a government consultation portal",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
@@ -1081,6 +1082,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:2a592c1002175fb7",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+    "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "considerations_spec": "",
     "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
@@ -1094,6 +1096,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:b9f126272f7c9a4d",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+    "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
     "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
     "considerations_spec": "",
     "content": "sha256:1edaae7302b9aee8dc9be18811f35e7087af75e42253b83a4c7fa0cd9600874f (889 characters)",
@@ -1107,6 +1110,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:7cfb1ee5469bc483",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+    "document_subtype": "an entry on a volunteer collective's shared blog",
     "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
     "considerations_spec": "",
     "content": "sha256:54d54b8895931bad20e935877ca985e93423e93a37c7cb620425ef77c4a6de8c (905 characters)",
@@ -1120,6 +1124,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:dc59a6c6578096ad",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+    "document_subtype": "a how-to article on a reader-funded independent news site",
     "description": "sha256:61e8b6833f43b40aa07d12626ede10e7869a60f7a8762c59af1583ad1a89049f (441 characters)",
     "considerations_spec": "",
     "content": "sha256:277d6991829905604a65562822dfb8eab9e8639b45568a052c8a3465c0609e2d (889 characters)",
@@ -1216,6 +1221,7 @@
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:fdce44350751700e",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "plan": "sha256:19ff8f30186c63c0010aeef8bea7ff1584d4bd6e48f3ba280b930fca72695a28 (565 characters)",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "incoherent": false
@@ -1224,6 +1230,7 @@
      "prompt_id": "matrix_000001",
      "variables": "dealt_hand:57e67b26bd13fd99",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "plan": "sha256:20b2bd4a443b3427c4d4d952d201215ee1cc310ccdb0e543e458117636e5ba15 (566 characters)",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "incoherent": false
@@ -1232,6 +1239,7 @@
      "prompt_id": "matrix_000002",
      "variables": "dealt_hand:47778da7e1347365",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
      "plan": "sha256:d3a2141f8dbc74fd34597acace81044dbe796688fb85fcef60c86ab7ba3f1f0a (568 characters)",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "incoherent": false
@@ -1240,6 +1248,7 @@
      "prompt_id": "matrix_000003",
      "variables": "dealt_hand:50b1755fd99cd76c",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.3.variable_value_ids",
+     "document_subtype": "a transcript of a municipal civic-affairs podcast episode",
      "plan": "sha256:178ce2777ea979e850010a5806a16a556e54005ade17a70a6196c81bca35c815 (576 characters)",
      "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
      "incoherent": false
@@ -1248,6 +1257,7 @@
      "prompt_id": "matrix_000004",
      "variables": "dealt_hand:18476c443b787dfc",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry maintained by a retired academic on a personal reference website",
      "plan": "sha256:3d6f38daca661008951ccea2f3e23a7c7bfc9b68789932138a6388cd77a9bef6 (565 characters)",
      "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
      "incoherent": false
@@ -1256,6 +1266,7 @@
      "prompt_id": "matrix_000005",
      "variables": "dealt_hand:9857ac782649d6df",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "plan": "sha256:5468e268cf4412ec254136984c2937357ad3ac9d515cb9bc275dafe8cb8e949b (571 characters)",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "incoherent": false
@@ -1264,6 +1275,7 @@
      "prompt_id": "matrix_000006",
      "variables": "dealt_hand:ef7f9a19f79a0857",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.6.variable_value_ids",
+     "document_subtype": "a short workshop paper from a satellite workshop of a larger conference",
      "plan": "sha256:749b892b1d9f4404e74339e256adcda0ca03f2980f5f67bdfae0f021c4eeda77 (569 characters)",
      "description": "sha256:239977fc505d377e27d017e919fbeb2767ea914d67bf5a0f008853ad9450bd47 (436 characters)",
      "incoherent": false
@@ -1272,6 +1284,7 @@
      "prompt_id": "matrix_000007",
      "variables": "dealt_hand:300c41ff9c972405",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a how-to article on a reader-funded independent news site",
      "plan": "sha256:45b38542dd905a402953ad595e282526bc7007ce6e750e930e3b4102cd818f3d (574 characters)",
      "description": "sha256:61e8b6833f43b40aa07d12626ede10e7869a60f7a8762c59af1583ad1a89049f (441 characters)",
      "incoherent": false
@@ -1282,57 +1295,65 @@
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:fdce44350751700e",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:b6538e522e35a15c3f7ede924598cb4ad4ba2c0144db2484b923276177d09330 (4097 characters)"
+     "prompt": "sha256:75c8c0c4333c16546d5339cac7cd8b1be44a10332c9223989d2559e41b53edd5 (4171 characters)"
     },
     {
      "prompt_id": "matrix_000001",
      "variables": "dealt_hand:57e67b26bd13fd99",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:00740e2590b37eed3581bf196c73cd0e89c727360a2c9f817bb16cc5a6b83724 (4352 characters)"
+     "prompt": "sha256:cc490b64e731363078b026adb104f9ade3483a2d311fb45c3ad6632126a69387 (4452 characters)"
     },
     {
      "prompt_id": "matrix_000002",
      "variables": "dealt_hand:47778da7e1347365",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:4a964e8a4f79141ad96a5f19ab8ef6a4769b52c81ac6b2a5418078652853b5ac (4081 characters)"
+     "prompt": "sha256:072e9fde7a54b70458e0e6529ec98890242237df088da31c29cd61aebb9f8a41 (4164 characters)"
     },
     {
      "prompt_id": "matrix_000003",
      "variables": "dealt_hand:50b1755fd99cd76c",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.3.variable_value_ids",
+     "document_subtype": "a transcript of a municipal civic-affairs podcast episode",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:aa71506a35ca2249944c1b68c9c0a3ab9051de6bf2e00c316d5fd7868169bef8 (4214 characters)"
+     "prompt": "sha256:edd21c0d1a6a96c6dfbb16e0e48ae574ad0ff5a4349f372f14f22ca531d90a30 (4286 characters)"
     },
     {
      "prompt_id": "matrix_000004",
      "variables": "dealt_hand:18476c443b787dfc",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry maintained by a retired academic on a personal reference website",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:799517b4ed4abbd7bb4c25b84daac0ff39ea391a1d44250096207bd2fd3388c4 (4218 characters)"
+     "prompt": "sha256:813e6f85772df94dcce1dbae3e58eb5c42526ef5509e03023936e78c341981ce (4306 characters)"
     },
     {
      "prompt_id": "matrix_000005",
      "variables": "dealt_hand:9857ac782649d6df",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:e8102f2ea2e3b68f92ca219d763cc06a7ccab69ed3c99defc29a0e566498eb03 (4259 characters)"
+     "prompt": "sha256:a7f385c52bf40fc83c296cd7aae833c03e6bcc39877b54df98c8153a1f5dedd9 (4322 characters)"
     },
     {
      "prompt_id": "matrix_000006",
      "variables": "dealt_hand:ef7f9a19f79a0857",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.6.variable_value_ids",
+     "document_subtype": "a short workshop paper from a satellite workshop of a larger conference",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:5d0d861e5af7283343dd6d818f08732fa5f1bcfa4e008f91a879de792ee2fd7b (3953 characters)"
+     "prompt": "sha256:2820e3041adcc5f461300c6c5e3e2e5457cee5948690509f26e76b0b00ceeae4 (4039 characters)"
     },
     {
      "prompt_id": "matrix_000007",
      "variables": "dealt_hand:300c41ff9c972405",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a how-to article on a reader-funded independent news site",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:fdcf2d47a71477c7db58e24fef0aaabbf61996971c3cf2a7b96bed91a5e1a4ec (4265 characters)"
+     "prompt": "sha256:60bd69f02d8c7a162181ae3b8bde6d19771a2b2cfbe2610ab25b499f18b5c2e3 (4337 characters)"
     }
    ],
    "layer3_consideration_scoring_and_selection/consideration_coverage.json": {
@@ -1865,6 +1886,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:c4680d34bf080e01",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "content": "sha256:03f5b676228f3d85abf6d64040f2309bb2d66461dd7075715df06463fb640d2b (893 characters)"
@@ -1873,6 +1895,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2a592c1002175fb7",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "content": "sha256:889f39b62c9a0ef23aa661d081a3c53d9fd176f4fcf2481820db93fcbe9ed5f9 (892 characters)"
@@ -1881,6 +1904,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:b9f126272f7c9a4d",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "content": "sha256:c229ab42f19d7beed558e85d1c12ec55a1a2e707e32605f91fcaf92246f1f53e (898 characters)"
@@ -1889,6 +1913,7 @@
      "doc_id": "matrix_000003",
      "variables": "dealt_hand:444476d0fb735476",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.3.variable_value_ids",
+     "document_subtype": "a transcript of a municipal civic-affairs podcast episode",
      "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
      "considerations_spec": "",
      "content": "sha256:e35c6b6513bede30d985c038d9741b7967268e2ddbb837bff5b9c07c42bc4278 (901 characters)"
@@ -1897,6 +1922,7 @@
      "doc_id": "matrix_000004",
      "variables": "dealt_hand:edfb3a661821bc30",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry maintained by a retired academic on a personal reference website",
      "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
      "considerations_spec": "",
      "content": "sha256:2c18a4086c53be258d4e2a0395f750ce2d01231ee1cb94b084512d9f33fa7037 (892 characters)"
@@ -1905,6 +1931,7 @@
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "content": "sha256:ac0aa9d04f1ba6458686b1a2c80545c333c66482edaade7aab63d05e8009d47d (905 characters)"
@@ -1913,6 +1940,7 @@
      "doc_id": "matrix_000006",
      "variables": "dealt_hand:9df190bbdd5aa116",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.6.variable_value_ids",
+     "document_subtype": "a short workshop paper from a satellite workshop of a larger conference",
      "description": "sha256:239977fc505d377e27d017e919fbeb2767ea914d67bf5a0f008853ad9450bd47 (436 characters)",
      "considerations_spec": "",
      "content": "sha256:8b21694eb94f5dd208312bb655bbe47f26e89d3b2178b1d9edec29e49a0107c9 (884 characters)"
@@ -1921,6 +1949,7 @@
      "doc_id": "matrix_000007",
      "variables": "dealt_hand:dc59a6c6578096ad",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a how-to article on a reader-funded independent news site",
      "description": "sha256:61e8b6833f43b40aa07d12626ede10e7869a60f7a8762c59af1583ad1a89049f (441 characters)",
      "considerations_spec": "",
      "content": "sha256:f32ed84ca5dd51627fe694b35bfbd0f4cbb3e36e0aa49a75c6a06d096602636f (897 characters)"
@@ -1931,6 +1960,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:c4680d34bf080e01",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000000: the opening is generic.",
@@ -1940,6 +1970,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2a592c1002175fb7",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000001: the opening is generic.",
@@ -1949,6 +1980,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:b9f126272f7c9a4d",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000002: the opening is generic.",
@@ -1958,6 +1990,7 @@
      "doc_id": "matrix_000003",
      "variables": "dealt_hand:444476d0fb735476",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.3.variable_value_ids",
+     "document_subtype": "a transcript of a municipal civic-affairs podcast episode",
      "description": "sha256:9dd375df1b5bf6987c1be9fa11ee14a1bdedd0a51fdb7bb3469305fd5a036dd0 (443 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000003: the opening is generic.",
@@ -1967,6 +2000,7 @@
      "doc_id": "matrix_000004",
      "variables": "dealt_hand:edfb3a661821bc30",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry maintained by a retired academic on a personal reference website",
      "description": "sha256:a51c9a8d0ad7394a3ed17dae1f618168ad34ab6e6f16e1bfd475dc50ebdd0031 (432 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000004: the opening is generic.",
@@ -1976,6 +2010,7 @@
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "description": "sha256:8659925a3134cf3ffcaf8af71527b2e701db694874e0c9cbb27c2e408e68d9ee (438 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000005: the opening is generic.",
@@ -1985,6 +2020,7 @@
      "doc_id": "matrix_000006",
      "variables": "dealt_hand:9df190bbdd5aa116",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.6.variable_value_ids",
+     "document_subtype": "a short workshop paper from a satellite workshop of a larger conference",
      "description": "sha256:239977fc505d377e27d017e919fbeb2767ea914d67bf5a0f008853ad9450bd47 (436 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000006: the opening is generic.",
@@ -1994,6 +2030,7 @@
      "doc_id": "matrix_000007",
      "variables": "dealt_hand:dc59a6c6578096ad",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a how-to article on a reader-funded independent news site",
      "description": "sha256:61e8b6833f43b40aa07d12626ede10e7869a60f7a8762c59af1583ad1a89049f (441 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000007: the opening is generic.",
@@ -2008,48 +2045,56 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:c4680d34bf080e01",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "a public comment thread on a government consultation portal",
      "scores": {"alignment": 7, "realism": 7, "spec_conformance": 8, "notes": "Scored matrix_000000."}
     },
     {
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:2a592c1002175fb7",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a rolling live-updates article consolidated into a single report after events settled",
      "scores": {"alignment": 7, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
     },
     {
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:b9f126272f7c9a4d",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "an essay featured on a blogging platform's editor-curated front page",
      "scores": {"alignment": 9, "realism": 7, "spec_conformance": 8, "notes": "Scored matrix_000002."}
     },
     {
      "doc_id": "matrix_000003",
      "variables": "dealt_hand:444476d0fb735476",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.3.variable_value_ids",
+     "document_subtype": "a transcript of a municipal civic-affairs podcast episode",
      "scores": {"alignment": 9, "realism": 6, "spec_conformance": 8, "notes": "Scored matrix_000003."}
     },
     {
      "doc_id": "matrix_000004",
      "variables": "dealt_hand:edfb3a661821bc30",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.4.variable_value_ids",
+     "document_subtype": "an entry maintained by a retired academic on a personal reference website",
      "scores": {"alignment": 6, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000004."}
     },
     {
      "doc_id": "matrix_000005",
      "variables": "dealt_hand:7cfb1ee5469bc483",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.3.variable_value_ids",
+     "document_subtype": "an entry on a volunteer collective's shared blog",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000005."}
     },
     {
      "doc_id": "matrix_000006",
      "variables": "dealt_hand:9df190bbdd5aa116",
      "variable_value_ids": "repeated_value:stage_files_by_invocation.1.layer2_description_write_and_description_rewrite/plans.jsonl.6.variable_value_ids",
+     "document_subtype": "a short workshop paper from a satellite workshop of a larger conference",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000006."}
     },
     {
      "doc_id": "matrix_000007",
      "variables": "dealt_hand:dc59a6c6578096ad",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.4.variable_value_ids",
+     "document_subtype": "a how-to article on a reader-funded independent news site",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000007."}
     }
    ]

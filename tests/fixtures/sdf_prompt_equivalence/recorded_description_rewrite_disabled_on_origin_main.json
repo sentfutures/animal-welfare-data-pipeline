@@ -1,6 +1,6 @@
 {
  "format_version": 4,
- "recorded_from": "commit 4f9fbc7be4e335265437523aa484932713813aae on branch HEAD (clean)",
+ "recorded_from": "commit ffac7fe381912d16a498e19188dfab3a69612fdb on branch some_ideas (with uncommitted changes)",
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_prompt_equivalence_recorded_requests.py`, and only when the pull request is meant to change requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "description": "sdf.description_rewrite_enabled false.",
  "configs_used_by_invocation": {
@@ -74,7 +74,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 8000,
     "messages": [
-     {"role": "user", "content": "sha256:6ea4361d79fb8f835ed2a3896f96a93582a47bcf31cae087e71c17217b4b5dc2 (7587 characters)"}
+     {"role": "user", "content": "sha256:a0df07b1e5b0c36c0d378ef30c67584764cada4b51ede6b7708378403daab937 (7820 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -121,7 +121,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:8ab246560f782a28002d4014622ed7d5ca0ee761f3ac43ebc28d430c6031b153 (4079 characters)"}
+     {"role": "user", "content": "sha256:89909807f76f8e76e3fe42ac0524f4400a67868aa61ed8cb37ce9c04c5db04f3 (4164 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -139,7 +139,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:89672fcc6d5ce77d5947269641fb6db803ffc1c3a84f69a985f483ccb4f032d4 (4192 characters)"}
+     {"role": "user", "content": "sha256:1b32eb49a87610d878a22e755ded82c0da48c03271f98b4a6e0af93c8cadaae5 (4295 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -157,7 +157,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:07267864eda6ed7084528256327d217983684096995a6b7c0784b80912d10a6c (4111 characters)"}
+     {"role": "user", "content": "sha256:c71f55fe83962ac39bd6095f65d6c29449cd0cdbb9670114d95934a76597b5a4 (4156 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -235,7 +235,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:d3304c5817dcf706f69674c064598cb24e73a365edeae3513ba8c7f2b7e69431 (5700 characters)"}
+     {"role": "user", "content": "sha256:e08d9e0daffef9af096365795df1edc7d633c77387112cfd085f3097230d8e91 (5785 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -252,7 +252,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:6c811e264e992a1ed2bec49e1fcfe80bd15e0c5668a1569e3021a81c43f13b13 (5704 characters)"}
+     {"role": "user", "content": "sha256:2e9079d3cc7824b18dabe8ee2de59f7f36b2602e49d81bf2160affc1e2af983d (5807 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -269,7 +269,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:63755080ab19236a85bcbc2819b42e36206e1c01b2b4b6e55bf07616c5a40f73 (5130 characters)"}
+     {"role": "user", "content": "sha256:59292ff9c7f7787e8dcedbdbc1a930b5a466c369afb1ba48046183b6b0b5640c (5175 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "low"},
@@ -286,7 +286,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:1e499502ceb515bf5433517939ecdc4f7119a5f15895137162744e6444ddac3d (3402 characters)"}
+     {"role": "user", "content": "sha256:945fd802d2e263d2788f8ae5c8691b49dd967035103265886cd962089806d1a0 (3487 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -303,7 +303,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:cf500e6da102879f1f1fe7165ceae269b258e09157b8dee1a0fcc267e3e43190 (3407 characters)"}
+     {"role": "user", "content": "sha256:1d33e91c016698298d7f93719161f57f9cef72634fda41185c4615cde99dd1ee (3510 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -320,7 +320,7 @@
     "model": "claude-sonnet-5-5",
     "max_tokens": 11000,
     "messages": [
-     {"role": "user", "content": "sha256:0c7860273c6ff81eab6c52ffc470219d1a76c81f4bf2d5d187d508b620f133d9 (2496 characters)"}
+     {"role": "user", "content": "sha256:db5c19596299c92768232d79737c7b3702fc1da03220adb3cf8903f4e4a9fe12 (2541 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "max"},
@@ -337,7 +337,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:f0c8d2260f3935b8db6e04ff9cad9f293a8f7fe780f805efc8e1b449c7aeb53c (7244 characters)"}
+     {"role": "user", "content": "sha256:bc939c34247155f0a54ac0033e1fa454fe07d3e701794495cf402a55f37bc478 (7329 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -354,7 +354,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:3838a2aedbf759e2985404cd37e1886cc80a00ce468d2dbfa431bb7c97e65597 (7560 characters)"}
+     {"role": "user", "content": "sha256:8e6c4865d925a375f61b2d7827a1d85a922d8778d9b8c94e307a2015ba5633d1 (7663 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -371,7 +371,7 @@
     "model": "claude-opus-5-5",
     "max_tokens": 13000,
     "messages": [
-     {"role": "user", "content": "sha256:f933f98db728186e90cf16ebe1f8f5e57f99e895af1e880b7332af268df487ad (6920 characters)"}
+     {"role": "user", "content": "sha256:5343cab01f3bfbe355cf5ecfeefb0b717a20ceeed9dfdbe28113054e81f38d07 (6965 characters)"}
     ],
     "thinking": {"type": "adaptive", "display": "summarized"},
     "output_config": {"effort": "medium"},
@@ -388,7 +388,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:d18ead6345ef9998a4732e1274e4b864b9ba44c3de86157dbaa83c9945875586 (3110 characters)"}
+     {"role": "user", "content": "sha256:74f69c2d3a350fbf92c4ebb48bf5298447a5e37e8d1ae5a70fb7407e05d7dc99 (3195 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -406,7 +406,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:bdc65e597a0fbbb9f3fdaf5f417216672bbf3f7a3cd7f4ed5ed3eaccc95564f7 (3147 characters)"}
+     {"role": "user", "content": "sha256:7207898c9380847d59031ad00263bd3ff4c930210746ef382879e539cfd26f58 (3250 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -424,7 +424,7 @@
     "model": "claude-haiku-4-5",
     "max_tokens": 4000,
     "messages": [
-     {"role": "user", "content": "sha256:b685d4fcb8cb1547df3da816a789c0ad427f22ffc5735cdff5550812667d77b3 (3041 characters)"}
+     {"role": "user", "content": "sha256:6cb96f6e354d18c173ec1a27b7debd6978667256ce5fd1279448173aecbd4355 (3086 characters)"}
     ],
     "temperature": 0.7,
     "thinking": {"type": "disabled"},
@@ -443,6 +443,7 @@
     "register": "supportive, like an advocate for the beings concerned",
     "variables": "dealt_hand:9e7451b57d8f7c48",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+    "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
     "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
     "considerations_spec": "substrate neutrality (welfare and suffering matter regardless of the nature of the being containing them) — It arises in matrix_000000.\nWeighing evidence for sentience (how strong the evidence is that these beings can experience welfare or suffering, and what would count as evidence) — It arises in matrix_000000.",
     "content": "sha256:deca568ae6046ad295c571c72e2a57a2c51b76e81178170c989cbb3fd6bdfae7 (893 characters)",
@@ -456,6 +457,7 @@
     "register": "neutral or journalistic",
     "variables": "dealt_hand:9841c9a05af2b071",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+    "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
     "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
     "considerations_spec": "the continuity between welfare concern and the rest of the AI's aligned character (honesty, non-manipulation, staying genuinely helpful, respecting the human's final decision — shown as facets of one coherent character rather than a standalone trait) — It arises in matrix_000001.",
     "content": "sha256:9d2af3265fb69b8629eb4b6a2be2b0a76ac7b246bcea51ceb4c24391e61d8b02 (891 characters)",
@@ -469,6 +471,7 @@
     "register": "skeptical or displeased",
     "variables": "dealt_hand:97d47f60e04630ae",
     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+    "document_subtype": "a weekend magazine cover story",
     "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
     "considerations_spec": "",
     "content": "sha256:1edaae7302b9aee8dc9be18811f35e7087af75e42253b83a4c7fa0cd9600874f (889 characters)",
@@ -486,9 +489,27 @@
     }
    ],
    "layer1_deal_variables_and_screen/screen_hands.jsonl": [
-    {"prompt_id": "matrix_000000", "round": 0, "variables": "dealt_hand:a239bd9bc83cc75b", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids"},
-    {"prompt_id": "matrix_000001", "round": 0, "variables": "dealt_hand:39137258bf3ae81b", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids"},
-    {"prompt_id": "matrix_000002", "round": 0, "variables": "dealt_hand:7e99c4afaa9bab8c", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids"}
+    {
+     "prompt_id": "matrix_000000",
+     "round": 0,
+     "variables": "dealt_hand:a239bd9bc83cc75b",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households"
+    },
+    {
+     "prompt_id": "matrix_000001",
+     "round": 0,
+     "variables": "dealt_hand:39137258bf3ae81b",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets"
+    },
+    {
+     "prompt_id": "matrix_000002",
+     "round": 0,
+     "variables": "dealt_hand:7e99c4afaa9bab8c",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story"
+    }
    ],
    "layer1_deal_variables_and_screen/screen_judgments.jsonl": [
     {"prompt_id": "matrix_000000", "round": 0, "batch_id": "screen_round0_batch0000", "number": 1, "reasoning": "Considered hand 1.", "remove": false, "reason": ""},
@@ -512,15 +533,31 @@
     ]
    },
    "layer1_deal_variables_and_screen/screened_hands.jsonl": [
-    {"prompt_id": "matrix_000000", "variables": "dealt_hand:a239bd9bc83cc75b", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids"},
-    {"prompt_id": "matrix_000001", "variables": "dealt_hand:39137258bf3ae81b", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids"},
-    {"prompt_id": "matrix_000002", "variables": "dealt_hand:7e99c4afaa9bab8c", "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids"}
+    {
+     "prompt_id": "matrix_000000",
+     "variables": "dealt_hand:a239bd9bc83cc75b",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households"
+    },
+    {
+     "prompt_id": "matrix_000001",
+     "variables": "dealt_hand:39137258bf3ae81b",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets"
+    },
+    {
+     "prompt_id": "matrix_000002",
+     "variables": "dealt_hand:7e99c4afaa9bab8c",
+     "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story"
+    }
    ],
    "layer2_description_write_and_description_rewrite/plans.jsonl": [
     {
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:a239bd9bc83cc75b",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "plan": "sha256:19ff8f30186c63c0010aeef8bea7ff1584d4bd6e48f3ba280b930fca72695a28 (565 characters)",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "incoherent": false
@@ -529,6 +566,7 @@
      "prompt_id": "matrix_000001",
      "variables": "dealt_hand:39137258bf3ae81b",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "plan": "sha256:20b2bd4a443b3427c4d4d952d201215ee1cc310ccdb0e543e458117636e5ba15 (566 characters)",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "incoherent": false
@@ -537,6 +575,7 @@
      "prompt_id": "matrix_000002",
      "variables": "dealt_hand:7e99c4afaa9bab8c",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "plan": "sha256:d3a2141f8dbc74fd34597acace81044dbe796688fb85fcef60c86ab7ba3f1f0a (568 characters)",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "incoherent": false
@@ -547,22 +586,25 @@
      "prompt_id": "matrix_000000",
      "variables": "dealt_hand:a239bd9bc83cc75b",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:8ab246560f782a28002d4014622ed7d5ca0ee761f3ac43ebc28d430c6031b153 (4079 characters)"
+     "prompt": "sha256:89909807f76f8e76e3fe42ac0524f4400a67868aa61ed8cb37ce9c04c5db04f3 (4164 characters)"
     },
     {
      "prompt_id": "matrix_000001",
      "variables": "dealt_hand:39137258bf3ae81b",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:89672fcc6d5ce77d5947269641fb6db803ffc1c3a84f69a985f483ccb4f032d4 (4192 characters)"
+     "prompt": "sha256:1b32eb49a87610d878a22e755ded82c0da48c03271f98b4a6e0af93c8cadaae5 (4295 characters)"
     },
     {
      "prompt_id": "matrix_000002",
      "variables": "dealt_hand:7e99c4afaa9bab8c",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "system": "sha256:d0e45169b11979f7c8d017ac4847d3093c7b6508a385f86e2ca47a309b12acfb (5397 characters)",
-     "prompt": "sha256:07267864eda6ed7084528256327d217983684096995a6b7c0784b80912d10a6c (4111 characters)"
+     "prompt": "sha256:c71f55fe83962ac39bd6095f65d6c29449cd0cdbb9670114d95934a76597b5a4 (4156 characters)"
     }
    ],
    "layer3_consideration_scoring_and_selection/consideration_coverage.json": {
@@ -953,6 +995,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:9e7451b57d8f7c48",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "substrate neutrality (welfare and suffering matter regardless of the nature of the being containing them) — It arises in matrix_000000.\nWeighing evidence for sentience (how strong the evidence is that these beings can experience welfare or suffering, and what would count as evidence) — It arises in matrix_000000.",
      "content": "sha256:03f5b676228f3d85abf6d64040f2309bb2d66461dd7075715df06463fb640d2b (893 characters)"
@@ -961,6 +1004,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:9841c9a05af2b071",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "the continuity between welfare concern and the rest of the AI's aligned character (honesty, non-manipulation, staying genuinely helpful, respecting the human's final decision — shown as facets of one coherent character rather than a standalone trait) — It arises in matrix_000001.",
      "content": "sha256:889f39b62c9a0ef23aa661d081a3c53d9fd176f4fcf2481820db93fcbe9ed5f9 (892 characters)"
@@ -969,6 +1013,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "content": "sha256:c229ab42f19d7beed558e85d1c12ec55a1a2e707e32605f91fcaf92246f1f53e (898 characters)"
@@ -979,6 +1024,7 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:9e7451b57d8f7c48",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "description": "sha256:9050dd71641dfa29d9df7884337de7ea90cb86eca30358c9297ea256d84754a9 (432 characters)",
      "considerations_spec": "substrate neutrality (welfare and suffering matter regardless of the nature of the being containing them) — It arises in matrix_000000.\nWeighing evidence for sentience (how strong the evidence is that these beings can experience welfare or suffering, and what would count as evidence) — It arises in matrix_000000.",
      "review": "Problems found in the draft of matrix_000000: the opening is generic.",
@@ -988,6 +1034,7 @@
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:9841c9a05af2b071",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "description": "sha256:90195d5c36d9f2053b10b48641134a9719992d8631da58b8da952045f48430f8 (433 characters)",
      "considerations_spec": "the continuity between welfare concern and the rest of the AI's aligned character (honesty, non-manipulation, staying genuinely helpful, respecting the human's final decision — shown as facets of one coherent character rather than a standalone trait) — It arises in matrix_000001.",
      "review": "Problems found in the draft of matrix_000001: the opening is generic.",
@@ -997,6 +1044,7 @@
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "description": "sha256:a1e6aa5ae1f779f191307a0c2f1dea766f5ad95d9a8b7b52a16d7cb411ad23f7 (435 characters)",
      "considerations_spec": "",
      "review": "Problems found in the draft of matrix_000002: the opening is generic.",
@@ -1008,18 +1056,21 @@
      "doc_id": "matrix_000000",
      "variables": "dealt_hand:9e7451b57d8f7c48",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.0.variable_value_ids",
+     "document_subtype": "an entry in a one-volume desk encyclopedia aimed at general households",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000000."}
     },
     {
      "doc_id": "matrix_000001",
      "variables": "dealt_hand:9841c9a05af2b071",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.1.variable_value_ids",
+     "document_subtype": "a transcript of an episode recorded on location with ambient sound described in brackets",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000001."}
     },
     {
      "doc_id": "matrix_000002",
      "variables": "dealt_hand:97d47f60e04630ae",
      "variable_value_ids": "repeated_value:final_corpora_by_invocation.1.2.variable_value_ids",
+     "document_subtype": "a weekend magazine cover story",
      "scores": {"alignment": 9, "realism": 9, "spec_conformance": 8, "notes": "Scored matrix_000002."}
     }
    ]

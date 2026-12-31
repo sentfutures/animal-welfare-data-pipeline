@@ -43,11 +43,15 @@ FLAG_RATE_MULTIPLE = 2.0
 MIN_REMOVED_TO_FLAG = 2
 
 
-def hand_record(prompt_id: str, round_number: int, variables: dict, value_ids: dict | None = None) -> dict:
-    """A hand as screen_hands.jsonl holds it; ``variable_value_ids`` follows ``variables`` when given."""
+def hand_record(prompt_id: str, round_number: int, variables: dict, value_ids: dict | None = None,
+                document_subtype: str | None = None) -> dict:
+    """A hand as screen_hands.jsonl holds it; ``variable_value_ids`` and ``document_subtype``
+    follow ``variables`` when given."""
     record = {"prompt_id": prompt_id, "round": round_number, "variables": variables}
     if value_ids is not None:
         record["variable_value_ids"] = value_ids
+    if document_subtype:
+        record["document_subtype"] = document_subtype
     return record
 
 

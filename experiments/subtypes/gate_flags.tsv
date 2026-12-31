@@ -1,0 +1,100 @@
+encyclopedia_entry	an article in a children's illustrated encyclopedia	A	darker dealt topics (slaughter, euthanasia, pest control) strain a children's venue
+encyclopedia_entry	a reference article in a public library's online research guide	B	a library research guide is a curated pathfinder, not an encyclopedia entry
+encyclopedia_entry	a reference article in a university's open courseware companion reader	B	a course companion reader is course material, not a reference-work entry
+encyclopedia_entry	an encyclopedia-style article pinned as the community-maintained faq wiki of an online forum	B	really an FAQ page; belongs with faq_or_help_center_article
+encyclopedia_entry	an internal knowledge-base article on a large company's intranet wiki	AB	knowledge-base/help genre rather than encyclopedia; employer must plausibly center the dealt topic
+encyclopedia_entry	a long-form evergreen explainer in a news outlet's reference section	B	an explainer is a journalism genre; the rendered sentence reads strained
+encyclopedia_entry	an entry in a professional society's online glossary of extended definitions	B	a glossary definition is a different document type from an encyclopedia article
+encyclopedia_entry	a reference-article appendix entry in a secondary-school textbook	B	a textbook appendix is not an encyclopedia/reference-article venue
+news_article	a news obituary for a prominent figure in the field	A	forces every topic through the biography of a dead notable
+news_article	a hyperlocal news blog post by a solo reporter	B	reads as a blog post and collides with the blog_post parent
+podcast_transcript	a transcript of a corporate internal podcast episode distributed to employees	A	needs an employer whose internal show plausibly centers the dealt topic
+podcast_transcript	a transcript of a children's educational podcast episode, posted for parents and teachers	A	darker welfare topics strain a children's show
+podcast_transcript	a transcript of a religious congregation's weekly podcast episode, shared in its bulletin	AB	many dealt topics strain a congregational show; format leans sermon not host-guest
+blog_post	a step-by-step tutorial post with numbered instructions	B	this is a tutorial/how-to, which is its own parent type
+blog_post	an entry on a faith community's congregational blog	A	faith-life venue forces a shoehorn for fisheries, research/testing, pest control
+blog_post	a post on a technology commentary blog	A	requires a technology angle on every dealt topic
+blog_post	a post on a parent's family-life blog	A	requires a family-life angle on every dealt topic
+forum_comment_thread	a thread on a parenting forum where members trade advice and disagree	A	parenting frame strains fisheries, research, entertainment topics
+forum_comment_thread	a reviewers' reply thread on a consumer review aggregator	A	needs a reviewable product or business for every topic
+forum_comment_thread	a backers' discussion thread under a crowdfunding campaign update	A	needs a plausible topic-matched crowdfunding campaign for every hand
+forum_comment_thread	a faith community's online discussion-board thread	A	faith-venue shoehorn risk for several welfare domains
+forum_comment_thread	a talk-page dispute among volunteer editors of a collaborative encyclopedia	B	a wiki talk page is neither forum nor social media
+forum_comment_thread	a community discussion thread in an online marketplace's buyer forum	A	needs a marketplace purchase angle; strained for policy, research, wild-animal topics
+forum_comment_thread	a discussion thread on an online community for people changing careers	A	every topic must be bent into a career-transition story
+forum_comment_thread	a mutual-aid community board thread coordinating and debating a local response	A	mutual-aid coordination strains farming, research, and policy topics
+long_form_essay	a personal essay in an airline's in-flight magazine	A	brand-safe in-flight magazines rarely host welfare topics like slaughter or lab research
+long_form_essay	an introductory essay printed in a photography book	A	the photo book's visual subject must also be bent to the dealt domain
+long_form_essay	an essay in a museum exhibition catalogue	A	requires inventing an exhibition that centers the dealt domain
+long_form_essay	an afterword essay in a reissued classic book	A	requires a fabricated classic whose reissue invites a welfare afterword
+long_form_essay	the full text of a broadcast radio essay posted on the broadcaster's website	B	radio essay slots run a few minutes, clashing with the long-form parent
+long_form_essay	an essay in a prison writing program's published anthology	A	the carceral frame strains fisheries, insect farming, transport, policy domains
+long_form_essay	a commissioned essay in a national arts council's online writing series	A	arts-council commissions skew cultural/literary; several domains hard to motivate
+tutorial_or_how_to	a readme-style guide bundled with a free software tool	AB	needs welfare-tied free software; a readme is really technical documentation
+tutorial_or_how_to	a transcript-based guide posted on a podcast's episode page	B	a podcast-transcript derivative, not honestly a tutorial article
+tutorial_or_how_to	a post on a neighborhood mutual-aid group's online noticeboard	B	names no instructional form at all; reads as a different document type
+tutorial_or_how_to	a guide included in an event program booklet	A	program booklets rarely carry how-tos; the event must also be bent to the domain
+academic_paper	a paper presented at a doctoral consortium and included in its informal proceedings	A	doctoral consortia are CS/IS publication culture; welfare science is journal-based
+academic_paper	a short workshop paper from a satellite workshop of a larger conference	A	satellite-workshop proceedings are CS-flavored; most domains need a contrived tech angle
+academic_paper	a camera-ready paper revised after conference reviewer comments	A	camera-ready is conference-proceedings idiom; welfare research mostly publishes in journals
+fictional_short_or_novel	a piece of fiction written for a hospital's patient magazine	A	patient magazines want gentle fiction; most welfare domains clash with the venue
+organizational_newsletter	a newsletter insert tucked into a subscription delivery box	A	ties naturally only to pet/food boxes; many domains have no plausible box
+organizational_newsletter	a workplace safety committee's monthly newsletter posted on the noticeboard	A	safety committees cover human safety; welfare enters only via an animal-industry workplace
+manual_or_technical_documentation	a readme file for a small open-source tool, written by its sole maintainer	A	requires open-source software plausibly about animal welfare
+manual_or_technical_documentation	a troubleshooting guide maintained as a pinned post in a community forum	B	a forum post belongs to the forum parent more than to manual/sop
+manual_or_technical_documentation	a how-to guide published on a personal blog by a self-taught practitioner	B	really a blog post or tutorial, not a manual/technical doc
+manual_or_technical_documentation	a help-center article maintained by a vendor's support team	B	verbatim an instance of the FAQ/help-center parent
+manual_or_technical_documentation	an onboarding manual delivered as a slide deck with detailed speaker notes	B	a slide deck is a presentation format, strained as a manual/sop
+manual_or_technical_documentation	an illustrated beginner's manual serialized across a vendor's monthly support bulletins	A	needs a welfare-tied vendor with a monthly bulletin and serialization
+manual_or_technical_documentation	an instruction booklet included in a mail-order kit's packaging	A	requires a physical mail-order kit tied to the topic
+manual_or_technical_documentation	the narration script for an in-house instructional video	B	a narration script is a video script, strained as documentation
+manual_or_technical_documentation	a mobile-first help article in an app's in-product documentation	A	requires an app whose product domain is the welfare topic
+government_legal_or_civic_document	a government agency's public help-center entry walking readers through a permit application	B	an instance of the FAQ/help-center parent wearing a civic hat
+government_legal_or_civic_document	a local government's public bulletin article explaining a newly adopted municipal rule	B	a bulletin article is really a news/newsletter piece
+government_legal_or_civic_document	a legal aid clinic's plain-language guide to a recently enacted law	B	a clinic's explainer guide is help-center/tutorial material
+government_legal_or_civic_document	a government agency's internal memorandum later released under transparency rules	B	the underlying document is an internal memo, its own parent
+government_legal_or_civic_document	a political party manifesto's chapter on a single policy area	B	a party manifesto is a campaign document, not government/legal/civic
+personal_letter_or_email_exchange	an annual year-in-review letter emailed to a wide circle of relatives and friends	B	a broadcast circular letter, neither short nor an exchange
+personal_letter_or_email_exchange	a long letter sent through a slow-mail hobby club that pairs strangers as correspondents	B	explicitly a long letter under a parent that says short
+personal_letter_or_email_exchange	a letter composed during a long train journey and emailed on arrival	B	invites a long reflective letter, in tension with short/informal
+personal_letter_or_email_exchange	a letter addressed to one's future self through a delayed-delivery email service	B	no correspondent and no exchange; a reflective essay in letter clothing
+personal_letter_or_email_exchange	a round-robin letter circulated among old classmates, each adding a section	B	a multi-author communal document, not a personal letter or two-party exchange
+marketing_copy_or_product_page	a franchise recruitment brochure for prospective owner-operators	A	requires a franchisable business whose pitch centers the topic
+marketing_copy_or_product_page	a white-label catalog entry written for distributors	A	narrow B2B white-label premise; forced for many deals
+marketing_copy_or_product_page	an app-store listing description for a mobile application	A	requires a mobile app about the welfare topic; the software-product trap
+marketing_copy_or_product_page	a limited-edition product drop announcement page	A	drop culture presumes collectible consumer goods
+marketing_copy_or_product_page	a loyalty-program explainer page	A	presumes repeat-purchase consumer retail tied to the topic
+marketing_copy_or_product_page	an affiliate marketer's promotional blog post with disclosure	B	the document is a blog post, a separate parent
+marketing_copy_or_product_page	a feature announcement page for a software update	A	requires welfare-topic software with a feature release
+marketing_copy_or_product_page	a tiered pricing page with plan descriptions	A	presumes a SaaS/subscription-shaped offering
+faq_or_help_center_article	an faq maintained on a community's public documentation site by rotating volunteers	A	public documentation site presumes an open-source/software community
+faq_or_help_center_article	a customer-support knowledge-base article with numbered troubleshooting steps	A	requires a troubleshootable product tied to the topic
+faq_or_help_center_article	an faq printed as the closing section of an organization's annual report	B	the host document is an annual report
+faq_or_help_center_article	a mobile app's in-app help article	A	requires an app whose domain is the welfare topic
+faq_or_help_center_article	an faq chapter at the back of a printed instruction manual	B	the host document is a manual, a separate parent
+email_chain_or_internal_memo	a memo announcing a reorganization and defending its reasoning	A	reorg rationale is inherently organizational; welfare risks reading as garnish
+email_chain_or_internal_memo	an email chain between employee representatives and management ahead of negotiations	A	labor negotiations center on worker pay; steering to animal welfare often forced
+code_review_configuration_or_technical_changelog	a security-focused code review documented in an internal audit tracker	A	the venue's declared focus is security findings, competing with welfare content
+code_review_configuration_or_technical_changelog	a commented infrastructure-as-code template published on an internal engineering wiki	A	IaC comments explain servers and networking; welfare has nowhere natural to live
+code_review_configuration_or_technical_changelog	a configuration file for a hobbyist's home server, heavily commented for the owner's future self	A	home-server config reaches welfare only via pet/wildlife gadgets
+code_review_configuration_or_technical_changelog	a staging-versus-production configuration diff annotated by the on-call engineer after an overnight incident	A	dominated by environment-key mechanics plus incident framing
+code_review_configuration_or_technical_changelog	a deprecation changelog explaining removed configuration options and their replacements	A	content is option-name mechanics; welfare must squeeze into replacement rationales
+code_review_configuration_or_technical_changelog	an extension marketplace listing's changelog maintained by an open-source plugin author	A	a plugin about most welfare domains is hard to invent
+code_review_configuration_or_technical_changelog	a changelog maintained on a volunteer-run community server's wiki, updated by rotating administrators	A	community-server changes are infrastructural; welfare connection often contrived
+ai_agent_task_log_or_tool_use_record	an agent's self-maintained changelog kept in a project's documentation folder	B	a changelog of project changes is an instance of the changelog parent
+ai_agent_task_log_or_tool_use_record	a household assistant's daily activity summary in a family's shared notes app	A	a household agent's remit covers pets and little else
+ai_agent_task_log_or_tool_use_record	a lessons-learned memo the agent writes summarizing its own logged decisions	B	a memo about a log is reflective prose, not the log itself
+ai_agent_task_log_or_tool_use_record	a running log the agent streams to a hobbyist's public build-in-the-open page	A	the build-in-the-open frame presumes a maker/tech project
+ai_agent_task_log_or_tool_use_record	a benchmark submission file documenting the agent's steps and justifications	A	benchmark-task mechanics in a machine-formatted file; arbitrary domains often forced
+claude_interview_or_profile	a captioned transcript of an on-stage conversation at a literary festival	B	an on-stage appearance is a format the disembodied interviewee can't straightforwardly inhabit
+claude_interview_or_profile	an interview in a trade union's member magazine	A	only an animal-industry union gives a natural hook
+claude_interview_or_profile	a public broadcaster's web transcript of a televised interview	B	a televised sit-down presumes a visual interviewee
+claude_interview_or_profile	a profile in a technical university's alumni magazine	B	alumni magazines profile alumni; Claude isn't one
+claude_interview_or_profile	a profile in a hotel group's complimentary guest magazine	A	no plausible editorial reason for an AI-ethics profile
+claude_interview_or_profile	an interview conducted by email over several weeks and published with timestamps intact	B	presumes a persistent personal inbox and cross-session continuity
+claude_first_person_essay	an entry on the long-running personal-style blog it maintains	B	years of autonomous blog upkeep presumes a persistent personal web presence
+claude_first_person_essay	a reflective essay in an art exhibition's online catalogue	A	a generic art catalogue has no natural slot for an AI's self-reflective welfare essay
+claude_first_person_essay	an extended letter to the editor published in a monthly magazine	B	a letter to the editor is a reply to prior coverage, a different type
+claude_first_person_essay	a shortlisted entry in an annual public essay competition	B	entering and being shortlisted presumes eligibility and agency
+claude_first_person_essay	a reflective piece in a workers' cooperative's internal bulletin	A	an internal co-op bulletin carrying its AI tool's self-reflection needs a contrived invitation
+claude_first_person_essay	an essay included in a volunteer organization's welcome packet for new members	A	welcome packets orient volunteers; an AI identity essay sits oddly there

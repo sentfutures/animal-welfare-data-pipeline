@@ -122,6 +122,15 @@ def test_read_accepts_the_kept_hands_and_removes_the_implausible_ones(screen_run
         ("screen_rejections.jsonl", "batch_id", "screen_round0_batch0000"))
 
 
+def test_a_rejection_record_carries_the_removed_hands_subtype(screen_run):
+    batch = [{**hand, "document_subtype": "a cooking blog post"} for hand in batch_of([0, 1])]
+    outcomes = screen.STEP.read_reply(batch, ModelReply(screen_answer(2, remove={1}), "end_turn"), screen_run)
+    records = screen.STEP.records(batch, outcomes, screen_run)
+    (rejection,) = [record for file_name, record in records.records if file_name == "screen_rejections.jsonl"]
+    assert rejection["document_subtype"] == "a cooking blog post"
+    assert list(rejection).index("document_subtype") == list(rejection).index("variables") + 1
+
+
 @pytest.mark.parametrize("text, stop_reason, fragment", [
     ("{}", "max_tokens", "truncated answer (stop_reason=max_tokens)"),
     ("not json", "end_turn", "unusable answer"),

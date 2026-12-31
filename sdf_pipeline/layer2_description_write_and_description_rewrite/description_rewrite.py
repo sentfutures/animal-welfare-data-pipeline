@@ -280,6 +280,7 @@ def records(documents: list, outcomes: dict, run: Run) -> OutcomeRecords:
             (RESULTS_FILENAME, _stored_result_record(plan, detail["reasoning"], False, "", [], True, detail["conflict_reason"])),
             (REJECTIONS_FILENAME, {
                 "prompt_id": plan["prompt_id"], "variables": plan["variables"], **value_ids_field_of(plan),
+                **cp.subtype_field_of(plan),
                 "conflict_reason": detail["conflict_reason"], "description": plan["description"]}),
         ))
     return OutcomeRecords()

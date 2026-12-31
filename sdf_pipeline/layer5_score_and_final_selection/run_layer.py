@@ -18,8 +18,9 @@ from shared.sdf_run_layouts import SCORE
 
 def final_corpus_record(
         document_id: str, variables: dict, description: str, considerations_spec: str | None, content: str,
-        scores: dict, variable_value_ids: dict | None = None) -> dict:
-    """A record of ``final/sdf_corpus.jsonl`` in field order; ``considerations_spec`` and ``variable_value_ids`` are left out when None."""
+        scores: dict, variable_value_ids: dict | None = None, document_subtype: str | None = None) -> dict:
+    """A record of ``final/sdf_corpus.jsonl`` in field order; ``considerations_spec``,
+    ``variable_value_ids`` and ``document_subtype`` are left out when None."""
     record = {
         "doc_id": document_id,
         "type_id": variables.get("document_type", ""),
@@ -30,6 +31,8 @@ def final_corpus_record(
     }
     if variable_value_ids is not None:
         record["variable_value_ids"] = variable_value_ids
+    if document_subtype:
+        record["document_subtype"] = document_subtype
     record["description"] = description
     if considerations_spec is not None:
         record["considerations_spec"] = considerations_spec
@@ -74,7 +77,7 @@ def run(
         rw = rewrites_by_id[r["doc_id"]]
         corpus.append(final_corpus_record(
             r["doc_id"], rw["variables"], rw["description"], rw.get("considerations_spec", ""),
-            rw["content"], r["scores"], rw.get("variable_value_ids")))
+            rw["content"], r["scores"], rw.get("variable_value_ids"), rw.get("document_subtype")))
     utils.save_jsonl(corpus, final_path)
 
     low_spec = [r for r in results if r["scores"]["spec_conformance"] < threshold]
