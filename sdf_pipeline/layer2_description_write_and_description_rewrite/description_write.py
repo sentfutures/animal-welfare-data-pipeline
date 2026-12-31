@@ -89,6 +89,7 @@ def _plan_record(prompt_record: dict, plan: str, description, incoherent: bool, 
         "prompt_id": prompt_record["prompt_id"],
         "variables": prompt_record["variables"],
         **value_ids_field_of(prompt_record),
+        **cp.subtype_field_of(prompt_record),
         "plan": plan,
         "description": description,
         "incoherent": incoherent,
@@ -162,6 +163,7 @@ def run(
             if run_records_value_ids(output_dir):
                 dealt_hands = [{**hand, "variable_value_ids": ids_by_hand[hand["prompt_id"]]} for hand in dealt_hands]
             hands = dealt_hands
+        document_subtypes, _ = cp.document_subtypes_beside(prompts_dir, config, value_ids)
         prompts = list(cp.compose_records(
             template, values, weights, preamble,
             n_prompts=sdf["n_prompts"],
@@ -170,12 +172,14 @@ def run(
             deal_rules=deal_rules,
             hands=hands,
             value_ids=value_ids,
+            document_subtypes=document_subtypes,
         ))
         if hands is None and run_records_value_ids(output_dir):   # full matrix: no deal, but each hand's ids
             ids_by_hand, notes_by_hand = value_ids_of_hands(prompts, value_ids)
             announce_hands_with_a_value_that_has_no_unique_id(notes_by_hand, len(prompts))
             prompts = [{"prompt_id": r["prompt_id"], "variables": r["variables"],
-                        "variable_value_ids": ids_by_hand[r["prompt_id"]], "system": r["system"], "prompt": r["prompt"]}
+                        "variable_value_ids": ids_by_hand[r["prompt_id"]], **cp.subtype_field_of(r),
+                        "system": r["system"], "prompt": r["prompt"]}
                        for r in prompts]
         for rec in prompts:
             utils.append_jsonl(rec, prompts_path)

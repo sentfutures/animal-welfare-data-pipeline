@@ -27,6 +27,7 @@ sdf:
   entity_pool_seed: 137
   min_score_threshold: 7
   near_dup_threshold: 0.90  # null disables
+  document_subtypes_enabled: true  # false deals plain document types
   screen_enabled: true
   screen_batch_size: 10
   screen_redeal_rounds: 3

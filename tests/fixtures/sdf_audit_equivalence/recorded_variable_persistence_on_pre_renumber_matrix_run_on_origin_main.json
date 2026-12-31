@@ -1,10 +1,6 @@
 {
  "format_version": 1,
-<<<<<<< HEAD
  "recorded_from": "commit cdba53b46b971948728a496b64fa429131f389ca on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
-=======
- "recorded_from": "commit 9fd4a6703ecfd31284ee7028bcf089812f5a1a4f on branch william/sdf-animal-narrow-experimental-profile (with uncommitted changes)",
->>>>>>> 79fb962ab0165ffdc47135384832b87b1e820977
  "regeneration_rule": "The recorded files are rewritten only by `python scripts/regenerate_sdf_audit_equivalence_recorded_requests.py`, and only when the pull request is meant to change judge requests: never to make a failing test pass. Regenerate and commit the files in that pull request, and say in its description that requests change and why. A pull request not meant to change them leaves the files alone, so a difference is a bug.",
  "audit": "variable_persistence",
  "layout": "pre_renumber_matrix",

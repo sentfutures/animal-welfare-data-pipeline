@@ -19,15 +19,9 @@ from shared.sdf_run_layouts import SCORE
 
 def final_corpus_record(
         document_id: str, variables: dict, description: str, considerations_spec: str | None, content: str,
-<<<<<<< HEAD
         scores: dict, variable_value_ids: dict | None = None, document_subtype: str | None = None) -> dict:
     """A record of ``final/sdf_corpus.jsonl`` in field order: the active profile's name as ``sdf_profile`` (and ``experimental: true`` for an experimental profile)
     follows ``doc_id``; ``considerations_spec``, ``variable_value_ids`` and ``document_subtype`` are left out when None."""
-=======
-        scores: dict, variable_value_ids: dict | None = None) -> dict:
-    """A record of ``final/sdf_corpus.jsonl`` in field order: the active profile's name as ``sdf_profile`` (and ``experimental: true`` for an experimental profile)
-    follows ``doc_id``; ``considerations_spec`` and ``variable_value_ids`` are left out when None."""
->>>>>>> 79fb962ab0165ffdc47135384832b87b1e820977
     record = {
         "doc_id": document_id,
         "sdf_profile": profiles.current().NAME,

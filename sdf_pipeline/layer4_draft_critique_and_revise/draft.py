@@ -68,7 +68,8 @@ def build_request(documents: list, run: Run) -> ModelRequest:
         constitution_principles=inputs.principles,
         document_description=plan["description"],
         considerations_spec=considerations_spec,
-        variable_lines=inputs.render_variable_lines({"prompt_id": plan["prompt_id"], "variables": plan["variables"]}),
+        variable_lines=inputs.render_variable_lines(
+            {"prompt_id": plan["prompt_id"], "variables": plan["variables"], **cp.subtype_field_of(plan)}),
         # Downstream-only matrix axis recorded in variables; plans without it get the neutral
         # value, so --resume of a run that lacks it never crashes.
         reasoning_featured=plan.get("variables", {}).get(
@@ -98,6 +99,7 @@ def record_of(plan: dict, content: str, run: Run) -> dict:
         "doc_id": plan["prompt_id"],
         "variables": plan["variables"],
         **value_ids_field_of(plan),
+        **cp.subtype_field_of(plan),
         "description": plan["description"],
         "considerations_spec": plan.get("considerations_spec", ""),
         "content": content,

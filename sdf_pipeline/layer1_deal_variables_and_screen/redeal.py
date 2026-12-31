@@ -42,7 +42,7 @@ def redeal_removed_hands(
 def redeal_screened_out_hands(
         hands: list[dict], removed_prompt_ids: list[str], finished_round_number: int, seed: int,
         deal_rules: list[deal_constraints.DealRule], value_ids_by_axis: dict | None = None,
-        record_value_ids: bool = False) -> list[dict]:
+        record_value_ids: bool = False, draw_subtype=None) -> list[dict]:
     """The hand records of the round after ``finished_round_number``, numbered on from the highest hand id; empty when the cards cannot be redealt (which ends the screen loop)."""
     new_round_number = finished_round_number + 1
     hands_by_id = {hand["prompt_id"]: hand for hand in hands}
@@ -54,7 +54,8 @@ def redeal_screened_out_hands(
     ids_by_hand, notes_by_hand = value_ids_of_hands(new_records, value_ids_by_axis or {})
     announce_hands_with_a_value_that_has_no_unique_id(notes_by_hand, len(new_records))
     return [hand_record(record["prompt_id"], new_round_number, record["variables"],
-                        ids_by_hand[record["prompt_id"]] if record_value_ids else None)
+                        ids_by_hand[record["prompt_id"]] if record_value_ids else None,
+                        draw_subtype(record["prompt_id"], record["variables"]) if draw_subtype else None)
             for record in new_records]
 
 

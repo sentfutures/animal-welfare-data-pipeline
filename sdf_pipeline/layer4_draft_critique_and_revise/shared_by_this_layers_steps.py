@@ -93,7 +93,8 @@ class ReviewPromptRenderer:
             document=draft["content"],
             considerations_spec=considerations_spec,
             variable_lines=self.render_variable_lines(
-                {"prompt_id": draft["doc_id"], "variables": draft["variables"]}),
+                {"prompt_id": draft["doc_id"], "variables": draft["variables"],
+                 **cp.subtype_field_of(draft)}),
             **extra,
         ))
 
@@ -103,6 +104,7 @@ def rewrite_record(draft: dict, update: RewrittenText) -> dict:
         "doc_id": draft["doc_id"],
         "variables": draft["variables"],
         **value_ids_field_of(draft),
+        **cp.subtype_field_of(draft),
         "description": draft["description"],
         "considerations_spec": draft.get("considerations_spec", ""),
         "review": update.review,
