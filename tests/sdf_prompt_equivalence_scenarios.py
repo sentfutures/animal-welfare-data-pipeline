@@ -342,8 +342,8 @@ def _failure_scenarios() -> list[Scenario]:
             {("layer4_critique", h0, 1): _raise(), ("layer4_critique", h1, 1): _raise()}, 2),
         _failure_scenario(
             "failures_in_the_score_across_resumes",
-            "One thrown score call (the document is left behind, then retried) and one complete answer whose stop "
-            "reason is max_tokens (scoring does not check it, so the scores are used).",
+            "One thrown score call (the document is left behind, then retried) and one answer cut off with the stop "
+            "reason max_tokens (no score is recorded, so the resume scores that document again).",
             [Invocation(), resume],
             {("layer5_score", h0, 1): _raise(),
              ("layer5_score", h1, 1): ReplyOverride(

@@ -90,9 +90,11 @@ _cc_demoted: str | None = None
 # Deliberately narrow: a transient CLI "rate limit" must stay on the retried ClaudeCodeError path.
 _LIMIT_PATTERN = re.compile(r"usage limit|spend limit", re.IGNORECASE)
 # The CLI's content-policy refusal (observed: "Claude Code is unable to respond
-# to this request, which appears to violate our Usage Policy"). Distinct from
+# to this request, which appears to violate our Usage Policy", and "<model>'s
+# safeguards flagged this message ... Claude Code can't respond to this message
+# with <model>"). Distinct from
 # the window-limit class: per-item, non-retryable, never a backend demotion.
-_REFUSAL_PATTERN = re.compile(r"usage policy|unable to respond to this request",
+_REFUSAL_PATTERN = re.compile(r"usage policy|unable to respond to this request|safeguards flagged this message",
                               re.IGNORECASE)
 
 # Claude Code treats an empty --system-prompt as unset and substitutes its own agentic prompt, so stages with no system prompt get this neutral stand-in;
@@ -239,6 +241,7 @@ def _log_model_call(
     attempts: int | None = None,
     error: str | None = None,
     log_path: Path | None = None,
+    refusal_details: dict | None = None,
 ) -> None:
     """Append the full record of one model call (raw response, usage, attempts; system prompt stored once by hash) to model_calls.jsonl beside the cost log.
     A write failure is warned about once and ignored; nothing is written when the run has no cost log path."""
@@ -264,6 +267,8 @@ def _log_model_call(
             "attempts": attempts,
             "error": error,
         }
+        if refusal_details is not None:
+            record["stop_details"] = refusal_details
         with _cost_log_lock:
             system_prompt_file = run_directory / _SYSTEM_PROMPTS_DIRECTORY_NAME / f"{system_prompt_sha256}.txt"
             if not system_prompt_file.exists():
@@ -300,6 +305,11 @@ _RETRYABLE_ERRORS = (
 _attempt_state = threading.local()
 
 
+def refusal_category_of_last_call() -> str | None:
+    """The ``stop_details`` category of this thread's last ``call_claude``; None unless an api-backend call was refused with one."""
+    return getattr(_attempt_state, "refusal_category", None)
+
+
 def _note_attempt(retry_state) -> None:
     _attempt_state.n = retry_state.attempt_number
 
@@ -308,6 +318,7 @@ def _note_attempt(retry_state) -> None:
     retry=retry_if_exception_type(_RETRYABLE_ERRORS),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
     before=_note_attempt,
 )
 def _call_with_retry(
@@ -405,6 +416,16 @@ def _effort_for_the_wire(model: str, configured_effort: str | None) -> str | Non
 def _accepts_sampling_params(model: str) -> bool:
     """False for models that 400 on temperature/top_p/top_k (Claude 5 family, Opus 4.7+)."""
     return not model.startswith(_NO_SAMPLING_PREFIXES)
+
+
+def _refusal_details(response) -> dict | None:
+    """``{"category", "explanation"}`` from a refused response's ``stop_details``; None when the response was not refused or carries none."""
+    if response.stop_reason != "refusal":
+        return None
+    details = getattr(response, "stop_details", None)
+    if details is None:
+        return None
+    return {"category": getattr(details, "category", None), "explanation": getattr(details, "explanation", None)}
 
 
 def _response_thinking_text(response: anthropic.types.Message) -> str | None:
@@ -606,6 +627,7 @@ def _run_claude_code_query(
     retry=retry_if_exception_type(ClaudeCodeError),
     wait=wait_exponential(multiplier=2, min=4, max=60),
     stop=stop_after_attempt(8),
+    reraise=True,  # after the last attempt raise the call's own error, not tenacity's RetryError, so its message is shown
     before=_note_attempt,
 )
 def _call_claude_code_with_retry(
@@ -697,6 +719,7 @@ def call_claude(
     json_schema: dict | None = None,      # constrains the output; the return is JSON text that callers must still validate
 ) -> str | tuple[str, str | None]:
     """Call Claude and return the response text (or ``(text, stop_reason)`` when ``return_stop_reason``)."""
+    _attempt_state.refusal_category = None
     settings = resolve_request_settings(model, stage, max_tokens, temperature,
                                         json_schema=json_schema, cache_system=cache_system)
     resolved_model = settings.model
@@ -846,8 +869,12 @@ def call_claude(
                # auto runs demoted to this path are still served by the api
                backend="api")
     # A completion that stopped for any reason other than end_turn/stop_sequence is suspect (truncated or refused): warn loudly; training-record callers should also reject via return_stop_reason.
+    refusal_details = _refusal_details(response)
+    _attempt_state.refusal_category = refusal_details["category"] if refusal_details else None
     if response.stop_reason not in ("end_turn", "stop_sequence"):
-        print(f"  WARNING: response stop_reason={response.stop_reason!r} "
+        refusal_note = (f" (category {refusal_details['category']!r}, explanation {refusal_details['explanation']!r})"
+                        if refusal_details else "")
+        print(f"  WARNING: response stop_reason={response.stop_reason!r}{refusal_note} "
               f"(model {resolved_model}, max_tokens {resolved_max}) — output may be "
               "truncated or refused.", file=sys.stderr)
     text = _response_text(response)
@@ -858,7 +885,7 @@ def call_claude(
         usage={"input_tokens": usage.input_tokens, "output_tokens": usage.output_tokens,
                "cache_creation_tokens": getattr(usage, "cache_creation_input_tokens", 0) or 0,
                "cache_read_tokens": getattr(usage, "cache_read_input_tokens", 0) or 0},
-        stage=stage, item_id=item_id, attempts=_attempt_state.n)
+        stage=stage, item_id=item_id, attempts=_attempt_state.n, refusal_details=refusal_details)
     return (text, response.stop_reason) if return_stop_reason else text
 
 

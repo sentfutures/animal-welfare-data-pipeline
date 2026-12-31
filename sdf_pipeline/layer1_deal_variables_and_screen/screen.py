@@ -1,25 +1,29 @@
 """Layer 1 step: the implausibility screen, which asks the model, ten hands at a time, which are extremely implausible.
 The model answers with local numbers 1..N, never hand ids; this module maps them back. ``screen_hands`` and
-``build_screen_prompt`` are importable alone and use the stage's prompt files, schema and validation."""
+``build_screen_prompt`` are importable alone and use the stage's prompt files, schema and validation.
+A batch's ``reasoning_extraction`` refusal is recorded; with ``sdf.screen_drop_reasoning_after_reasoning_extraction_refusal``
+on, a batch that has one is sent a prompt and schema that ask for decisions without written reasoning."""
 
 import copy
+import json
 import random
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from pathlib import Path
 
-from shared import utils
+from shared import deal_constraints, utils
 from shared.matrix import split_sections
 from shared.sdf_run_layouts import DEAL_VARIABLES_AND_SCREEN
 from sdf_pipeline.shared_step_machinery import compose_prompts as cp
 from sdf_pipeline.shared_step_machinery import structured_answers
 from sdf_pipeline.shared_step_machinery.dealt_value_identifiers import value_ids_field_of
 from sdf_pipeline.layer1_deal_variables_and_screen.shared_by_this_layers_steps import (
-    BATCHES_FILENAME, DEFAULT_BATCH_SIZE, HAND_BLOCK_FILENAME, JUDGMENTS_FILENAME, PROMPTS,
-    REJECTIONS_FILENAME, SCHEMA_FILENAME, SCREENED_HANDS, SHUFFLE_SEED_NAME, TEMPLATE_FILENAME, finished_screen_batch_ids)
+    BATCHES_FILENAME, DEFAULT_BATCH_SIZE, DROP_REASONING_SETTING, HAND_BLOCK_FILENAME, JUDGMENTS_FILENAME, PROMPTS,
+    REASONING_EXTRACTION_REFUSALS, REJECTIONS_FILENAME, SCHEMA_FILENAME, SCHEMA_WITHOUT_REASONING_FILENAME,
+    SCREENED_HANDS, SHUFFLE_SEED_NAME, TEMPLATE_FILENAME, WORDING_WITHOUT_REASONING_FILENAME, finished_screen_batch_ids)
 from sdf_pipeline.shared_step_machinery.step_record import Run, Step, loaded_once_per_run
 from sdf_pipeline.shared_step_machinery.step_runner import StepRunResult, send_model_request
 from sdf_pipeline.shared_step_machinery.update_steps import (
-    Accepted, Failed, FailureKind, ModelReply, ModelRequest, OutcomeRecords, Removed, StepPolicy, StepProgress,
+    REASONING_EXTRACTION, Accepted, Failed, FailureKind, ModelReply, ModelRequest, OutcomeRecords, Removed, StepPolicy, StepProgress,
     WhatAFailedDocumentDoes, WhereAnErrorIsAThrownCall, line_for_document_left_to_retry, reason_without_error_prefix)
 
 _MAX_TOKENS = 8000  # reasoning plus a decision for each of 10 hands; a batch used 1,819 and another hit 2,000 on 2026-10-22
@@ -32,7 +36,7 @@ class ScreenAnswerError(ValueError):
 @dataclass(frozen=True)
 class ScreenJudgment:
     number: int  # the local 1-based number the model gave
-    reasoning: str
+    reasoning: str  # empty when the batch was not asked for reasoning
     remove: bool
     reason: str  # one-sentence reason; non-empty whenever remove is true
 
@@ -85,8 +89,9 @@ def build_screen_prompt(prompts: ScreenPrompts, rendered_hands: list[str]) -> tu
     return split_sections(rendered)
 
 
-def parse_screen_answer(raw: str, hand_count: int) -> list[ScreenJudgment]:
-    """One judgment per hand, ordered by number; raises ScreenAnswerError unless the answer has exactly ``hand_count`` entries, numbers 1..N once each, and a reason on every removal."""
+def parse_screen_answer(raw: str, hand_count: int, with_reasoning: bool = True) -> list[ScreenJudgment]:
+    """One judgment per hand, ordered by number; raises ScreenAnswerError unless the answer has exactly ``hand_count`` entries, numbers 1..N once each, and a reason on every removal.
+    ``with_reasoning`` False: entries carry no ``reasoning``."""
     entries = structured_answers.parse_json_answer(raw, ScreenAnswerError, extract=lambda data: data["specifications"])
     if not isinstance(entries, list) or len(entries) != hand_count:
         raise ScreenAnswerError(
@@ -96,7 +101,7 @@ def parse_screen_answer(raw: str, hand_count: int) -> list[ScreenJudgment]:
     for entry in entries:
         try:
             number, reasoning, remove, reason = (
-                entry["number"], entry["reasoning"], entry["remove"], entry["reason"])
+                entry["number"], entry["reasoning"] if with_reasoning else "", entry["remove"], entry["reason"])
         except (KeyError, TypeError) as e:
             raise ScreenAnswerError(f"entry missing a field: {entry!r}") from e
         if (isinstance(number, bool) or not isinstance(number, int)
@@ -190,6 +195,35 @@ def _render_variable_lines(run: Run):
         run.prompts_directory, run.config["sdf"].get("entity_pool_seed", cp.DEFAULT_ENTITY_SEED))
 
 
+@loaded_once_per_run
+def batch_ids_to_send_without_reasoning(run: Run) -> frozenset:
+    """The batches with a refusal recorded before this invocation's calls; none with the setting off."""
+    if not run.config["sdf"].get(DROP_REASONING_SETTING):
+        return frozenset()
+    return frozenset(record["batch_id"] for record in run.records(REASONING_EXTRACTION_REFUSALS))
+
+
+def _prompts_without_reasoning(batch_id: str, run: Run) -> ScreenPrompts:
+    """The screen's prompts reworded to ask for no reasoning, with the schema that has none; ends the run if a
+    replaced line is not in the template exactly once."""
+    path = run.prompts_directory / WORDING_WITHOUT_REASONING_FILENAME
+    wording = deal_constraints.parse_wording_file(path.read_text(encoding="utf-8"), path.name)
+    try:
+        template = deal_constraints.replace_template_lines(_prompts(run).template, wording)
+    except ValueError as error:
+        raise SystemExit(f"{batch_id}: cannot drop the reasoning from the screen prompt: {error}")
+    schema = json.loads((run.prompts_directory / SCHEMA_WITHOUT_REASONING_FILENAME).read_text(encoding="utf-8"))
+    return replace(_prompts(run), template=template, answer_schema=schema)
+
+
+def required_prompt_files(config: dict, prompts_directory: Path) -> list:
+    """The screen's prompt files, with those for the batches sent without reasoning when the setting is on."""
+    files = [TEMPLATE_FILENAME, HAND_BLOCK_FILENAME, SCHEMA_FILENAME]
+    if config["sdf"].get(DROP_REASONING_SETTING):
+        files += [WORDING_WITHOUT_REASONING_FILENAME, SCHEMA_WITHOUT_REASONING_FILENAME]
+    return files
+
+
 def group_hands_into_seeded_batches(hands: list, run: Run) -> dict[str, list]:
     """The batches of the round ``hands`` belong to, {batch id: hands carrying that ``batch_id``}. The round's
     batches are saved before any call, and a resume reuses them (``plan_round_batches``)."""
@@ -206,30 +240,42 @@ def group_hands_into_seeded_batches(hands: list, run: Run) -> dict[str, list]:
 
 def build_request(hands: list, run: Run) -> ModelRequest:
     shown_lines = [_render_variable_lines(run)(hand) for hand in hands]
-    return build_screen_request(_prompts(run), shown_lines, STEP.model_for(run.config), hands[0]["batch_id"])
+    batch_id = hands[0]["batch_id"]
+    prompts = (_prompts_without_reasoning(batch_id, run)
+               if batch_id in batch_ids_to_send_without_reasoning(run) else _prompts(run))
+    return build_screen_request(prompts, shown_lines, STEP.model_for(run.config), batch_id)
 
 
 def read_reply(hands: list, reply: ModelReply, run: Run) -> dict:
     """Each hand ``Accepted`` or ``Removed``, or every hand ``Failed`` (``UNUSABLE_ANSWER``) when the answer is truncated, malformed, miscounted, duplicated or out of range."""
+    with_reasoning = hands[0]["batch_id"] not in batch_ids_to_send_without_reasoning(run)
     try:
         structured_answers.raise_if_answer_was_truncated(reply.stop_reason, ScreenAnswerError)
-        judgments = parse_screen_answer(reply.text, len(hands))
+        judgments = parse_screen_answer(reply.text, len(hands), with_reasoning)
     except ScreenAnswerError as error:
-        failure = Failed(FailureKind.UNUSABLE_ANSWER, f"unusable answer ({error})")
+        failure = Failed(FailureKind.UNUSABLE_ANSWER, f"unusable answer ({error})",
+                         refusal_category=reply.refusal_category)
         return {hand["prompt_id"]: failure for hand in hands}
     outcomes: dict = {}
     for hand, judgment in zip(hands, judgments):
-        facts = {"number": judgment.number, "reasoning": judgment.reasoning, "reason": judgment.reason}
+        facts = {"number": judgment.number, "reason": judgment.reason,
+                 **({"reasoning": judgment.reasoning} if with_reasoning else {})}
         outcomes[hand["prompt_id"]] = Removed("extremely_implausible", facts) if judgment.remove else Accepted(facts)
     return outcomes
 
 
 def records(hands: list, outcomes: dict, run: Run) -> OutcomeRecords:
     """The batch's lines of screen_rejections.jsonl then of screen_judgments.jsonl (the judgments finish the batch), in
-    hand order, replacing the batch's earlier lines; nothing for a failed batch."""
-    if any(isinstance(outcome, Failed) for outcome in outcomes.values()):
-        return OutcomeRecords()
+    hand order, replacing the batch's earlier lines; a failed batch writes nothing, except one record of a
+    ``reasoning_extraction`` refusal."""
     batch_id, round_number = hands[0]["batch_id"], hands[0]["round"]
+    failures = [outcome for outcome in outcomes.values() if isinstance(outcome, Failed)]
+    if failures:
+        if failures[0].refusal_category != REASONING_EXTRACTION:
+            return OutcomeRecords()
+        return OutcomeRecords(((REASONING_EXTRACTION_REFUSALS.file_name, {
+            "batch_id": batch_id, "refusal_category": failures[0].refusal_category}),))
+    dropped = batch_id in batch_ids_to_send_without_reasoning(run)
     judgment_records, rejection_records = [], []
     for hand in hands:
         outcome = outcomes[hand["prompt_id"]]
@@ -237,7 +283,8 @@ def records(hands: list, outcomes: dict, run: Run) -> OutcomeRecords:
         facts = outcome.detail if removed else outcome.update
         judgment_records.append({
             "prompt_id": hand["prompt_id"], "round": round_number, "batch_id": batch_id, "number": facts["number"],
-            "reasoning": facts["reasoning"], "remove": removed, "reason": facts["reason"]})
+            **({"reasoning_dropped": True} if dropped else {"reasoning": facts["reasoning"]}),
+            "remove": removed, "reason": facts["reason"]})
         if removed:
             rejection_records.append({
                 "prompt_id": hand["prompt_id"], "round": round_number, "batch_id": batch_id, "number": facts["number"],
@@ -271,7 +318,7 @@ def stop_message(hands: list, result: StepRunResult, run: Run) -> str:
 STEP = Step(
     name="screen", folder_key=DEAL_VARIABLES_AND_SCREEN,
     model_setting_keys=("screen_model", "description_write_model"),
-    required_prompt_files=lambda config, prompts_directory: [TEMPLATE_FILENAME, HAND_BLOCK_FILENAME, SCHEMA_FILENAME],
+    required_prompt_files=required_prompt_files,
     reason_inactive=lambda config, prompts_directory: reason_screen_is_inactive(config, prompts_directory),
     group=group_hands_into_seeded_batches,
     build_request=build_request, read_reply=read_reply, records=records, writes=(SCREENED_HANDS, PROMPTS),

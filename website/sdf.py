@@ -194,7 +194,7 @@ def read_lineage(run_dir):
         if plan.get("variables"):
             entry["cards"] = {k: plan["variables"].get(k) for k, _ in _CARD_AXES
                               if plan["variables"].get(k)}
-        if plan.get("plan"):
+        if plan.get("plan") and not plan.get("planning_notes_dropped"):
             entry["planning"] = _planning_notes(plan["plan"])
         if plan.get("description"):
             entry["description"] = plan["description"]
