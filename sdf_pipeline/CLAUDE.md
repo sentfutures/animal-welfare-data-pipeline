@@ -189,8 +189,8 @@ SDF layer 1's composition half is not an LLM call — a weighted variables matri
 (`prompts/sdf/variables.txt`: document type, culture/language, tone, resolution, centrality,
 AI-literacy, kinds of minds, framing, domain, decision scale, AI role, failure mode avoided) is
 deck-sampled so per-variable shares match the weights exactly (largest-remainder quotas). The
-subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt` in both
-profiles' prompt folders, on by default and switched off by `sdf.document_subtypes_enabled: false` (a prompt
+subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt` in every
+profile's prompt folder, on by default and switched off by `sdf.document_subtypes_enabled: false` (a prompt
 folder without the file also deals none) — and refines each dealt document_type with one venue drawn uniformly per hand (on `sdf.seed`): the deal records the draw as `document_subtype` beside
 `variables` (which always keeps the plain parent), the screen judges it, a redealt hand records a fresh
 one, and the field rides every stage record into the final corpus. Only the deal and the description-write
