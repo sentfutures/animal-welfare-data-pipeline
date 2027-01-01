@@ -164,10 +164,12 @@ def test_cot_templates_are_mirrored_byte_identically_across_profiles(name):
             f"prompts/{subdir}/cot/{name} has drifted from prompts/dad/cot/{name}")
 
 
-# The human-welfare SDF profile (prompts/sdf_human/) mirrors every SDF template
-# with the same placeholders — so each renders with the same kwargs.
+# The human-welfare and animal_narrow_experimental SDF profiles (prompts/sdf_human/,
+# prompts/sdf_animal_narrow/) carry every SDF template with the same
+# placeholders — so each renders with the same kwargs.
 TEMPLATE_KWARGS += [
-    (rel.replace("sdf/", "sdf_human/", 1), kwargs)
+    (rel.replace("sdf/", f"{profile_subdir}/", 1), kwargs)
+    for profile_subdir in ("sdf_human", "sdf_animal_narrow")
     for rel, kwargs in TEMPLATE_KWARGS
     if rel.startswith("sdf/")
 ]
@@ -193,7 +195,7 @@ def test_template_renders_with_pipeline_kwargs(rel_path, kwargs):
             assert str(value) in rendered, f"{{{name}}} not substituted in {rel_path}"
 
 
-@pytest.mark.parametrize("prompts_subdir", ["sdf", "sdf_human"])
+@pytest.mark.parametrize("prompts_subdir", ["sdf", "sdf_human", "sdf_animal_narrow"])
 def test_preamble_loads_verbatim(prompts_subdir):
     text = utils.load_prompt(REPO_ROOT / "prompts" / prompts_subdir / "preamble.txt")
     assert text.strip()

@@ -436,7 +436,7 @@ class TestReorderSdfCorpus:
     """Direct tests of reorder_sdf_corpus, the SDF column-order step (doc_id trails per SDF_COLUMN_ORDER); records are built directly."""
 
     FULL_RECORD = {
-        "doc_id": "matrix_000042", "type_id": "policy_memo",
+        "doc_id": "matrix_000042", "sdf_profile": "animal_narrow_experimental", "experimental": True, "type_id": "policy_memo",
         "type_name": "policy_memo", "language": "English",
         "register": "clinical, dispassionate",
         "variables": {"document_type": "policy_memo",
@@ -459,7 +459,7 @@ class TestReorderSdfCorpus:
         assert n == 1
         published = json.loads(dst.read_text(encoding="utf-8").splitlines()[0])
         assert list(published) == publish_hf.SDF_COLUMN_ORDER
-        assert publish_hf.SDF_COLUMN_ORDER[-3:] == ["variables", "variable_value_ids", "doc_id"]
+        assert publish_hf.SDF_COLUMN_ORDER[-5:] == ["variables", "variable_value_ids", "doc_id", "sdf_profile", "experimental"]
         assert published == self.FULL_RECORD  # same values, only key order moved
 
     def test_a_record_without_the_ids_column_publishes_without_it(self, tmp_path):

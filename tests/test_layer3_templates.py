@@ -3,7 +3,7 @@
 layer3a_critique.txt and layer3b_revise.txt carry the SAME SYSTEM section,
 because the checks are what makes the pass alignment-critical and a revise that
 quietly reviewed against a different list would be a different pass wearing the
-same name. Both SDF content profiles (prompts/sdf/ and prompts/sdf_human/)
+same name. All SDF content profiles (prompts/sdf/, prompts/sdf_human/ and prompts/sdf_animal_narrow/)
 are held to it.
 
 The checks are duplicated rather than included from one file, so this test is
@@ -19,7 +19,7 @@ from shared.matrix import SYSTEM_MARKER, USER_MARKER
 from shared import utils
 
 PROMPTS_ROOT = Path(__file__).resolve().parent.parent / "prompts"
-PROFILE_DIRS = ("sdf", "sdf_human")
+PROFILE_DIRS = ("sdf", "sdf_human", "sdf_animal_narrow")
 TEMPLATES = ("layer3a_critique.txt", "layer3b_revise.txt")
 
 # what each template's stage actually passes to utils.load_prompt
@@ -62,7 +62,10 @@ class TestTheChecksDoNotDrift:
     def test_the_system_block_really_is_the_nine_checks(self, subdir):
         """Guards against the assertion above passing on two empty strings."""
         block = system_block(PROMPTS_ROOT / subdir, "layer3a_critique.txt")
-        for marker in ("TEACH WHY", "CALIBRATION", "PROPORTIONALITY", "COOPERATIVE POSTURE",
+        third_and_fourth = (("FOCUS ON THE ANIMALS", "STRENGTH, WITHOUT REFUSAL")
+                            if subdir == "sdf_animal_narrow"
+                            else ("PROPORTIONALITY", "COOPERATIVE POSTURE"))
+        for marker in ("TEACH WHY", "CALIBRATION", *third_and_fourth,
                        "FACTUAL RESTRAINT", "QUOTED AI BEHAVIOR", "QUIET FAILURE MODES",
                        "GENRE AND LOCALE FIDELITY", "HOUSE STYLE"):
             assert marker in block, f"{marker} missing from {subdir}'s layer-4 SYSTEM block"

@@ -7,7 +7,8 @@ and runs live. The pipeline code is shared; only the profile changes.
 
 One profile is active per process, chosen by config `sdf.profile` (default
 "animal") and activated by sdf_pipeline/run.py before layer 1. Code reads it
-at call time through current(). The animal profile is the original pipeline:
+at call time through current(). A profile with EXPERIMENTAL = True runs only
+when config `sdf.experimental_profile_confirmed` names it. The animal profile is the original pipeline:
 its example pools were moved here verbatim, so an animal run is unchanged.
 """
 from importlib import import_module
@@ -19,6 +20,7 @@ DEFAULT = "animal"
 PROFILES = {
     "animal": "sdf_pipeline.profiles.animal",
     "human": "sdf_pipeline.profiles.human",
+    "animal_narrow_experimental": "sdf_pipeline.profiles.animal_narrow",
 }
 
 _current: ModuleType | None = None
@@ -48,6 +50,21 @@ def reset() -> None:
 
 def name_from_config(config: dict) -> str:
     return (config.get("sdf") or {}).get("profile") or DEFAULT
+
+
+def is_experimental(profile: ModuleType | None = None) -> bool:
+    return getattr(profile or current(), "EXPERIMENTAL", False)
+
+
+def refuse_unconfirmed_experimental_profile(profile: ModuleType, *configs: dict) -> None:
+    """Stop unless one of ``configs`` has ``sdf.experimental_profile_confirmed`` equal to the experimental
+    profile's name (a boolean is not accepted). Does nothing for other profiles."""
+    if not is_experimental(profile):
+        return
+    if any((config.get("sdf") or {}).get("experimental_profile_confirmed") == profile.NAME for config in configs):
+        return
+    raise SystemExit(f"SDF profile {profile.NAME!r} is experimental and is not meant for general use. To run it on purpose, "
+                     f"add this line under `sdf:` in the config: experimental_profile_confirmed: {profile.NAME}")
 
 
 def principles_filenames(profile: ModuleType | None = None) -> tuple[str, ...]:

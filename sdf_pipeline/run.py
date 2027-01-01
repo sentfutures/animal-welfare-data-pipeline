@@ -30,6 +30,13 @@ from sdf_pipeline.layer4_draft_critique_and_revise import draft
 from sdf_pipeline import profiles
 
 
+def _manifest_config(run_dir: Path) -> dict:
+    try:
+        return json.loads((run_dir / "run_manifest.json").read_text(encoding="utf-8")).get("config") or {}
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+
 def _refuse_profile_change(run_dir: Path, name: str) -> None:
     """A run is one profile for life: resuming it under another would mix two
     domains' prompts and principles in one corpus. Runs that predate profiles
@@ -103,6 +110,8 @@ def main() -> None:
         run_dir = utils.resolve_run_dir(runs_root, args.run_id)
         layout = layout_of_run_that_can_be_resumed(run_dir)
         refuse_resuming_run_with_one_call_revision(run_dir)
+    # A resumed run's own manifest config may carry the confirmation.
+    profiles.refuse_unconfirmed_experimental_profile(profile, config, *([_manifest_config(run_dir)] if run_dir else []))
     if not seeding_requested and args.layer not in layout.layer_numbers:
         parser.error(f"--layer must be {layout.layer_numbers[0]}-{layout.layer_numbers[-1]}, got {args.layer}.")
 
@@ -141,7 +150,8 @@ def main() -> None:
             # before this key existed lacks it and is resumed without ever gaining the field.
             # The layout is decided here too, and recorded, so a run keeps its folders and tags.
             extra_manifest_fields={RECORDS_VALUE_IDS_MANIFEST_KEY: True,
-                                   sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: layout.name},
+                                   sdf_run_layouts.LAYOUT_RECORDED_IN_MANIFEST_KEY: layout.name,
+                                   **({"experimental": True} if profiles.is_experimental(profile) else {})},
         )
 
     with sdf_run_layouts.using_layout(layout):

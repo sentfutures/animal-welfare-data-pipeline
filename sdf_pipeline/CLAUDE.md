@@ -189,8 +189,8 @@ SDF layer 1's composition half is not an LLM call — a weighted variables matri
 (`prompts/sdf/variables.txt`: document type, culture/language, tone, resolution, centrality,
 AI-literacy, kinds of minds, framing, domain, decision scale, AI role, failure mode avoided) is
 deck-sampled so per-variable shares match the weights exactly (largest-remainder quotas). The
-subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt` in both
-profiles' prompt folders, on by default and switched off by `sdf.document_subtypes_enabled: false` (a prompt
+subtype pool is a prompt file like the deal rules — `document_subtypes.txt` beside `variables.txt` in every
+profile's prompt folder, on by default and switched off by `sdf.document_subtypes_enabled: false` (a prompt
 folder without the file also deals none) — and refines each dealt document_type with one venue drawn uniformly per hand (on `sdf.seed`): the deal records the draw as `document_subtype` beside
 `variables` (which always keeps the plain parent), the screen judges it, a redealt hand records a fresh
 one, and the field rides every stage record into the final corpus. Only the deal and the description-write
@@ -334,12 +334,14 @@ Each has a stage tag in the cost log; the detail is here and in each module's do
   Near-duplicate removal also runs inside the pipeline (step 12, final corpus, via
   `sdf.near_dup_threshold`).
 
-## Content profiles (animal and human)
+## Content profiles (animal, human and animal_narrow_experimental)
 Everything domain-specific beyond the prompt files (the per-category example pools behind `{sentient_example}`, and where prompts, principles, failure modes and runs live) is a profile module in `sdf_pipeline/profiles/`, selected by `sdf.profile` (default `animal`, the original pipeline; its species table moved there verbatim as `CATEGORY_EXAMPLES`) and activated by `run.py`. Code reads it through `profiles.current()`; layer 4's draft, critique and revise steps load `profiles.current().PRINCIPLES_FILENAME` / `FAILURE_MODES_FILENAME` instead of the loader defaults, and `--seed-from --use-current-prompts` snapshots the active profile's prompt folder.
 
 A run keeps its profile for life: `--resume`, and `--seed-from` from a run made under another profile, are refused.
 
 The `human` profile (the people a decision affects in place of the animals) mirrors the animal one axis by axis: `prompts/sdf_human/` keeps every axis name, weight and `{placeholder}` identical and swaps only values, ids and prose. It is grounded in `constitution/constitution_principles_human.csv` and `constitution/failure_modes_human.md` (SDF still never uses the charters). Runs live under `outputs/sdf_human/`; `tests/test_sdf_profiles.py` pins the mirror.
+
+The `animal_narrow_experimental` profile is experimental (`EXPERIMENTAL = True` in its module): `run.py` stops unless config `sdf.experimental_profile_confirmed` is exactly `animal_narrow_experimental` (`true` is not accepted; a resumed run's own manifest config counts), the run manifest records `experimental: true`, every final corpus record carries `sdf_profile` (the profile's name, for every profile) and, for an experimental one, `experimental: true` (fields of the record, never sent to a model), and `evals/sdf_eval_input_resolution.py` prints a warning for any eval whose run was made with it. It makes animal welfare the subject of every document. `prompts/sdf_animal_narrow/` is a copy of `prompts/sdf/` whose weights deal the welfare thread as central or an important side discussion, deal only practical pulls (money, time, effort, yield, habit) against the animals and never custom, human health, livelihood, religion or food security, deal only biological animals and no identity documents, and whose templates keep the AI's reasoning about the animals themselves and drop discussion of its restraint or deference. Its example pools are imported from the animal profile (the digital-mind categories keep theirs and are dealt at weight 0), its principles are rows 1, 3, 4, 7, 9, 10 and 13 of `constitution/constitution_principles.csv` in `constitution/constitution_principles_animal_narrow.csv`, and runs live under `outputs/sdf_animal_narrow/`; `tests/test_sdf_profiles.py` pins its weights and principles.
 
 **All SDF evals (`audit_sdf.py`, `score_sdf.py`, `compliance_sdf.py`, `welfare_lexicon.py`, the plausibility/shoehorning audits), the viewer's rubric pages, `website/` and `publish_hf.py` still assume the animal profile.** The offline parts of `audit_sdf.py` and `diversity.py` run on a human run pointed at explicitly, but every LLM rubric is animal-worded, and `compliance_sdf.py` has no human source document. The equivalence recordings (`tests/`) cover the animal profile only.
 

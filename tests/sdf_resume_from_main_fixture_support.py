@@ -275,11 +275,21 @@ def _without_checkpoint_files(record: dict) -> dict:
             "run_folder_file_names": [name for name in record["run_folder_file_names"] if not is_checkpoint(name)]}
 
 
+def _without_profile_fields_in_final_corpus(record: dict) -> dict:
+    """``record`` without the ``sdf_profile`` and ``experimental`` fields of its final corpus records: the current code
+    writes them and the code that wrote the stored runs did not."""
+    return {**record, "final_corpora_by_invocation": {
+        invocation: [{key: value for key, value in document.items() if key not in ("sdf_profile", "experimental")}
+                     for document in documents]
+        for invocation, documents in record["final_corpora_by_invocation"].items()}}
+
+
 def differences_between_recorded_and_current_resume(point: InterruptionPoint, recorded: dict,
                                                     current: dict) -> dict:
     """``{"requests", "stage files", "final corpus", "files in the run folder"}``, each a list of difference messages; checkpoint files are left out on both sides."""
     name = label_of(point)
-    recorded, current = _without_checkpoint_files(recorded), _without_checkpoint_files(current)
+    recorded, current = _without_checkpoint_files(recorded), _without_profile_fields_in_final_corpus(
+        _without_checkpoint_files(current))
     run_folder_differences = []
     recorded_names, current_names = set(recorded["run_folder_file_names"]), set(current["run_folder_file_names"])
     for missing in sorted(recorded_names - current_names):

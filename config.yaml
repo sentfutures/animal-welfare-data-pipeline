@@ -20,7 +20,8 @@ evals:
   judge_model: claude-opus-5
 
 sdf:
-  profile: animal  # animal | human
+  profile: animal  # animal | human | animal_narrow_experimental (experimental: needs the confirmation line below)
+  # experimental_profile_confirmed: animal_narrow_experimental  # required for an experimental profile; must name it
   n_prompts: 100
   seed: 0
   entity_pool_seed: 137

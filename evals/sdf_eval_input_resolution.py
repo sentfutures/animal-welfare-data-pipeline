@@ -1,6 +1,8 @@
 """How an SDF eval's ``--input`` (a run folder or a corpus file) maps to the corpus file, the run folder and the
 folder an audit's ``audit/`` folder goes in."""
 
+import json
+import sys
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -36,9 +38,30 @@ def run_directory_of_corpus_file(corpus_path) -> Path | None:
     return corpus_path.parent.parent if corpus_path.parent.name == "final" else None
 
 
+_runs_already_warned_about: set[Path] = set()
+
+
+def warn_if_run_used_an_experimental_profile(run_directory: Path | None) -> None:
+    """Print, once per run, a warning when the run's manifest says it was made with an experimental profile."""
+    if run_directory is None or run_directory in _runs_already_warned_about:
+        return
+    try:
+        manifest = json.loads((run_directory / "run_manifest.json").read_text(encoding="utf-8"))
+    except (FileNotFoundError, json.JSONDecodeError):
+        return
+    if manifest.get("experimental"):
+        _runs_already_warned_about.add(run_directory)
+        profile_name = (manifest.get("config", {}).get("sdf") or {}).get("profile")
+        print(f"WARNING: {run_directory.name} was made with the experimental SDF profile {profile_name!r}; "
+              "its results are not part of the standard corpus.", file=sys.stderr)
+
+
 def resolve_sdf_input(input_argument) -> ResolvedSdfInput:
-    """Resolve an eval's ``--input``. Checks nothing exists."""
+    """Resolve an eval's ``--input``, warning when its run used an experimental profile. Checks nothing exists."""
     path = Path(input_argument)
     if path.is_dir():
-        return ResolvedSdfInput(path, path / FINAL_CORPUS_RELATIVE_PATH, path, path / "audit")
-    return ResolvedSdfInput(path, path, run_directory_of_corpus_file(path), path.parent / "audit")
+        resolved = ResolvedSdfInput(path, path / FINAL_CORPUS_RELATIVE_PATH, path, path / "audit")
+    else:
+        resolved = ResolvedSdfInput(path, path, run_directory_of_corpus_file(path), path.parent / "audit")
+    warn_if_run_used_an_experimental_profile(resolved.run_directory)
+    return resolved
